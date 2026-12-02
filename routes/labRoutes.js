@@ -8,15 +8,22 @@ const jwt = require('jsonwebtoken');
 
 // Helper middleware to check for user tokens on GET requests without blocking guests
 const optionalAuth = async (req, res, next) => {
-    const token = req.header('Authorization')?.replace('Bearer ', '');
+    const authorizationToken = req.header('Authorization')?.replace(/^Bearer\s+/i, '');
+    const token = req.header('x-auth-token') || authorizationToken;
+
     if (token) {
         try {
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_jwt_secret');
-            req.student = await Student.findById(decoded.id || decoded.studentId);
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            const studentId = decoded.student?.id || decoded.id || decoded.studentId;
+
+            req.student = studentId
+                ? await Student.findById(studentId)
+                : null;
         } catch (err) {
             req.student = null;
         }
     }
+
     next();
 };
 // GET Route to fetch all experiments for the labs.html dashboard
@@ -63,17 +70,32 @@ router.post('/:code/submit', auth, async (req, res) => {
             return res.status(404).json({ message: "Experiment blueprint not found." });
         }
 
-        // --- PRO LAB GATING ---
-        const studentId = req.user ? req.user.id : (req.student && req.student.id);
-        const student = studentId ? await Student.findById(studentId) : null;
+        // --- AI GRADING: PRO ONLY ---
+        const studentId =
+            req.user?.id ||
+            req.user?._id ||
+            req.student?.id ||
+            req.student?._id;
 
-        if (lab.isPremium && (!student || !student.isPremium)) {
-            return res.status(403).json({ 
-                message: "This advanced laboratory simulation requires a MohAcademy PRO account.",
-                requiresUpgrade: true 
+        const student = studentId
+            ? await Student.findById(studentId)
+            : null;
+
+        if (!student) {
+            return res.status(401).json({
+                code: "STUDENT_SESSION_INVALID",
+                message: "Your session could not be verified. Please sign in again."
             });
         }
-        // ----------------------
+
+        if (!student.isPremium) {
+            return res.status(403).json({
+                code: "AI_GRADING_PRO_ONLY",
+                message: "AI Lab Grading is exclusively available to MohAcademy PRO students. You can still use the virtual laboratory, but AI examiner evaluation requires PRO.",
+                requiresUpgrade: true
+            });
+        }
+        // -----------------------------
 
         // 2. Send student payload and the rules to Gemini
         const evaluationResult = await evaluateLab(req.body, lab);

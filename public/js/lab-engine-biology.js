@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const labId = urlParams.get('id');
 
     if (!labId) {
-        document.getElementById('dynamic-instructions-container').innerHTML = 
+        document.getElementById('dynamic-instructions-container').innerHTML =
             `<p style="color:#ef4444; padding:20px;">Error: No experiment ID specified in URL.</p>`;
         return;
     }
@@ -29,12 +29,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
         const response = await fetch(`/api/labs/catalog`);
         if (!response.ok) throw new Error('Failed to fetch catalog');
-        
+
         const catalog = await response.json();
         currentExperiment = catalog.find(lab => lab.experimentCode === labId);
 
         if (!currentExperiment) {
-            document.getElementById('dynamic-instructions-container').innerHTML = 
+            document.getElementById('dynamic-instructions-container').innerHTML =
                 `<p style="color:#ef4444; padding:20px;">Error: Experiment "${labId}" not found in database.</p>`;
             return;
         }
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     } catch (error) {
         console.error("Engine Initialization Error:", error);
-        document.getElementById('dynamic-instructions-container').innerHTML = 
+        document.getElementById('dynamic-instructions-container').innerHTML =
             `<p style="color:#ef4444; padding:20px;">Server Error: Ensure backend node is running on port 5000.</p>`;
     }
 });
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
  */
 function renderProcedureManual(lab) {
     const container = document.getElementById('dynamic-instructions-container');
-    
+
     // Check if we are passing a pre-formatted HTML string (manualContent) from seed.js
     if (lab.manualContent) {
         container.innerHTML = `
@@ -111,48 +111,48 @@ function loadSimulationEngine(code) {
     tableContainer.innerHTML = ''; // Clear data table
 
     switch (code) {
-        case 'BIO14_1': 
-            initLab14Engine(workspace, tableContainer); 
+        case 'BIO14_1':
+            initLab14Engine(workspace, tableContainer);
             break;
-        case 'BIO14_2': 
-            initLab14_2Engine(workspace, tableContainer); 
-            break;    
-        case 'BIO14_3': 
-            initLab14_3Engine(workspace, tableContainer); 
-            break; 
-        case 'BIO15_1': 
-            initLab15_1Engine(workspace, tableContainer); 
-            break; 
-        case 'BIO15_2': 
-            initLab15_2Engine(workspace, tableContainer); 
-            break;   
-        case 'BIO15_3': 
-            initLab15_3Engine(workspace, tableContainer); 
-            break;      
-        case 'BIO15_4': 
-            initLab15_4Engine(workspace, tableContainer); 
+        case 'BIO14_2':
+            initLab14_2Engine(workspace, tableContainer);
             break;
-        case 'BIO15_5': 
-            initLab15_5Engine(workspace, tableContainer); 
-            break; 
-        case 'BIO15_6': 
-            initLab15_6Engine(workspace, tableContainer); 
-            break;    
-        case 'BIO13_1': 
-            initLab13_1Engine(workspace, tableContainer); 
-            break;       
-        case 'BIO13_2': 
-            initLab13_2Engine(workspace, tableContainer); 
-            break;    
-        case 'BIO13_3': 
-            initLab13_3Engine(workspace, tableContainer); 
-            break; 
-        case 'BIO16_1': 
-            initLab16_1Engine(workspace, tableContainer); 
+        case 'BIO14_3':
+            initLab14_3Engine(workspace, tableContainer);
             break;
-        case 'BIO17_1': 
-            initLab17_1Engine(workspace, tableContainer); 
-            break;       
+        case 'BIO15_1':
+            initLab15_1Engine(workspace, tableContainer);
+            break;
+        case 'BIO15_2':
+            initLab15_2Engine(workspace, tableContainer);
+            break;
+        case 'BIO15_3':
+            initLab15_3Engine(workspace, tableContainer);
+            break;
+        case 'BIO15_4':
+            initLab15_4Engine(workspace, tableContainer);
+            break;
+        case 'BIO15_5':
+            initLab15_5Engine(workspace, tableContainer);
+            break;
+        case 'BIO15_6':
+            initLab15_6Engine(workspace, tableContainer);
+            break;
+        case 'BIO13_1':
+            initLab13_1Engine(workspace, tableContainer);
+            break;
+        case 'BIO13_2':
+            initLab13_2Engine(workspace, tableContainer);
+            break;
+        case 'BIO13_3':
+            initLab13_3Engine(workspace, tableContainer);
+            break;
+        case 'BIO16_1':
+            initLab16_1Engine(workspace, tableContainer);
+            break;
+        case 'BIO17_1':
+            initLab17_1Engine(workspace, tableContainer);
+            break;
         // Future experiments will go here
         // case 'BIO15_1': initEnzymeSim(workspace, tableContainer); break;
 
@@ -185,10 +185,11 @@ function switchTab(tabId) {
 /**
  * Sends student experimental results to Chief Examiner AI for grading
  */
+
 async function submitLabForGrading() {
     const modal = document.getElementById('ai-modal');
     const feedbackBox = document.getElementById('ai-feedback-content');
-    
+
     if (!currentExperiment) {
         alert("Experiment data is missing. Please refresh the page.");
         return;
@@ -203,55 +204,75 @@ async function submitLabForGrading() {
         </div>
     `;
 
-    // 2. Collect all student inputs from the dynamic data table
+    // 2. Collect student inputs
     const inputs = document.querySelectorAll('.sim-input');
     let studentData = {};
+
     inputs.forEach((input, index) => {
         studentData[`field_${index + 1}`] = input.value;
     });
 
-    // 3. Send to your REAL backend route that uses geminiEvaluator
+    // 3. Submit to backend
     try {
         const token = localStorage.getItem('token');
+
         const response = await fetch(`/api/labs/${currentExperiment.experimentCode}/submit`, {
             method: 'POST',
-            headers: { 
+            headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`,
                 'x-auth-token': token
             },
             body: JSON.stringify({
                 studentObservations: studentData,
-                experimentState: singleTubeState // Passes the visual state of the lab
+                experimentState: singleTubeState
             })
         });
 
-        const data = await response.json();
-        
-        // 4. Render the AI's response
-        if (response.ok) {
-            feedbackBox.innerHTML = `
-                <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
-                    <strong style="color: #10b981; font-size: 1.1rem;">Score: ${data.score || 'Graded'}</strong>
-                </div>
-                <div style="white-space: pre-line; line-height: 1.6; color: #cbd5e1;">
-                    ${data.feedback || data.message}
-                </div>
-            `;
-        } else {
-            feedbackBox.innerHTML = `<p style="color:#ef4444;">Evaluation Error: ${data.message || 'Unable to process grading.'}</p>`;
+        const data = await response.json().catch(() => ({}));
+
+        // 4. Handle response
+        if (!response.ok) {
+            if (window.renderLabGradingError) {
+                window.renderLabGradingError(
+                    feedbackBox,
+                    data.message || `AI grading request failed (${response.status}).`,
+                    data.requiresUpgrade === true
+                );
+            } else {
+                feedbackBox.textContent =
+                    data.message || 'Unable to process grading.';
+            }
+            return;
         }
-    } catch (err) {
-        console.error("AI Evaluation Failed:", err);
+
+        // 5. Display successful grading
         feedbackBox.innerHTML = `
-            <div style="text-align: center; color: #ef4444; padding: 20px;">
-                <i class="fas fa-exclamation-triangle fa-2x" style="margin-bottom: 10px;"></i>
-                <p>Network Error: Could not connect to the AI grading server.</p>
-                <p style="font-size: 0.85rem; color: #94a3b8;">Ensure your Node.js backend is running on port 5000.</p>
+            <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+                <strong style="color: #10b981; font-size: 1.1rem;">
+                    Score: ${data.score || 'Graded'}
+                </strong>
+            </div>
+            <div style="white-space: pre-line; line-height: 1.6; color: #cbd5e1;">
+                ${data.feedback || data.message || 'Evaluation completed.'}
             </div>
         `;
+
+    } catch (err) {
+        console.error("AI Evaluation Failed:", err);
+
+        if (window.renderLabGradingError) {
+            window.renderLabGradingError(
+                feedbackBox,
+                'Connection problem: the AI grading service could not be reached. Check your internet connection and try again.'
+            );
+        } else {
+            feedbackBox.textContent =
+                'Network error: Could not connect to the AI grading server.';
+        }
     }
 }
+
 
 /* ==========================================================================
    LAB 14 SPECIFIC ENGINE LOGIC: MACROMOLECULES & NUTRITION (SINGLE TUBE UI)
@@ -383,7 +404,7 @@ function renderLab14Canvas(workspace) {
 
 function getReagentButtons() {
     if (!activeTest) return `<p style="color: #64748b; font-size: 0.85rem;">Select a test first to view permitted reagents.</p>`;
-    
+
     let btns = '';
     if (activeTest === 'starch') {
         btns += `<button class="action-btn" onclick="applyReagent('iodine')"><i class="fas fa-eye-dropper"></i> Add Iodine (I₂/KI)</button>`;
@@ -416,20 +437,20 @@ function applyReagent(reagent) {
         singleTubeState.volume = 40;
         singleTubeState.color = '#b45309'; // Iodine yellow/brown (Soya has no starch)
         singleTubeState.content = 'Solution Q + Iodine (Yellow/Brown)';
-    } 
+    }
     else if (reagent === 'benedict') {
         singleTubeState.volume += 20;
         singleTubeState.color = '#3b82f6'; // Benedict's Blue
         singleTubeState.content += ' + Benedict\'s (Blue)';
-    } 
+    }
     else if (reagent === 'biuret') {
         singleTubeState.volume = 50;
         singleTubeState.color = '#8b5cf6'; // Soya is high protein -> Purple
         singleTubeState.content = 'Solution Q + Biuret (Violet/Purple)';
-    } 
+    }
     else if (reagent === 'ethanol') {
         singleTubeState.volume = 50;
-        singleTubeState.color = '#fdfee8'; 
+        singleTubeState.color = '#fdfee8';
         singleTubeState.content = 'Solution Q + Ethanol';
         singleTubeState.step = 1;
     }
@@ -441,8 +462,8 @@ function applyReagent(reagent) {
     else if (reagent === 'hcl') {
         singleTubeState.volume += 10;
         singleTubeState.heated = true;
-        setTimeout(() => { 
-            singleTubeState.heated = false; 
+        setTimeout(() => {
+            singleTubeState.heated = false;
             singleTubeState.content = 'Hydrolyzed Solution';
             renderLab14Canvas(document.getElementById('simulation-render-target'));
         }, 1500);
@@ -574,7 +595,7 @@ function renderLab14_2Canvas(workspace) {
     const totalC = amylaseState.tubes.C.starch + amylaseState.tubes.C.water + amylaseState.tubes.C.amylase;
 
     let controlsHtml = '';
-    
+
     if (amylaseState.phase === 'setup') {
         controlsHtml = `
             <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
@@ -595,7 +616,7 @@ function renderLab14_2Canvas(workspace) {
                 </div>
             </div>
             <div style="text-align: center; margin-top: 15px;">
-                <button class="action-btn heat" style="margin: 0 auto; display: inline-flex;" onclick="startIncubation()" ${totalA===5 && totalB===5 && totalC===5 ? '' : 'disabled opacity="0.5"'}>
+                <button class="action-btn heat" style="margin: 0 auto; display: inline-flex;" onclick="startIncubation()" ${totalA === 5 && totalB === 5 && totalC === 5 ? '' : 'disabled opacity="0.5"'}>
                     <i class="fas fa-thermometer-half"></i> Incubate at 37°C (10 mins)
                 </button>
                 <span style="color:#94a3b8; font-size:0.75rem; display:block; margin-top:5px;">All tubes must total 5ml to begin incubation.</span>
@@ -645,7 +666,7 @@ function renderLab14_2Canvas(workspace) {
             <div style="text-align: center;">
                 <span style="color:#94a3b8; font-size:0.75rem;">${totalA}ml / 5ml</span>
                 <div class="a-tube ${amylaseState.activeTest === 'benedict' || amylaseState.activeTest === 'millon' ? 'boil-fx' : ''}">
-                    <div class="a-fluid" style="height: ${(totalA/5)*60}%; background-color: ${amylaseState.tubes.A.color};"></div>
+                    <div class="a-fluid" style="height: ${(totalA / 5) * 60}%; background-color: ${amylaseState.tubes.A.color};"></div>
                 </div>
                 <h3 style="color:#10b981; margin: 10px 0 2px;">TUBE A</h3>
                 <span style="color:#cbd5e1; font-size:0.7rem;">${amylaseState.tubes.A.status}</span>
@@ -654,7 +675,7 @@ function renderLab14_2Canvas(workspace) {
             <div style="text-align: center;">
                 <span style="color:#94a3b8; font-size:0.75rem;">${totalB}ml / 5ml</span>
                 <div class="a-tube ${amylaseState.activeTest === 'benedict' || amylaseState.activeTest === 'millon' ? 'boil-fx' : ''}">
-                    <div class="a-fluid" style="height: ${(totalB/5)*60}%; background-color: ${amylaseState.tubes.B.color};"></div>
+                    <div class="a-fluid" style="height: ${(totalB / 5) * 60}%; background-color: ${amylaseState.tubes.B.color};"></div>
                 </div>
                 <h3 style="color:#10b981; margin: 10px 0 2px;">TUBE B</h3>
                 <span style="color:#cbd5e1; font-size:0.7rem;">${amylaseState.tubes.B.status}</span>
@@ -663,7 +684,7 @@ function renderLab14_2Canvas(workspace) {
             <div style="text-align: center;">
                 <span style="color:#94a3b8; font-size:0.75rem;">${totalC}ml / 5ml</span>
                 <div class="a-tube ${amylaseState.activeTest === 'benedict' || amylaseState.activeTest === 'millon' ? 'boil-fx' : ''}">
-                    <div class="a-fluid" style="height: ${(totalC/5)*60}%; background-color: ${amylaseState.tubes.C.color};"></div>
+                    <div class="a-fluid" style="height: ${(totalC / 5) * 60}%; background-color: ${amylaseState.tubes.C.color};"></div>
                 </div>
                 <h3 style="color:#10b981; margin: 10px 0 2px;">TUBE C</h3>
                 <span style="color:#cbd5e1; font-size:0.7rem;">${amylaseState.tubes.C.status}</span>
@@ -679,7 +700,7 @@ function addLiquid(tube, type) {
     if (type === 'starch') amylaseState.tubes[tube].starch = 2;
     if (type === 'water') amylaseState.tubes[tube].water = tube === 'A' ? 3 : 2;
     if (type === 'amylase') amylaseState.tubes[tube].amylase = 3;
-    
+
     amylaseState.tubes[tube].color = '#f8fafc'; // Milky white
     amylaseState.tubes[tube].status = 'Loaded';
     renderLab14_2Canvas(document.getElementById('simulation-render-target'));
@@ -688,11 +709,11 @@ function addLiquid(tube, type) {
 function startIncubation() {
     amylaseState.phase = 'incubating';
     renderLab14_2Canvas(document.getElementById('simulation-render-target'));
-    
+
     let interval = setInterval(() => {
         amylaseState.timer--;
         renderLab14_2Canvas(document.getElementById('simulation-render-target'));
-        
+
         if (amylaseState.timer <= 0) {
             clearInterval(interval);
             amylaseState.phase = 'ready';
@@ -713,24 +734,24 @@ function restorePostIncubation() {
 
 function runAmylaseTest(testName) {
     amylaseState.activeTest = testName;
-    
+
     if (testName === 'iodine') {
         amylaseState.tubes.A.color = '#1e3a8a'; // Blue-Black (Starch present)
         amylaseState.tubes.A.status = 'Blue-Black';
-        
+
         amylaseState.tubes.B.color = '#b45309'; // Yellow/Brown (No starch)
         amylaseState.tubes.B.status = 'Yellow/Brown';
-        
+
         amylaseState.tubes.C.color = '#b45309'; // Yellow/Brown (Starch was hydrolyzed!)
         amylaseState.tubes.C.status = 'Yellow/Brown (Hydrolyzed)';
-    } 
+    }
     else if (testName === 'benedict') {
         amylaseState.tubes.A.color = '#3b82f6'; // Remains Blue
         amylaseState.tubes.A.status = 'Heated: Blue';
-        
+
         amylaseState.tubes.B.color = '#3b82f6'; // Remains Blue
         amylaseState.tubes.B.status = 'Heated: Blue';
-        
+
         amylaseState.tubes.C.color = '#ea580c'; // Brick-Red/Orange (Maltose present)
         amylaseState.tubes.C.status = 'Heated: Brick-Red Ppt';
     }
@@ -738,14 +759,14 @@ function runAmylaseTest(testName) {
         // Millon's tests for proteins (Amylase is a protein)
         amylaseState.tubes.A.color = '#f8fafc'; // Clear/White
         amylaseState.tubes.A.status = 'Heated: Clear';
-        
+
         amylaseState.tubes.B.color = '#be123c'; // Red Precipitate (Enzyme present)
         amylaseState.tubes.B.status = 'Heated: Red Ppt';
-        
+
         amylaseState.tubes.C.color = '#be123c'; // Red Precipitate (Enzyme present)
         amylaseState.tubes.C.status = 'Heated: Red Ppt';
     }
-    
+
     renderLab14_2Canvas(document.getElementById('simulation-render-target'));
 }
 
@@ -902,7 +923,7 @@ function renderLab14_3Canvas(workspace) {
 function runExtraction() {
     maizeState.isExtracting = true;
     renderLab14_3Canvas(document.getElementById('simulation-render-target'));
-    
+
     setTimeout(() => {
         maizeState.phase = 'test';
         renderLab14_3Canvas(document.getElementById('simulation-render-target'));
@@ -920,7 +941,7 @@ function selectMaizeTest(testName) {
 
 function getMaizeReagents() {
     if (!maizeState.activeTest) return `<p style="color: #64748b; font-size: 0.85rem;">Select a test first.</p>`;
-    
+
     let btns = '';
     const btnStyle = "background: #38bdf8; color: #0f172a; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 10px;";
     const heatStyle = "background: #ef4444; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 10px;";
@@ -953,7 +974,7 @@ function applyMaizeReagent(action) {
         maizeState.heated = true;
         maizeState.tubeStatus = 'Heating...';
         renderLab14_3Canvas(document.getElementById('simulation-render-target'));
-        
+
         setTimeout(() => {
             maizeState.heated = false;
             maizeState.tubeColor = '#dc2626'; // Brick Red (Reducing sugars present due to germination!)
@@ -1113,7 +1134,7 @@ function renderLab15_1Canvas(workspace) {
 function runCatalaseExtraction() {
     catalaseState.isExtracting = true;
     renderLab15_1Canvas(document.getElementById('simulation-render-target'));
-    
+
     setTimeout(() => {
         catalaseState.phase = 'test';
         renderLab15_1Canvas(document.getElementById('simulation-render-target'));
@@ -1131,12 +1152,12 @@ function addHydrogenPeroxide() {
     catalaseState.bubbleInterval = setInterval(() => {
         let bubble = document.createElement('div');
         bubble.classList.add('o2-bubble');
-        
+
         // Randomize bubble size and horizontal position
         let size = Math.random() * 8 + 4;
         let leftPos = Math.random() * 40 + 5;
         let duration = Math.random() * 0.5 + 0.5;
-        
+
         bubble.style.width = `${size}px`;
         bubble.style.height = `${size}px`;
         bubble.style.left = `${leftPos}px`;
@@ -1146,7 +1167,7 @@ function addHydrogenPeroxide() {
 
         // Remove bubble after animation ends
         setTimeout(() => {
-            if(tubeAFluid.contains(bubble)) bubble.remove();
+            if (tubeAFluid.contains(bubble)) bubble.remove();
         }, duration * 1000);
 
     }, 50); // Generates a new bubble every 50ms (Rapid effervescence!)
@@ -1214,7 +1235,7 @@ function initLab15_2Engine(workspace, tableContainer) {
 
 function renderLab15_2Canvas(workspace) {
     let controlsHtml = '';
-    
+
     if (tempState.phase === 'setup') {
         controlsHtml = `
             <div style="text-align: center; margin-top: 20px;">
@@ -1331,7 +1352,7 @@ function renderLab15_2Canvas(workspace) {
     if (tempState.phase !== 'reacted') {
         const boilChamber = document.getElementById('bath-boil');
         if (boilChamber) {
-            for(let i=0; i<8; i++) {
+            for (let i = 0; i < 8; i++) {
                 let b = document.createElement('div');
                 b.className = 'boil-bubble';
                 b.style.left = Math.random() * 90 + 5 + '%';
@@ -1347,11 +1368,11 @@ function renderLab15_2Canvas(workspace) {
 function startTempIncubation() {
     tempState.phase = 'incubating';
     renderLab15_2Canvas(document.getElementById('simulation-render-target'));
-    
+
     let countdown = setInterval(() => {
         tempState.timer--;
         renderLab15_2Canvas(document.getElementById('simulation-render-target'));
-        
+
         if (tempState.timer <= 0) {
             clearInterval(countdown);
             tempState.phase = 'ready';
@@ -1379,7 +1400,7 @@ function dispenseH2O2() {
 function triggerEffervescence(tubeId, frothId, speedMs, frothHeight) {
     const tubeFluid = document.querySelector(`#${tubeId} .fluid`);
     const froth = document.getElementById(frothId);
-    
+
     if (!tubeFluid || !froth) return;
 
     // Grow the froth layer
@@ -1389,11 +1410,11 @@ function triggerEffervescence(tubeId, frothId, speedMs, frothHeight) {
     let interval = setInterval(() => {
         let bubble = document.createElement('div');
         bubble.classList.add('enz-bubble');
-        
+
         let size = Math.random() * 6 + 2;
         let leftPos = Math.random() * 80 + 10;
         let duration = Math.random() * 0.4 + 0.4;
-        
+
         bubble.style.width = `${size}px`;
         bubble.style.height = `${size}px`;
         bubble.style.left = `${leftPos}%`;
@@ -1403,13 +1424,13 @@ function triggerEffervescence(tubeId, frothId, speedMs, frothHeight) {
         tubeFluid.appendChild(bubble);
 
         setTimeout(() => {
-            if(tubeFluid.contains(bubble)) bubble.remove();
+            if (tubeFluid.contains(bubble)) bubble.remove();
         }, duration * 1000);
 
     }, speedMs);
 
     tempState.intervals.push(interval);
-    
+
     // Stop bubbling after 8 seconds to save CPU
     setTimeout(() => {
         clearInterval(interval);
@@ -1485,7 +1506,7 @@ function initLab15_3Engine(workspace, tableContainer) {
 
 function renderLab15_3Canvas(workspace) {
     let controlsHtml = '';
-    
+
     if (phState.phase === 'setup') {
         controlsHtml = `
             <div style="text-align: center; margin-top: 20px;">
@@ -1673,7 +1694,7 @@ function showLab15_4Intro() {
 }
 function renderLab15_4Canvas(workspace) {
     let uiHtml = '';
-    
+
     const styleBlock = `
         <style>
             .incubator-grid { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; padding: 30px; border-radius: 16px; box-shadow: inset 0 -10px 20px rgba(0,0,0,0.5); }
@@ -1691,7 +1712,7 @@ function renderLab15_4Canvas(workspace) {
             }
         </style>
     `;
-    
+
     if (concState.phase === 'prep') {
         uiHtml = styleBlock + `
             <div style="text-align: center; width: 100%;">
@@ -1786,14 +1807,14 @@ function dispenseH2O2_Conc() {
     // Delay slightly to let the CSS height transition start, then spawn bubbles
     setTimeout(() => {
         // Tube A: 3ml enzyme -> 1 bubble every 15ms (Violent!), 50px of white froth
-        triggerEffervescence_Conc('fluid-conc-a', 'froth-conc-a', 15, 50); 
-        
+        triggerEffervescence_Conc('fluid-conc-a', 'froth-conc-a', 15, 50);
+
         // Tube B: 2ml enzyme -> 1 bubble every 40ms, 30px of white froth
-        triggerEffervescence_Conc('fluid-conc-b', 'froth-conc-b', 40, 30); 
-        
+        triggerEffervescence_Conc('fluid-conc-b', 'froth-conc-b', 40, 30);
+
         // Tube C: 1ml enzyme -> 1 bubble every 120ms (Slow), 10px of white froth
-        triggerEffervescence_Conc('fluid-conc-c', 'froth-conc-c', 120, 10); 
-        
+        triggerEffervescence_Conc('fluid-conc-c', 'froth-conc-c', 120, 10);
+
         // Tube D gets nothing (Control tube)
     }, 300);
 }
@@ -1802,7 +1823,7 @@ function dispenseH2O2_Conc() {
 function triggerEffervescence_Conc(fluidId, frothId, speedMs, frothHeight) {
     const tubeFluid = document.getElementById(fluidId);
     const froth = document.getElementById(frothId);
-    
+
     if (!tubeFluid || !froth) return;
 
     // Grow the white froth layer at the top of the fluid
@@ -1812,11 +1833,11 @@ function triggerEffervescence_Conc(fluidId, frothId, speedMs, frothHeight) {
     let interval = setInterval(() => {
         let bubble = document.createElement('div');
         bubble.classList.add('enz-bubble');
-        
+
         let size = Math.random() * 6 + 2; // Random bubble size
         let leftPos = Math.random() * 80 + 10; // Random horizontal position
         let duration = Math.random() * 0.4 + 0.4; // Random rising speed
-        
+
         bubble.style.width = size + 'px';
         bubble.style.height = size + 'px';
         bubble.style.left = leftPos + '%';
@@ -1827,13 +1848,13 @@ function triggerEffervescence_Conc(fluidId, frothId, speedMs, frothHeight) {
 
         // Clean up the bubble from the DOM once it reaches the top to save memory
         setTimeout(() => {
-            if(tubeFluid.contains(bubble)) bubble.remove();
+            if (tubeFluid.contains(bubble)) bubble.remove();
         }, duration * 1000);
 
     }, speedMs);
 
     concState.intervals.push(interval);
-    
+
     // Stop the reaction bubbling after 6 seconds to simulate the substrate (H2O2) running out
     setTimeout(() => {
         clearInterval(interval);
@@ -1939,12 +1960,12 @@ function renderLab15_5Canvas(workspace) {
             <div class="sub-grid">
                 
                 ${[
-                    { id: '100', name: '100%', color: '#38bdf8' },
-                    { id: '75', name: '75%', color: '#10b981' },
-                    { id: '50', name: '50%', color: '#facc15' },
-                    { id: '25', name: '25%', color: '#f59e0b' },
-                    { id: '0', name: '0%', color: '#ef4444' }
-                ].map(tube => `
+            { id: '100', name: '100%', color: '#38bdf8' },
+            { id: '75', name: '75%', color: '#10b981' },
+            { id: '50', name: '50%', color: '#facc15' },
+            { id: '25', name: '25%', color: '#f59e0b' },
+            { id: '0', name: '0%', color: '#ef4444' }
+        ].map(tube => `
                     <div style="text-align: center; flex: 1; min-width: 70px;">
                         <div class="tube-wrapper">
                             ${tube.id === '100' ? `
@@ -1993,17 +2014,17 @@ function dispenseCatalase() {
 
     setTimeout(() => {
         // Tube 100%: 6.0 cm foam (120px)
-        triggerEffervescence_Sub('fluid-sub-100', 'froth-sub-100', 15, 120); 
-        
+        triggerEffervescence_Sub('fluid-sub-100', 'froth-sub-100', 15, 120);
+
         // Tube 75%: 4.5 cm foam (90px)
-        triggerEffervescence_Sub('fluid-sub-75', 'froth-sub-75', 25, 90); 
-        
+        triggerEffervescence_Sub('fluid-sub-75', 'froth-sub-75', 25, 90);
+
         // Tube 50%: 3.0 cm foam (60px)
-        triggerEffervescence_Sub('fluid-sub-50', 'froth-sub-50', 45, 60); 
-        
+        triggerEffervescence_Sub('fluid-sub-50', 'froth-sub-50', 45, 60);
+
         // Tube 25%: 1.5 cm foam (30px)
-        triggerEffervescence_Sub('fluid-sub-25', 'froth-sub-25', 90, 30); 
-        
+        triggerEffervescence_Sub('fluid-sub-25', 'froth-sub-25', 90, 30);
+
         // Tube 0% gets nothing (Water only control)
     }, 500);
 }
@@ -2012,7 +2033,7 @@ function dispenseCatalase() {
 function triggerEffervescence_Sub(fluidId, frothId, speedMs, frothHeight) {
     const tubeFluid = document.getElementById(fluidId);
     const froth = document.getElementById(frothId);
-    
+
     if (!tubeFluid || !froth) return;
 
     // Grow the white froth layer UPWARDS (using pixel height)
@@ -2022,27 +2043,27 @@ function triggerEffervescence_Sub(fluidId, frothId, speedMs, frothHeight) {
     let interval = setInterval(() => {
         let bubble = document.createElement('div');
         bubble.classList.add('enz-bubble');
-        
-        let size = Math.random() * 6 + 2; 
-        let leftPos = Math.random() * 80 + 10; 
-        let duration = Math.random() * 0.5 + 0.3; 
-        
+
+        let size = Math.random() * 6 + 2;
+        let leftPos = Math.random() * 80 + 10;
+        let duration = Math.random() * 0.5 + 0.3;
+
         bubble.style.width = size + 'px';
         bubble.style.height = size + 'px';
         bubble.style.left = leftPos + '%';
         bubble.style.animationDuration = duration + 's';
-        bubble.style.setProperty('--rand', Math.random()); 
+        bubble.style.setProperty('--rand', Math.random());
 
         tubeFluid.appendChild(bubble);
 
         setTimeout(() => {
-            if(tubeFluid.contains(bubble)) bubble.remove();
+            if (tubeFluid.contains(bubble)) bubble.remove();
         }, duration * 1000);
 
     }, speedMs);
 
     subState.intervals.push(interval);
-    
+
     // Stop bubbling after 8 seconds 
     setTimeout(() => {
         clearInterval(interval);
@@ -2161,7 +2182,7 @@ function showLab15_6Intro() {
 
 function renderLab15_6Canvas(workspace) {
     let uiHtml = '';
-    
+
     const styleBlock = `
         <style>
             .dist-grid { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; padding: 30px; border-radius: 16px; box-shadow: inset 0 -10px 20px rgba(0,0,0,0.5); background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
@@ -2183,7 +2204,7 @@ function renderLab15_6Canvas(workspace) {
             .tube-wrapper { position: relative; display: inline-block; }
         </style>
     `;
-    
+
     if (distState.phase === 'prep') {
         uiHtml = styleBlock + `
             <div style="text-align: center; width: 100%;">
@@ -2203,11 +2224,11 @@ function renderLab15_6Canvas(workspace) {
                 <div class="dist-grid">
                     
                     ${[
-                        { id: 'a', name: 'TUBE A', tissue: 'Testa', color: '#94a3b8', fluid: 'rgba(139, 69, 19, 0.4)' },
-                        { id: 'b', name: 'TUBE B', tissue: 'Cotyledon', color: '#facc15', fluid: 'rgba(245, 245, 220, 0.8)' },
-                        { id: 'c', name: 'TUBE C', tissue: 'Plumule', color: '#10b981', fluid: 'rgba(173, 255, 173, 0.6)' },
-                        { id: 'd', name: 'TUBE D', tissue: 'Radicle', color: '#38bdf8', fluid: 'rgba(240, 255, 240, 0.6)' }
-                    ].map((tube, index) => `
+                { id: 'a', name: 'TUBE A', tissue: 'Testa', color: '#94a3b8', fluid: 'rgba(139, 69, 19, 0.4)' },
+                { id: 'b', name: 'TUBE B', tissue: 'Cotyledon', color: '#facc15', fluid: 'rgba(245, 245, 220, 0.8)' },
+                { id: 'c', name: 'TUBE C', tissue: 'Plumule', color: '#10b981', fluid: 'rgba(173, 255, 173, 0.6)' },
+                { id: 'd', name: 'TUBE D', tissue: 'Radicle', color: '#38bdf8', fluid: 'rgba(240, 255, 240, 0.6)' }
+            ].map((tube, index) => `
                         <div style="text-align: center; flex: 1; min-width: 80px;">
                             <div class="tube-wrapper">
                                 ${index === 0 ? `
@@ -2261,16 +2282,16 @@ function dispenseH2O2_Dist() {
 
     setTimeout(() => {
         // Tube A (Testa): Dead tissue. Trace amounts of catalase. Foam ~0.2cm (4px)
-        triggerEffervescence_Dist('fluid-dist-a', 'froth-dist-a', 900, 4); 
-        
+        triggerEffervescence_Dist('fluid-dist-a', 'froth-dist-a', 900, 4);
+
         // Tube B (Cotyledon): Storage. Moderate catalase. Foam ~2.5cm (50px)
-        triggerEffervescence_Dist('fluid-dist-b', 'froth-dist-b', 50, 50); 
-        
+        triggerEffervescence_Dist('fluid-dist-b', 'froth-dist-b', 50, 50);
+
         // Tube C (Plumule): Actively growing shoot. High catalase. Foam ~4.5cm (90px)
-        triggerEffervescence_Dist('fluid-dist-c', 'froth-dist-c', 25, 90); 
-        
+        triggerEffervescence_Dist('fluid-dist-c', 'froth-dist-c', 25, 90);
+
         // Tube D (Radicle): Actively growing root. Highest metabolism/catalase. Foam ~5.5cm (110px)
-        triggerEffervescence_Dist('fluid-dist-d', 'froth-dist-d', 15, 110); 
+        triggerEffervescence_Dist('fluid-dist-d', 'froth-dist-d', 15, 110);
     }, 300);
 }
 
@@ -2278,7 +2299,7 @@ function dispenseH2O2_Dist() {
 function triggerEffervescence_Dist(fluidId, frothId, speedMs, frothHeight) {
     const tubeFluid = document.getElementById(fluidId);
     const froth = document.getElementById(frothId);
-    
+
     if (!tubeFluid || !froth) return;
 
     // Grow the white froth layer UPWARDS (using pixel height)
@@ -2288,27 +2309,27 @@ function triggerEffervescence_Dist(fluidId, frothId, speedMs, frothHeight) {
     let interval = setInterval(() => {
         let bubble = document.createElement('div');
         bubble.classList.add('enz-bubble');
-        
-        let size = Math.random() * 6 + 2; 
-        let leftPos = Math.random() * 80 + 10; 
-        let duration = Math.random() * 0.5 + 0.3; 
-        
+
+        let size = Math.random() * 6 + 2;
+        let leftPos = Math.random() * 80 + 10;
+        let duration = Math.random() * 0.5 + 0.3;
+
         bubble.style.width = size + 'px';
         bubble.style.height = size + 'px';
         bubble.style.left = leftPos + '%';
         bubble.style.animationDuration = duration + 's';
-        bubble.style.setProperty('--rand', Math.random()); 
+        bubble.style.setProperty('--rand', Math.random());
 
         tubeFluid.appendChild(bubble);
 
         setTimeout(() => {
-            if(tubeFluid.contains(bubble)) bubble.remove();
+            if (tubeFluid.contains(bubble)) bubble.remove();
         }, duration * 1000);
 
     }, speedMs);
 
     distState.intervals.push(interval);
-    
+
     // Stop bubbling after 8 seconds 
     setTimeout(() => {
         clearInterval(interval);
@@ -2405,7 +2426,7 @@ function showLab13_1Intro() {
 
 function renderLab13_1Canvas(workspace) {
     let uiHtml = '';
-    
+
     // CSS for the Petri dishes and carrots
     const styleBlock = `
         <style>
@@ -2440,7 +2461,7 @@ function renderLab13_1Canvas(workspace) {
 
     // Calculate Physical Pixel Widths
     // Base: 5.0 cm = 150px (30px per cm)
-    let w_base = 150; 
+    let w_base = 150;
     let w_dw = (osmoState.phase === 'ready' || osmoState.phase === 'measured') ? 159 : w_base;    // 5.3 cm
     let w_nacl1 = (osmoState.phase === 'ready' || osmoState.phase === 'measured') ? 138 : w_base; // 4.6 cm
     let w_nacl2 = (osmoState.phase === 'ready' || osmoState.phase === 'measured') ? 129 : w_base; // 4.3 cm
@@ -2531,13 +2552,13 @@ function renderLab13_1Canvas(workspace) {
 function startOsmosisIncubation() {
     osmoState.phase = 'incubating';
     renderLab13_1Canvas(document.getElementById('simulation-render-target'));
-    
+
     let countdown = setInterval(() => {
         osmoState.timer--;
-        
+
         let lcd = document.getElementById('osmo-timer-lcd');
         if (lcd) lcd.innerText = osmoState.timer;
-        
+
         if (osmoState.timer <= 0) {
             clearInterval(countdown);
             osmoState.phase = 'ready';
@@ -2690,7 +2711,7 @@ function showLab13_2Intro() {
 
 function renderLab13_2Canvas(workspace) {
     let uiHtml = '';
-    
+
     const styleBlock = `
         <style>
             .coco-grid { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; padding: 25px; border-radius: 16px; box-shadow: inset 0 -10px 20px rgba(0,0,0,0.5); background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); }
@@ -2792,13 +2813,13 @@ function renderLab13_2Canvas(workspace) {
 function startCocoIncubation() {
     cocoState.phase = 'incubating';
     renderLab13_2Canvas(document.getElementById('simulation-render-target'));
-    
+
     let countdown = setInterval(() => {
         cocoState.timer--;
-        
+
         let lcd = document.getElementById('coco-timer-lcd');
         if (lcd) lcd.innerText = cocoState.timer;
-        
+
         if (cocoState.timer <= 0) {
             clearInterval(countdown);
             cocoState.phase = 'ready';
@@ -2977,7 +2998,7 @@ function renderLab13_3Canvas(workspace) {
 
 function applyStomaSolution(sol) {
     stomaState.solution = sol;
-    
+
     if (sol === 'water') {
         document.getElementById('btn-stoma-water').innerHTML = `<i class="fas fa-spinner fa-spin"></i> Incubating 5 Mins...`;
         document.getElementById('btn-stoma-nacl').innerHTML = `Flush with 1M NaCl`;
@@ -2996,8 +3017,8 @@ function applyStomaSolution(sol) {
 }
 
 function stomaLoop() {
-    const canvas = document.getElementById('canvas-stoma'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stoma'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics Engine: Target states based on osmosis
     let targetAperture = 5; // Default resting
@@ -3022,24 +3043,24 @@ function stomaLoop() {
     // They are jigsaw-puzzle shaped and transparent (no chloroplasts)
     ctx.strokeStyle = 'rgba(34, 197, 94, 0.4)'; // Faint green cell walls
     ctx.lineWidth = 2;
-    ctx.fillStyle = `rgba(187, 247, 208, ${0.3 + (stomaState.turgor*0.2)})`; // Fill changes slightly with turgor
+    ctx.fillStyle = `rgba(187, 247, 208, ${0.3 + (stomaState.turgor * 0.2)})`; // Fill changes slightly with turgor
 
     // Draw some random interlocking polygons to simulate pavement cells
     const cellPaths = [
-        [[0,0], [100,20], [150,-50], [0,-80]],
-        [[100,20], [250,10], [300,80], [150,100]],
-        [[0,80], [120,90], [100,180], [0,200]],
-        [[250,10], [400,0], [400,150], [280,120]],
-        [[100,180], [220,150], [280,280], [150,350], [0,350]],
-        [[280,120], [400,150], [400,350], [280,280]]
+        [[0, 0], [100, 20], [150, -50], [0, -80]],
+        [[100, 20], [250, 10], [300, 80], [150, 100]],
+        [[0, 80], [120, 90], [100, 180], [0, 200]],
+        [[250, 10], [400, 0], [400, 150], [280, 120]],
+        [[100, 180], [220, 150], [280, 280], [150, 350], [0, 350]],
+        [[280, 120], [400, 150], [400, 350], [280, 280]]
     ];
 
     cellPaths.forEach(path => {
         ctx.beginPath();
         ctx.moveTo(path[0][0], path[0][1]);
-        for(let i=1; i<path.length; i++) ctx.lineTo(path[i][0], path[i][1]);
+        for (let i = 1; i < path.length; i++) ctx.lineTo(path[i][0], path[i][1]);
         ctx.closePath();
-        
+
         // If plasmolysis is happening, pull the cytoplasm (fill) away from the cell walls
         if (stomaState.turgor < 0.3) {
             ctx.stroke(); // Draw wall
@@ -3055,13 +3076,13 @@ function stomaLoop() {
     // --- 2. Draw The Stoma (Guard Cells) ---
     // Left Guard Cell
     ctx.save();
-    ctx.translate(cx - (stomaState.aperture/2) - 15, cy);
+    ctx.translate(cx - (stomaState.aperture / 2) - 15, cy);
     drawGuardCell(ctx, -1, stomaState.turgor, stomaState.aperture);
     ctx.restore();
 
     // Right Guard Cell
     ctx.save();
-    ctx.translate(cx + (stomaState.aperture/2) + 15, cy);
+    ctx.translate(cx + (stomaState.aperture / 2) + 15, cy);
     drawGuardCell(ctx, 1, stomaState.turgor, stomaState.aperture);
     ctx.restore();
 
@@ -3070,7 +3091,7 @@ function stomaLoop() {
     if (stomaState.aperture > 1) {
         ctx.fillStyle = 'rgba(0, 50, 0, 0.8)';
         ctx.beginPath();
-        ctx.ellipse(cx, cy, stomaState.aperture/2, 50, 0, 0, Math.PI*2);
+        ctx.ellipse(cx, cy, stomaState.aperture / 2, 50, 0, 0, Math.PI * 2);
         ctx.fill();
     }
 
@@ -3080,45 +3101,45 @@ function stomaLoop() {
 function drawGuardCell(ctx, direction, turgor, aperture) {
     // direction: -1 for left, 1 for right
     // The more turgid the cell, the more the thin outer wall bows outward.
-    let bowOuter = 30 + (turgor * 40); 
+    let bowOuter = 30 + (turgor * 40);
     let bowInner = 10 + (aperture * 0.5); // Inner thick wall bends slightly when open
     let height = 120;
 
     // Fill Color (Greener when turgid)
-    ctx.fillStyle = `rgba(34, 197, 94, ${0.6 + (turgor*0.4)})`;
-    
+    ctx.fillStyle = `rgba(34, 197, 94, ${0.6 + (turgor * 0.4)})`;
+
     // Draw the kidney bean shape
     ctx.beginPath();
-    ctx.moveTo(0, -height/2);
+    ctx.moveTo(0, -height / 2);
     // Outer thin wall
-    ctx.quadraticCurveTo(direction * bowOuter, 0, 0, height/2);
+    ctx.quadraticCurveTo(direction * bowOuter, 0, 0, height / 2);
     // Inner thick wall
-    ctx.quadraticCurveTo(direction * bowInner, 0, 0, -height/2);
+    ctx.quadraticCurveTo(direction * bowInner, 0, 0, -height / 2);
     ctx.fill();
 
     // Draw the Thick Inner Wall (Key biological feature!)
     ctx.strokeStyle = '#064e3b'; // Dark green
     ctx.lineWidth = 6;
     ctx.beginPath();
-    ctx.moveTo(0, -height/2);
-    ctx.quadraticCurveTo(direction * bowInner, 0, 0, height/2);
+    ctx.moveTo(0, -height / 2);
+    ctx.quadraticCurveTo(direction * bowInner, 0, 0, height / 2);
     ctx.stroke();
 
     // Draw the Thin Outer Wall
     ctx.strokeStyle = '#15803d';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(0, -height/2);
-    ctx.quadraticCurveTo(direction * bowOuter, 0, 0, height/2);
+    ctx.moveTo(0, -height / 2);
+    ctx.quadraticCurveTo(direction * bowOuter, 0, 0, height / 2);
     ctx.stroke();
 
     // Add Chloroplasts! (Guard cells have them, regular epidermal cells don't)
     ctx.fillStyle = '#14532d'; // Very dark green
     // Pseudo-random but fixed positions based on the curve
-    for (let i = -40; i <= 40; i+=20) {
-        let xOffset = direction * (bowOuter/2) * (1 - Math.abs(i)/60);
+    for (let i = -40; i <= 40; i += 20) {
+        let xOffset = direction * (bowOuter / 2) * (1 - Math.abs(i) / 60);
         ctx.beginPath();
-        ctx.arc(xOffset, i, 4, 0, Math.PI*2);
+        ctx.arc(xOffset, i, 4, 0, Math.PI * 2);
         ctx.fill();
     }
 }
@@ -3234,7 +3255,7 @@ function renderLab16_1Canvas(workspace) {
     // Calculate real-time CSS transition durations based on our simulation speed.
     // Let's say 1 simulated minute = 2 real seconds.
     // Time to decolorize = target * 2s.
-    let simMultiplier = 2; 
+    let simMultiplier = 2;
 
     let uiHtml = styleBlock + `
         <div style="width: 100%;">
@@ -3290,7 +3311,7 @@ function startDehydroTimer() {
     // Trigger the CSS color transitions for the tubes!
     // Reduced Methylene blue is colorless, revealing the beige yeast suspension beneath.
     const beigeColor = 'rgba(245, 245, 220, 0.9)';
-    
+
     // Tubes with yeast will transition to beige. Tube 0% (Water + Dye) stays blue forever.
     setTimeout(() => {
         document.getElementById('fluid-conc-100').style.backgroundColor = beigeColor;
@@ -3511,28 +3532,28 @@ function renderLab17_1Canvas(workspace) {
         </div>
     `;
 
-    if(transState.animId) cancelAnimationFrame(transState.animId);
+    if (transState.animId) cancelAnimationFrame(transState.animId);
     transLoop();
 }
 
 // NEW LOGGING FUNCTION
-window.logTransWeight = function(e) {
+window.logTransWeight = function (e) {
     let t = transState.timeMins;
     let spPrefix = transState.species === 'mango' ? 'm' : 's';
     let inputId = spPrefix + '_w' + t;
     let inputEl = document.getElementById(inputId);
-    
+
     if (inputEl) {
         // Automatically insert the weight into the correct table cell
         inputEl.value = transState.data[transState.species][t].toFixed(2);
-        
+
         // Visual feedback on the button
         let btn = e.currentTarget;
         let oldHtml = btn.innerHTML;
         btn.innerHTML = `<i class="fas fa-check"></i> Recorded at ${t} mins`;
         btn.style.background = '#10b981';
         btn.style.color = '#fff';
-        
+
         setTimeout(() => {
             btn.innerHTML = oldHtml;
             btn.style.background = '#facc15';
@@ -3546,7 +3567,7 @@ function switchTransSpecies(sp) {
     transState.species = sp;
     transState.phase = 'idle';
     transState.timeMins = 0;
-    
+
     // Re-render the canvas to show the fresh setup
     renderLab17_1Canvas(document.getElementById('simulation-render-target'));
 }
@@ -3558,11 +3579,11 @@ function startTransHanging() {
     renderLab17_1Canvas(document.getElementById('simulation-render-target'));
 
     let targetTime = transState.timeMins + 15;
-    
+
     let fastForward = setInterval(() => {
         transState.timeMins++;
         document.getElementById('trans-timer-lcd').innerText = transState.timeMins;
-        
+
         if (transState.timeMins >= targetTime) {
             clearInterval(fastForward);
             transState.phase = 'weighing';
@@ -3572,18 +3593,18 @@ function startTransHanging() {
 }
 
 function transLoop() {
-    const canvas = document.getElementById('canvas-trans'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-trans'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const cx = canvas.width / 2;
 
     if (transState.phase === 'hanging') {
         // Draw clothesline
         ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 30); ctx.lineTo(canvas.width, 30); ctx.stroke();
-        
+
         // Sway calculation based on wind
         let sway = Math.sin(performance.now() / 300) * 10;
-        
+
         // Wilt calculation based on species and time
         // Sunflower wilts heavily (droops). Mango stays firm.
         let wiltFactor = 0;
@@ -3593,53 +3614,53 @@ function transLoop() {
 
         // Draw Leaves
         ctx.fillStyle = transState.species === 'mango' ? '#064e3b' : '#22c55e'; // Mango is dark/thick, Sunflower is bright/thin
-        
-        for(let i=0; i<5; i++) {
-            let lx = cx - 80 + (i*40);
-            
+
+        for (let i = 0; i < 5; i++) {
+            let lx = cx - 80 + (i * 40);
+
             // String to leaf
-            ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(lx, 30); ctx.lineTo(lx + (sway*0.5), 60); ctx.stroke();
-            
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(lx, 30); ctx.lineTo(lx + (sway * 0.5), 60); ctx.stroke();
+
             // Draw Leaf (Ellipse that droops)
             ctx.save();
-            ctx.translate(lx + (sway*0.5), 60);
-            ctx.rotate((sway * 0.02) + (i%2==0 ? 0.2 : -0.2)); // Wind rotation
-            
+            ctx.translate(lx + (sway * 0.5), 60);
+            ctx.rotate((sway * 0.02) + (i % 2 == 0 ? 0.2 : -0.2)); // Wind rotation
+
             ctx.beginPath();
             if (transState.species === 'mango') {
                 // Long, rigid mango leaf
-                ctx.ellipse(0, 30, 10, 40, 0, 0, Math.PI*2);
+                ctx.ellipse(0, 30, 10, 40, 0, 0, Math.PI * 2);
             } else {
                 // Broad sunflower leaf that wilts (gets longer/thinner and bends)
-                ctx.ellipse(0, 20 + (wiltFactor*0.5), 18 - (wiltFactor*0.1), 25 + (wiltFactor*0.3), 0, 0, Math.PI*2);
+                ctx.ellipse(0, 20 + (wiltFactor * 0.5), 18 - (wiltFactor * 0.1), 25 + (wiltFactor * 0.3), 0, 0, Math.PI * 2);
             }
             ctx.fill();
-            
+
             // Leaf veins
             ctx.strokeStyle = transState.species === 'mango' ? '#022c22' : '#166534';
             ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, transState.species==='mango' ? 65 : (40 + wiltFactor)); ctx.stroke();
-            
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, transState.species === 'mango' ? 65 : (40 + wiltFactor)); ctx.stroke();
+
             ctx.restore();
         }
     } else {
         // Phase is WEIGHING or IDLE (Inside on the balance)
         ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, canvas.width, canvas.height); // Dark lab background
-        
+
         // Balance Pan
-        ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.ellipse(cx, 160, 80, 20, 0, 0, Math.PI*2); ctx.fill();
-        
+        ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.ellipse(cx, 160, 80, 20, 0, 0, Math.PI * 2); ctx.fill();
+
         // Leaves bundled on the pan
         ctx.fillStyle = transState.species === 'mango' ? '#064e3b' : '#22c55e';
         let wiltFactor = transState.species === 'sunflower' ? (transState.timeMins / 60) * 15 : 0; // Less squish visually when flat
-        
-        for(let i=0; i<5; i++) {
+
+        for (let i = 0; i < 5; i++) {
             ctx.save();
-            ctx.translate(cx - 20 + (i*10), 150 - (i*5));
-            ctx.rotate(1.0 + (i*0.5));
+            ctx.translate(cx - 20 + (i * 10), 150 - (i * 5));
+            ctx.rotate(1.0 + (i * 0.5));
             ctx.beginPath();
-            if (transState.species === 'mango') ctx.ellipse(0, 0, 10, 40, 0, 0, Math.PI*2);
-            else ctx.ellipse(0, 0, 18 - wiltFactor, 25, 0, 0, Math.PI*2);
+            if (transState.species === 'mango') ctx.ellipse(0, 0, 10, 40, 0, 0, Math.PI * 2);
+            else ctx.ellipse(0, 0, 18 - wiltFactor, 25, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
         }

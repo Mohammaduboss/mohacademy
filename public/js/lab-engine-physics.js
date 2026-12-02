@@ -70,7 +70,7 @@ let solidDensityState = {
 
 let relDensityState = {
     activeStone: 0,
-    stones: [ {id: 1, w: 0.50, d: 2.5}, {id: 2, w: 0.80, d: 2.7}, {id: 3, w: 1.20, d: 2.4}, {id: 4, w: 1.50, d: 2.6}, {id: 5, w: 2.00, d: 2.8} ],
+    stones: [{ id: 1, w: 0.50, d: 2.5 }, { id: 2, w: 0.80, d: 2.7 }, { id: 3, w: 1.20, d: 2.4 }, { id: 4, w: 1.50, d: 2.6 }, { id: 5, w: 2.00, d: 2.8 }],
     medium: 'air', // air, water, oil
     animY: 0,
     animFrameId: null
@@ -79,17 +79,17 @@ let relDensityState = {
 let rubberBandState = { mass: 0, clampY: 100, stretch: 0, baseLength: 10, animFrameId: null };
 
 let oscState = { // Shared state for M3:03 Cantilever & M4:04 Spring
-    type: 'cantilever', 
-    mass: 0.1, 
+    type: 'cantilever',
+    mass: 0.1,
     k: 35.0, // Stiffness constant
-    effectiveMass: 0.05, 
-    phase: 0, 
-    omega: 0, 
-    isOscillating: false, 
+    effectiveMass: 0.05,
+    phase: 0,
+    omega: 0,
+    isOscillating: false,
     amplitude: 0,
-    swRunning: false, 
-    swTime: 0, 
-    swLastTime: 0, 
+    swRunning: false,
+    swTime: 0,
+    swLastTime: 0,
     animId: null
 };
 
@@ -100,33 +100,33 @@ let concurrentState = { mass: 0, l0: 10.0, l1: 15.0, l2: 10.0, beta: 90, animId:
 
 let pulleyState = { massB: 235, massA: 200, h: 40, yPos: 0, isMoving: false, time: 0, totalTime: 0, animId: null };
 
-let soundState = { 
-    freq: 256, 
-    tubeL: 10.0, 
-    isRinging: false, 
-    audioCtx: null, 
-    oscillator: null, 
-    gainNode: null, 
+let soundState = {
+    freq: 256,
+    tubeL: 10.0,
+    isRinging: false,
+    audioCtx: null,
+    oscillator: null,
+    gainNode: null,
     animId: null,
     v: 34300, // Speed of sound cm/s
     endCorrection: 1.5 // cm
 };
 // NEW VOL 2 MAINSTREAMS (LATENT HEAT & OPTICS)
-let vaporState = { 
-    mass: 650.5, 
-    power: 1000, 
-    time: 0, 
-    isBoiling: false, 
+let vaporState = {
+    mass: 650.5,
+    power: 1000,
+    time: 0,
+    isBoiling: false,
     latentHeat: 2260, // J/g
     bubbles: [],
     lastTick: 0,
-    animId: null 
+    animId: null
 };
 
 let opticsState = {
     focalLength: 15.0, // Fixed physical property of the virtual lens
-    u: 25.0, 
-    v: 50.0, 
+    u: 25.0,
+    v: 50.0,
     animId: null
 };
 // NEW STATE VARIABLES FOR H1-10, H3-12, LW4-16
@@ -170,10 +170,10 @@ let st19State = { activeResistor: 'none', reading: 0, animId: null }; // Ohmmete
 let st21State = { phase: 'idle', time: 0, voltage: 0, lastTick: 0, animId: null }; // Build Capacitor
 let st22State = { activeBox: 'none', current: 0.00, animId: null }; // Blackbox Series/Parallel
 // UPPER SIXTH (VOL 2) STATION STATES
-let stV2_1State = { tubeL: 15.0, freq: 256, isRinging: false, audioCtx: null, oscillator: null, gainNode: null, v: 34300, endCorrection: 1.5, animId: null }; 
-let stV2_2State = { activeBox: 'none', current: 0.00, animId: null }; 
-let stV2_3State = { load: 'none', trueUnknown: 78.5, animY: 0, animId: null }; 
-let stV2_4State = { activeTool: 'idle', trueMass: 4.25, trueL: 85.0, trueD: 0.56, displayVal: '---', unit: '', animId: null }; 
+let stV2_1State = { tubeL: 15.0, freq: 256, isRinging: false, audioCtx: null, oscillator: null, gainNode: null, v: 34300, endCorrection: 1.5, animId: null };
+let stV2_2State = { activeBox: 'none', current: 0.00, animId: null };
+let stV2_3State = { load: 'none', trueUnknown: 78.5, animY: 0, animId: null };
+let stV2_4State = { activeTool: 'idle', trueMass: 4.25, trueL: 85.0, trueD: 0.56, displayVal: '---', unit: '', animId: null };
 let stV2_5State = { activeBox: 'none', isConnected: false, time: 0, current: 0, lastTick: 0, animId: null };
 // BATCH 4 STATION STATES (VOL 2)
 let stV2_6State = { mass: 0, l: 95.0, b: 2.5, d: 0.5, animY: 0, animId: null }; // Young's Modulus
@@ -202,7 +202,7 @@ function getFallbackBlueprint(code) {
     // Map the GCE codes directly to their visual engines
     let engine = "simple_pendulum"; // Default failsafe
     let title = "Physics Experiment: " + code;
-    
+
     // ==========================================
     // LOWER SIXTH MECHANICS & THERMAL
     // ==========================================
@@ -218,7 +218,7 @@ function getFallbackBlueprint(code) {
     else if (code === 'H2:01') engine = "thermal_cooling_water";
     else if (code === 'H2:03') engine = "thermal_heating_candle";
     else if (code === 'H2:04') engine = "thermal_wax_melting";
-    
+
     // ==========================================
     // UPPER SIXTH ADVANCED MECHANICS & WAVES
     // ==========================================
@@ -228,7 +228,7 @@ function getFallbackBlueprint(code) {
     else if (code === 'M7:07') engine = "concurrent_forces";
     else if (code === 'M8:08') engine = "simple_pulley";
     else if (code === 'SW1:09') engine = "sound_resonance";
-    
+
     // ==========================================
     // UPPER SIXTH THERMAL & OPTICS
     // ==========================================
@@ -238,7 +238,7 @@ function getFallbackBlueprint(code) {
     else if (code === 'LW4:16') engine = "optical_parallax"; // <-- Fixed: Added the missing optical pins route
     else if (code === 'LW5:17') engine = "optical_bench";
     else if (code === 'LW6:18') engine = "optical_bench";    // <-- Fixed: LW6 uses the optical bench, not parallax
-    
+
     // ==========================================
     // ELECTRICITY, MAGNETISM & RADIOACTIVITY
     // ==========================================
@@ -249,7 +249,7 @@ function getFallbackBlueprint(code) {
     else if (code === 'EL2:24') engine = "elec_capacitor";
     else if (code === 'R1:27') engine = "radio_cubes";
     else if (code === 'R2:28') engine = "radio_burette";
-    
+
     // ==========================================
     // GCE STATION EXPERIMENTS (BATCH 1 - 5)
     // ==========================================
@@ -268,7 +268,7 @@ function getFallbackBlueprint(code) {
     else if (code === 'S19:13') engine = "station_ohmmeter_resistors";
     else if (code === 'S21:14') engine = "station_build_capacitor";
     else if (code === 'S22:15') engine = "station_blackbox_series_parallel";
-    
+
     // ==========================================
     // UPPER SIXTH STATION EXPERIMENTS (VOL 2)
     // ==========================================
@@ -322,7 +322,7 @@ function setupLabWorkspace() {
     globalExperimentBlueprint.instructions.forEach((step, idx) => {
         manualBox.innerHTML += `
             <div style="display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;">
-                <span style="background:var(--sim-accent); color:#0f172a; font-weight:800; padding:2px 8px; border-radius:4px; font-size:0.85rem; flex-shrink:0;">${idx+1}</span>
+                <span style="background:var(--sim-accent); color:#0f172a; font-weight:800; padding:2px 8px; border-radius:4px; font-size:0.85rem; flex-shrink:0;">${idx + 1}</span>
                 <p style="margin:0; color:#cbd5e1; font-size:0.9rem; line-height:1.5;">${step}</p>
             </div>
         `;
@@ -334,73 +334,73 @@ function setupLabWorkspace() {
     // HARD OVERRIDE FAILSAFE (FLATTENED AND FIXED)
     if (!structure || structure.length === 0 || (engine === 'circular_constant' && structure[0].key === 'h')) {
         if (engine === "circular_constant" || engine === "vernier_caliper") {
-            structure = [ { key: "object", label: "Container", type: "text" }, { key: "d", label: "Diameter, d / cm", type: "number", step: "0.01" }, { key: "c", label: "Circumference, C / cm", type: "number", step: "0.1" } ];
+            structure = [{ key: "object", label: "Container", type: "text" }, { key: "d", label: "Diameter, d / cm", type: "number", step: "0.01" }, { key: "c", label: "Circumference, C / cm", type: "number", step: "0.1" }];
         } else if (engine === "liquid_density") {
-            structure = [ { key: "v", label: "Volume, V / cm³", type: "number", step: "1" }, { key: "m1", label: "Mass M1 / g", type: "number", step: "0.1" }, { key: "m2", label: "Mass M2 / g", type: "number", step: "0.1" }, { key: "m", label: "Mass m / g", type: "number", step: "0.1" } ];
+            structure = [{ key: "v", label: "Volume, V / cm³", type: "number", step: "1" }, { key: "m1", label: "Mass M1 / g", type: "number", step: "0.1" }, { key: "m2", label: "Mass M2 / g", type: "number", step: "0.1" }, { key: "m", label: "Mass m / g", type: "number", step: "0.1" }];
         } else if (engine === "average_mass_nails") {
-            structure = [ { key: "n", label: "Number of nails, n", type: "number", step: "1" }, { key: "m", label: "Total Mass, m / g", type: "number", step: "0.1" } ];
+            structure = [{ key: "n", label: "Number of nails, n", type: "number", step: "1" }, { key: "m", label: "Total Mass, m / g", type: "number", step: "0.1" }];
         } else if (engine === "simple_pendulum") {
-            structure = [ { key: "l", label: "L / cm", type: "number", step: "0.1" }, { key: "t1", label: "t1 / s", type: "number", step: "0.01" }, { key: "t2", label: "t2 / s", type: "number", step: "0.01" }, { key: "tav", label: "t_av / s", type: "number", step: "0.01" }, { key: "tperiod", label: "T / s", type: "number", step: "0.01" }, { key: "tsq", label: "T² / s²", type: "number", step: "0.01" } ];
+            structure = [{ key: "l", label: "L / cm", type: "number", step: "0.1" }, { key: "t1", label: "t1 / s", type: "number", step: "0.01" }, { key: "t2", label: "t2 / s", type: "number", step: "0.01" }, { key: "tav", label: "t_av / s", type: "number", step: "0.01" }, { key: "tperiod", label: "T / s", type: "number", step: "0.01" }, { key: "tsq", label: "T² / s²", type: "number", step: "0.01" }];
         } else if (engine === "inclined_plane") {
-            structure = [ { key: "h", label: "h / cm", type: "number", step: "0.1" }, { key: "t", label: "Time, t / s", type: "number", step: "0.01" }, { key: "tsq", label: "t² / s²", type: "number", step: "0.01" } ];
+            structure = [{ key: "h", label: "h / cm", type: "number", step: "0.1" }, { key: "t", label: "Time, t / s", type: "number", step: "0.01" }, { key: "tsq", label: "t² / s²", type: "number", step: "0.01" }];
         } else if (engine === "loaded_cantilever") {
-            structure = [ { key: "l", label: "L / cm", type: "number", step: "1" }, { key: "h", label: "Height, h / cm", type: "number", step: "0.1" } ];
+            structure = [{ key: "l", label: "L / cm", type: "number", step: "1" }, { key: "h", label: "Height, h / cm", type: "number", step: "0.1" }];
         } else if (engine === "hookes_law") {
-            structure = [ { key: "m", label: "Mass, m / g", type: "number", step: "1" }, { key: "w", label: "Weight, w / N", type: "number", step: "0.01" }, { key: "ptr", label: "Pointer / cm", type: "number", step: "0.1" }, { key: "e", label: "Extension, e / cm", type: "number", step: "0.1" } ];
+            structure = [{ key: "m", label: "Mass, m / g", type: "number", step: "1" }, { key: "w", label: "Weight, w / N", type: "number", step: "0.01" }, { key: "ptr", label: "Pointer / cm", type: "number", step: "0.1" }, { key: "e", label: "Extension, e / cm", type: "number", step: "0.1" }];
         } else if (engine === "solid_density") {
-            structure = [ { key: "m", label: "Mass, m / g", type: "number", step: "0.1" }, { key: "v1", label: "Volume V1 / cm³", type: "number", step: "1" }, { key: "v2", label: "Volume V2 / cm³", type: "number", step: "1" }, { key: "v", label: "Volume V / cm³", type: "number", step: "1" } ];
+            structure = [{ key: "m", label: "Mass, m / g", type: "number", step: "0.1" }, { key: "v1", label: "Volume V1 / cm³", type: "number", step: "1" }, { key: "v2", label: "Volume V2 / cm³", type: "number", step: "1" }, { key: "v", label: "Volume V / cm³", type: "number", step: "1" }];
         } else if (engine === "relative_density") {
-            structure = [ { key: "w1", label: "W1 (Air) / N", type: "number", step: "0.01" }, { key: "w2", label: "W2 (Water) / N", type: "number", step: "0.01" }, { key: "w3", label: "W3 (Oil) / N", type: "number", step: "0.01" }, { key: "u", label: "Loss U / N", type: "number", step: "0.01" }, { key: "v", label: "Loss V / N", type: "number", step: "0.01" } ];
+            structure = [{ key: "w1", label: "W1 (Air) / N", type: "number", step: "0.01" }, { key: "w2", label: "W2 (Water) / N", type: "number", step: "0.01" }, { key: "w3", label: "W3 (Oil) / N", type: "number", step: "0.01" }, { key: "u", label: "Loss U / N", type: "number", step: "0.01" }, { key: "v", label: "Loss V / N", type: "number", step: "0.01" }];
         } else if (engine === "rubber_elasticity") {
-            structure = [ { key: "m", label: "Mass / g", type: "number", step: "50" }, { key: "w", label: "Weight W / N", type: "number", step: "0.01" }, { key: "l", label: "Length l / cm", type: "number", step: "0.1" }, { key: "e", label: "Ext (l-d) / m", type: "number", step: "0.001" } ];
+            structure = [{ key: "m", label: "Mass / g", type: "number", step: "50" }, { key: "w", label: "Weight W / N", type: "number", step: "0.01" }, { key: "l", label: "Length l / cm", type: "number", step: "0.1" }, { key: "e", label: "Ext (l-d) / m", type: "number", step: "0.001" }];
         } else if (engine === "cantilever_oscillation" || engine === "spring_oscillation") {
-            structure = [ { key: "m", label: "Mass m / kg", type: "number", step: "0.01" }, { key: "t10", label: "Time (10) / s", type: "number", step: "0.01" }, { key: "t", label: "Period T / s", type: "number", step: "0.01" }, { key: "logm", label: "log10(m)", type: "number", step: "0.001" }, { key: "logt2", label: "log10(T²)", type: "number", step: "0.001" } ];
+            structure = [{ key: "m", label: "Mass m / kg", type: "number", step: "0.01" }, { key: "t10", label: "Time (10) / s", type: "number", step: "0.01" }, { key: "t", label: "Period T / s", type: "number", step: "0.01" }, { key: "logm", label: "log10(m)", type: "number", step: "0.001" }, { key: "logt2", label: "log10(T²)", type: "number", step: "0.001" }];
         } else if (engine === "principle_of_moments") {
-            structure = [ { key: "m", label: "Mass m / g", type: "number" }, { key: "l", label: "Distance l / cm", type: "number" }, { key: "inv_l", label: "1/l / cm⁻¹", type: "number" } ];
+            structure = [{ key: "m", label: "Mass m / g", type: "number" }, { key: "l", label: "Distance l / cm", type: "number" }, { key: "inv_l", label: "1/l / cm⁻¹", type: "number" }];
         } else if (engine === "concurrent_forces") {
-            structure = [ { key: "m", label: "Mass m / kg", type: "number" }, { key: "l2", label: "Length L2 / cm", type: "number" }, { key: "beta", label: "Angle β / °", type: "number" }, { key: "t", label: "Tension T / N", type: "number" }, { key: "y", label: "T*cos(β/2)", type: "number" } ];
+            structure = [{ key: "m", label: "Mass m / kg", type: "number" }, { key: "l2", label: "Length L2 / cm", type: "number" }, { key: "beta", label: "Angle β / °", type: "number" }, { key: "t", label: "Tension T / N", type: "number" }, { key: "y", label: "T*cos(β/2)", type: "number" }];
         } else if (engine === "simple_pulley") {
-            structure = [ { key: "h", label: "Distance h / cm", type: "number" }, { key: "t", label: "Time t / s", type: "number" }, { key: "t2", label: "t² / s²", type: "number" } ];
+            structure = [{ key: "h", label: "Distance h / cm", type: "number" }, { key: "t", label: "Time t / s", type: "number" }, { key: "t2", label: "t² / s²", type: "number" }];
         } else if (engine === "sound_resonance") {
-            structure = [ { key: "f", label: "Freq f / Hz", type: "number" }, { key: "inv_f", label: "1/f / s", type: "number" }, { key: "l", label: "Length L / cm", type: "number" } ];
+            structure = [{ key: "f", label: "Freq f / Hz", type: "number" }, { key: "inv_f", label: "1/f / s", type: "number" }, { key: "l", label: "Length L / cm", type: "number" }];
         } else if (engine === "latent_vaporization") {
-            structure = [ { key: "mi", label: "Initial mi / g", type: "number" }, { key: "mf", label: "Final mf / g", type: "number" }, { key: "m", label: "Mass m / kg", type: "number" }, { key: "t", label: "Time t / s", type: "number" }, { key: "pt", label: "Energy Pt / J", type: "number" } ];
+            structure = [{ key: "mi", label: "Initial mi / g", type: "number" }, { key: "mf", label: "Final mf / g", type: "number" }, { key: "m", label: "Mass m / kg", type: "number" }, { key: "t", label: "Time t / s", type: "number" }, { key: "pt", label: "Energy Pt / J", type: "number" }];
         } else if (engine === "optical_bench") {
-            structure = [ { key: "u", label: "Object u / cm", type: "number", step: "0.1" }, { key: "v", label: "Image v / cm", type: "number", step: "0.1" }, { key: "mag", label: "Mag (m = v/u)", type: "number", step: "0.01" } ];    
+            structure = [{ key: "u", label: "Object u / cm", type: "number", step: "0.1" }, { key: "v", label: "Image v / cm", type: "number", step: "0.1" }, { key: "mag", label: "Mag (m = v/u)", type: "number", step: "0.01" }];
         } else if (engine === "calorimetry_mixture") {
-            structure = [ { key: "ms", label: "Mass ms / g", type: "number", step: "0.1" }, { key: "mw", label: "Mass mw / g", type: "number", step: "0.1" }, { key: "theta1", label: "Cold θ1 / °C", type: "number", step: "0.1" }, { key: "theta3", label: "Mix θ3 / °C", type: "number", step: "0.1" }, { key: "dt_cold", label: "(θ3 - θ1)", type: "number", step: "0.1" }, { key: "dt_hot", label: "(100 - θ3)", type: "number", step: "0.1" } ];
+            structure = [{ key: "ms", label: "Mass ms / g", type: "number", step: "0.1" }, { key: "mw", label: "Mass mw / g", type: "number", step: "0.1" }, { key: "theta1", label: "Cold θ1 / °C", type: "number", step: "0.1" }, { key: "theta3", label: "Mix θ3 / °C", type: "number", step: "0.1" }, { key: "dt_cold", label: "(θ3 - θ1)", type: "number", step: "0.1" }, { key: "dt_hot", label: "(100 - θ3)", type: "number", step: "0.1" }];
         } else if (engine === "heat_flow_boundary") {
-            structure = [ { key: "t", label: "Time t / min", type: "number", step: "1" }, { key: "theta1", label: "Hot θ1 / °C", type: "number", step: "0.5" }, { key: "theta2", label: "Cold θ2 / °C", type: "number", step: "0.5" } ];
+            structure = [{ key: "t", label: "Time t / min", type: "number", step: "1" }, { key: "theta1", label: "Hot θ1 / °C", type: "number", step: "0.5" }, { key: "theta2", label: "Cold θ2 / °C", type: "number", step: "0.5" }];
         } else if (engine === "optical_parallax") {
-            structure = [ { key: "u", label: "Object u / cm", type: "number", step: "0.1" }, { key: "v", label: "Image v / cm", type: "number", step: "0.1" }, { key: "uv", label: "uv / cm²", type: "number", step: "1" }, { key: "u_plus_v", label: "(u+v) / cm", type: "number", step: "0.1" } ];
+            structure = [{ key: "u", label: "Object u / cm", type: "number", step: "0.1" }, { key: "v", label: "Image v / cm", type: "number", step: "0.1" }, { key: "uv", label: "uv / cm²", type: "number", step: "1" }, { key: "u_plus_v", label: "(u+v) / cm", type: "number", step: "0.1" }];
         } else if (engine === "elec_resistivity") {
-            structure = [ { key: "l", label: "Length l / cm", type: "number" }, { key: "r", label: "Resistance R / Ω", type: "number" } ];
+            structure = [{ key: "l", label: "Length l / cm", type: "number" }, { key: "r", label: "Resistance R / Ω", type: "number" }];
         } else if (engine === "elec_emf") {
-            structure = [ { key: "i", label: "Current I / A", type: "number" }, { key: "v", label: "Voltage V / V", type: "number" } ];
+            structure = [{ key: "i", label: "Current I / A", type: "number" }, { key: "v", label: "Voltage V / V", type: "number" }];
         } else if (engine === "elec_capacitor") {
-            structure = [ { key: "t", label: "Time t / s", type: "number" }, { key: "v", label: "Voltage V / V", type: "number" } ];
+            structure = [{ key: "t", label: "Time t / s", type: "number" }, { key: "v", label: "Voltage V / V", type: "number" }];
         } else if (engine === "mag_flux") {
-            structure = [ { key: "x", label: "Distance x / cm", type: "number" }, { key: "theta", label: "Angle θ / °", type: "number" } ];
+            structure = [{ key: "x", label: "Distance x / cm", type: "number" }, { key: "theta", label: "Angle θ / °", type: "number" }];
         } else if (engine === "mag_inertia") {
-            structure = [ { key: "n", label: "Pins n", type: "number" }, { key: "inv_n", label: "1/n", type: "number" }, { key: "s", label: "Distance s / cm", type: "number" } ];
+            structure = [{ key: "n", label: "Pins n", type: "number" }, { key: "inv_n", label: "1/n", type: "number" }, { key: "s", label: "Distance s / cm", type: "number" }];
         } else if (engine === "radio_burette") {
-            structure = [ { key: "t", label: "Time t / s", type: "number" }, { key: "v", label: "Vol Flown V / cm³", type: "number" }, { key: "v1", label: "Vol Left V1 / cm³", type: "number" } ];
+            structure = [{ key: "t", label: "Time t / s", type: "number" }, { key: "v", label: "Vol Flown V / cm³", type: "number" }, { key: "v1", label: "Vol Left V1 / cm³", type: "number" }];
         } else if (engine === "radio_cubes") {
-            structure = [ { key: "t", label: "Toss t", type: "number" }, { key: "rem", label: "Removed", type: "number" }, { key: "n", label: "Remaining N", type: "number" } ];    
+            structure = [{ key: "t", label: "Toss t", type: "number" }, { key: "rem", label: "Removed", type: "number" }, { key: "n", label: "Remaining N", type: "number" }];
         } else if (engine && engine.startsWith("thermal_")) {
             if (engine === "thermal_heating_candle") {
-                structure = [ { key: "t", label: "Time t/min", type: "number", step: "0.5" }, { key: "theta1", label: "Heat θ1/°C", type: "number", step: "0.5" }, { key: "theta2", label: "Cool θ2/°C", type: "number", step: "0.5" } ];
+                structure = [{ key: "t", label: "Time t/min", type: "number", step: "0.5" }, { key: "theta1", label: "Heat θ1/°C", type: "number", step: "0.5" }, { key: "theta2", label: "Cool θ2/°C", type: "number", step: "0.5" }];
             } else {
-                structure = [ { key: "t", label: "Time t/min", type: "number", step: "1" }, { key: "temp", label: "Temp θ/°C", type: "number", step: "0.5" } ];
+                structure = [{ key: "t", label: "Time t/min", type: "number", step: "1" }, { key: "temp", label: "Temp θ/°C", type: "number", step: "0.5" }];
             }
         } else {
-            structure = [ { key: 'h', label: 'h / cm', type: 'number', step: '0.1' }, { key: 'theta', label: 'θ / °', type: 'number', step: '1' }, { key: 'sin', label: 'sin θ', type: 'number', step: '0.001' } ];
+            structure = [{ key: 'h', label: 'h / cm', type: 'number', step: '0.1' }, { key: 'theta', label: 'θ / °', type: 'number', step: '1' }, { key: 'sin', label: 'sin θ', type: 'number', step: '0.001' }];
         }
     }
 
     const thead = document.getElementById('table-head-target');
     const tbody = document.getElementById('table-body-target');
-    
+
     let headerHTML = '<tr><th>Reading No.</th>';
     structure.forEach(col => { headerHTML += `<th>${col.label}</th>`; });
     headerHTML += '</tr>';
@@ -474,7 +474,7 @@ function setupLabWorkspace() {
         document.getElementById('calc-lbl-inferences').innerText = "Compare slope S with theoretical Lv (2.26 x 10^6 J/kg)";
     } else if (engine === "optical_bench") {
         document.getElementById('calc-lbl-formula').innerText = "Graphical Analysis / Minimum Turning Point";
-        document.getElementById('calc-lbl-inferences').innerText = "Determine the Focal Length (f) and Physical Significance";    
+        document.getElementById('calc-lbl-inferences').innerText = "Determine the Focal Length (f) and Physical Significance";
     } else if (engine === "calorimetry_mixture") {
         document.getElementById('calc-lbl-formula').innerText = "Slope Intercept Derivation (Δy / Δx)";
         document.getElementById('calc-lbl-inferences').innerText = "Calculate the specific heat capacity (cs) from the slope.";
@@ -483,7 +483,7 @@ function setupLabWorkspace() {
         document.getElementById('calc-lbl-inferences').innerText = "Calculate respective slopes S1 and S2 at t=3 mins.";
     } else if (engine === "optical_parallax") {
         document.getElementById('calc-lbl-formula').innerText = "Slope Intercept Derivation (Δ(uv) / Δ(u+v))";
-        document.getElementById('calc-lbl-inferences').innerText = "Determine the slope (h). How does h compare with f?";    
+        document.getElementById('calc-lbl-inferences').innerText = "Determine the slope (h). How does h compare with f?";
     } else if (engine === "elec_resistivity") {
         document.getElementById('calc-lbl-formula').innerText = "Slope Intercept Derivation (ΔR / Δl)";
         document.getElementById('calc-lbl-inferences').innerText = "Calculate Resistivity ρ = S * A";
@@ -495,17 +495,17 @@ function setupLabWorkspace() {
         document.getElementById('calc-lbl-inferences').innerText = "State the physical significance of the graph's curve";
     } else if (engine.startsWith("mag_")) {
         document.getElementById('calc-lbl-formula').innerText = "Slope Intercept Derivation (ΔY / ΔX)";
-        document.getElementById('calc-lbl-inferences').innerText = "Determine K and state precautions taken";    
+        document.getElementById('calc-lbl-inferences').innerText = "Determine K and state precautions taken";
     } else {
         document.getElementById('calc-lbl-formula').innerText = "Slope Intercept Derivation (Δy / Δx)";
         document.getElementById('calc-lbl-inferences').innerText = "Experimental Inferences & Deductions";
-    } 
+    }
 
     // ==========================================
     // STATION UI OVERRIDE (LEAVES MAINSTREAMS UNTOUCHED)
     // ==========================================
     if (engine && engine.startsWith("station")) {
-        
+
         // 1. Hide the table grid, but KEEP the container visible!
         const style = document.createElement('style');
         style.innerHTML = `
@@ -517,7 +517,7 @@ function setupLabWorkspace() {
         const calcFormulaInput = document.getElementById('calc-slope-formula');
         if (calcFormulaInput) {
             let currentEl = calcFormulaInput;
-            for(let i=0; i<4; i++) { if(currentEl.parentElement) currentEl = currentEl.parentElement; }
+            for (let i = 0; i < 4; i++) { if (currentEl.parentElement) currentEl = currentEl.parentElement; }
             if (currentEl) currentEl.style.display = 'none';
         }
 
@@ -528,7 +528,7 @@ function setupLabWorkspace() {
                 let text = el.textContent.trim();
                 if (text.includes('Graph Paper') || text.includes('Calculations & Deductions') || text.includes('Request AI Evaluation')) {
                     let wrapper = el.closest('button') || el.closest('li') || el.closest('a') || el;
-                    if(wrapper) wrapper.style.display = 'none';
+                    if (wrapper) wrapper.style.display = 'none';
                 }
                 if (text === 'Raw Data Table') {
                     el.textContent = 'Official Lab Report';
@@ -674,7 +674,7 @@ function renderPendulumWorkspace() {
     document.getElementById('slider-pen-l').addEventListener('input', (e) => {
         pendulumState.length = parseInt(e.target.value);
         document.getElementById('lbl-pen-l').innerText = `${pendulumState.length.toFixed(1)} cm`;
-        pendulumState.isOscillating = false; 
+        pendulumState.isOscillating = false;
     });
 
     pendulumLoop();
@@ -683,7 +683,7 @@ function renderPendulumWorkspace() {
 function displacePendulumBob() {
     pendulumState.phase = 0;
     // Calculate precise theoretical omega angular frequency vector (g = 981 cm/s^2)
-    pendulumState.omega = Math.sqrt(981.0 / pendulumState.length); 
+    pendulumState.omega = Math.sqrt(981.0 / pendulumState.length);
     pendulumState.angle = 0.15; // Displace roughly 8.5 degrees
     pendulumState.isOscillating = true;
 }
@@ -707,7 +707,7 @@ function pendulumLoop() {
     const canvas = document.getElementById('canvas-pendulum');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const now = performance.now();
     if (pendulumState.swRunning) {
@@ -720,13 +720,13 @@ function pendulumLoop() {
     let currentAngle = 0;
     if (pendulumState.isOscillating) {
         // Step forward in time (assuming ~60fps)
-        pendulumState.phase += 0.016; 
+        pendulumState.phase += 0.016;
         currentAngle = pendulumState.angle * Math.cos(pendulumState.omega * pendulumState.phase);
     }
 
     // Render support block layout
     ctx.fillStyle = '#334155'; ctx.fillRect(150, 20, 200, 15);
-    ctx.strokeStyle = '#475569'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(250,20); ctx.lineTo(250,35); ctx.stroke();
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(250, 20); ctx.lineTo(250, 35); ctx.stroke();
 
     // Mapping physical length directly to visual canvas pixels
     let visualLength = 50 + (pendulumState.length * 2.5);
@@ -734,11 +734,11 @@ function pendulumLoop() {
     let bobY = 35 + visualLength * Math.cos(currentAngle);
 
     // String
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(250,35); ctx.lineTo(bobX, bobY); ctx.stroke();
-    
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(250, 35); ctx.lineTo(bobX, bobY); ctx.stroke();
+
     // Bob
-    ctx.beginPath(); ctx.arc(bobX, bobY, 16, 0, Math.PI*2);
-    let grad = ctx.createRadialGradient(bobX-5, bobY-5, 3, bobX, bobY, 16);
+    ctx.beginPath(); ctx.arc(bobX, bobY, 16, 0, Math.PI * 2);
+    let grad = ctx.createRadialGradient(bobX - 5, bobY - 5, 3, bobX, bobY, 16);
     grad.addColorStop(0, '#cbd5e1'); grad.addColorStop(1, '#334155');
     ctx.fillStyle = grad; ctx.fill(); ctx.strokeStyle = '#0f172a'; ctx.stroke();
 
@@ -791,7 +791,7 @@ function releaseInclineBallBearing() {
     if (inclinedPlaneState.isRolling) return;
     inclinedPlaneState.ballX = 60;
     inclinedPlaneState.rollingTime = 0;
-    
+
     // Derived from s = 0.5 * a * t² equations where track = 150cm and a = g * sin(theta)
     inclinedPlaneState.totalRollDuration = Math.sqrt((2 * 1.5) / (9.81 * (inclinedPlaneState.h / 150.0)));
     // Add human reaction uncertainty profile buffer
@@ -803,7 +803,7 @@ function inclinedPlaneLoop() {
     const canvas = document.getElementById('canvas-plane');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const baseLineY = 250;
     const startX = 60;
@@ -825,8 +825,8 @@ function inclinedPlaneLoop() {
         inclinedPlaneState.rollingTime += 0.016;
         let progress = inclinedPlaneState.rollingTime / inclinedPlaneState.totalRollDuration;
         // Acceleration means progress is not linear, it's quadratic: s proportional to t^2
-        let displacementProgress = Math.pow(progress, 2); 
-        
+        let displacementProgress = Math.pow(progress, 2);
+
         if (displacementProgress >= 1.0) {
             displacementProgress = 1.0;
             inclinedPlaneState.isRolling = false;
@@ -840,8 +840,8 @@ function inclinedPlaneLoop() {
     let currentProgress = (inclinedPlaneState.ballX - startX) / (endX - startX);
     let ballY = peakY + currentProgress * visualRise - 12; // Shift upward relative to radius
 
-    ctx.beginPath(); ctx.arc(inclinedPlaneState.ballX, ballY, 10, 0, Math.PI*2);
-    let grad = ctx.createRadialGradient(inclinedPlaneState.ballX-3, ballY-3, 2, inclinedPlaneState.ballX, ballY, 10);
+    ctx.beginPath(); ctx.arc(inclinedPlaneState.ballX, ballY, 10, 0, Math.PI * 2);
+    let grad = ctx.createRadialGradient(inclinedPlaneState.ballX - 3, ballY - 3, 2, inclinedPlaneState.ballX, ballY, 10);
     grad.addColorStop(0, '#f1f5f9'); grad.addColorStop(1, '#64748b');
     ctx.fillStyle = grad; ctx.fill(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.stroke();
 
@@ -880,10 +880,10 @@ function drawCantileverSimulation() {
     const canvas = document.getElementById('canvas-cantilever');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Deflection is proportional to L^3 for a cantilever, scaled for UI
-    let baseDeflection = Math.pow(cantileverState.l / 100, 3) * 65; 
+    let baseDeflection = Math.pow(cantileverState.l / 100, 3) * 65;
     let jitter = (Math.random() * 0.4 - 0.2);
     let finalDeflection = baseDeflection + jitter;
 
@@ -902,7 +902,7 @@ function drawCantileverSimulation() {
     // Generate accurate cubic flex beam trace
     ctx.strokeStyle = '#b45309'; ctx.lineWidth = 8; ctx.lineCap = "butt"; ctx.beginPath();
     ctx.moveTo(130, 136);
-    
+
     let beamWidthPx = 360;
     let startX = 130;
     for (let x = 0; x <= beamWidthPx; x++) {
@@ -931,7 +931,7 @@ function drawCantileverSimulation() {
 
     // Dynamic marker link line to ruler
     let tipY = 136 + finalDeflection;
-    ctx.strokeStyle = 'rgba(220,38,38,0.6)'; ctx.setLineDash([4,4]); ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(220,38,38,0.6)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(startX + beamWidthPx, tipY); ctx.lineTo(520, tipY); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = '#dc2626'; ctx.font = 'bold 12px Arial'; ctx.fillText(`▼ ${groundReadingCm.toFixed(1)} cm`, 420, tipY - 8);
 }
@@ -979,12 +979,12 @@ function drawHookeSimulation() {
     const canvas = document.getElementById('canvas-hooke');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     document.getElementById('hooke-mass-display').innerText = `${hookeState.mass} g`;
 
     // 50g adds roughly 24 pixels of structural extension stretch
-    let extensionPx = (hookeState.mass / 50) * 28; 
+    let extensionPx = (hookeState.mass / 50) * 28;
     let jitter = hookeState.mass > 0 ? (Math.random() * 0.6 - 0.3) : 0;
     let finalExtension = extensionPx + jitter;
 
@@ -999,7 +999,7 @@ function drawHookeSimulation() {
     // GENERATE GRAPHICAL SPIRAL COIL WIRE TRACE
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.beginPath();
     ctx.moveTo(160, startY);
-    
+
     let totalCoilLoops = 20;
     let coilSpanHeight = endY - startY;
     let stepY = coilSpanHeight / totalCoilLoops;
@@ -1035,17 +1035,17 @@ function drawHookeSimulation() {
     // Render calibration scale millimeter tracking ticks
     ctx.strokeStyle = '#334155'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(250, 20); ctx.lineTo(250, 390); ctx.stroke();
     ctx.fillStyle = '#0f172a'; ctx.font = '10px monospace'; ctx.textAlign = 'left';
-    
+
     for (let r = 0; h = r * 2, h <= 180; r++) {
         let currentTickY = 30 + (r * 4);
         let isMajor = r % 10 === 0;
         let isMedium = r % 5 === 0 && !isMajor;
 
         ctx.beginPath(); ctx.moveTo(250, currentTickY);
-        ctx.lineTo(250 + (isMajor ? 14 : (isMedium ? 9 : 5)), currentTickY); 
+        ctx.lineTo(250 + (isMajor ? 14 : (isMedium ? 9 : 5)), currentTickY);
         ctx.lineWidth = isMajor ? 2 : 1;
         ctx.stroke();
-        
+
         if (isMajor) {
             ctx.fillText(`${r} mm`, 268, currentTickY + 4);
         }
@@ -1119,8 +1119,8 @@ function measurePi(type) {
     let base = type === 'D' ? piState.objects[key].d : piState.objects[key].c;
     let noise = (Math.random() * 0.12) - 0.06;
     let result = (base + noise).toFixed(piState.currentTool === 'caliper' ? 2 : 1);
-    
-    if (type === 'C') { document.getElementById('string-wrap').style.opacity = '1'; piState.readings.c = result; } 
+
+    if (type === 'C') { document.getElementById('string-wrap').style.opacity = '1'; piState.readings.c = result; }
     else { document.getElementById('string-wrap').style.opacity = '0'; piState.readings.d = result; }
     document.getElementById('lcd-screen').innerText = result;
 }
@@ -1131,13 +1131,13 @@ function logPiDataToTable() {
     const objName = piState.objects[key].name;
     const rows = document.querySelectorAll('#dynamic-data-table tbody tr');
     let targetedRow = null;
-    
+
     for (let row of rows) {
         const dInput = row.querySelector('input[data-key="d"]');
         if (dInput && (!dInput.value || dInput.value === "-")) { targetedRow = row; break; }
     }
     if (!targetedRow) { alert("Data Matrix Capacity Reached."); return; }
-    
+
     targetedRow.querySelector('input[data-key="object"]').value = objName;
     targetedRow.querySelector('input[data-key="d"]').value = piState.readings.d;
     targetedRow.querySelector('input[data-key="c"]').value = piState.readings.c;
@@ -1173,11 +1173,11 @@ function renderGeometryBoardWorkspace() {
 
 function updateGeometrySimulation(canvas) {
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     const ox = 120, oy = 280, pxScale = 22;
-    
+
     ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
-    for(let i=0; i<canvas.width; i+=20) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i, canvas.height); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }
+    for (let i = 0; i < canvas.width; i += 20) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }
     ctx.strokeStyle = '#334155'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(40, oy); ctx.lineTo(520, oy); ctx.stroke();
 
     const hyp = 8.0, rad = geometryState.angle * (Math.PI / 180);
@@ -1188,7 +1188,7 @@ function updateGeometrySimulation(canvas) {
 
     ctx.font = 'bold 13px sans-serif'; ctx.fillStyle = '#0f172a';
     ctx.fillText("A", 20, oy + 5); ctx.fillText("B", 530, oy + 5); ctx.fillText("O", ox - 5, oy + 20); ctx.fillText("Y", targetX + 4, targetY - 6); ctx.fillText("X", targetX - 4, oy + 20);
-    ctx.fillStyle = '#dc2626'; ctx.fillText("h", targetX + 8, targetY + (oy - targetY)/2);
+    ctx.fillStyle = '#dc2626'; ctx.fillText("h", targetX + 8, targetY + (oy - targetY) / 2);
 
     geometryState.height = parseFloat((hyp * Math.sin(rad) + (Math.random() * 0.08 - 0.04)).toFixed(1));
     document.getElementById('lbl-angle').innerText = `${geometryState.angle}°`;
@@ -1210,7 +1210,7 @@ function logGeometryStateToTable() {
 
 function renderLiquidDensityWorkspace() {
     const host = document.getElementById('simulation-render-target');
-    
+
     host.innerHTML = `
         <div class="bench-card" style="width: 100%; max-width: 850px; display: flex; flex-wrap: wrap; gap: 20px; background: #0d1117; padding: 1.5rem; border-radius: 12px; border: 1px solid #30363d; box-sizing: border-box;">
             
@@ -1248,36 +1248,36 @@ function renderLiquidDensityWorkspace() {
 
 function densityGameLoop() {
     const canvas = document.getElementById('canvas-density');
-    if (!canvas) return; 
-    
+    if (!canvas) return;
+
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const baseMass = densityState.emptyMass + (densityState.volume * densityState.liquidDensity);
-    const noise = densityState.volume > 0 ? (Math.random() * 0.04 - 0.02) : 0; 
+    const noise = densityState.volume > 0 ? (Math.random() * 0.04 - 0.02) : 0;
     densityState.currentScaleReading = baseMass + noise;
-    
+
     document.getElementById('scale-lcd').innerText = densityState.currentScaleReading.toFixed(1);
 
-    const cylX = 80; const cylY = 380; const cylW = 60; const pxPerMl = 3; 
+    const cylX = 80; const cylY = 380; const cylW = 60; const pxPerMl = 3;
 
     if (densityState.volume > 0) {
         ctx.fillStyle = 'rgba(250, 204, 21, 0.4)';
         let liqHeight = densityState.volume * pxPerMl;
         ctx.fillRect(cylX, cylY - liqHeight, cylW, liqHeight);
-        
+
         ctx.beginPath();
-        ctx.ellipse(cylX + (cylW/2), cylY - liqHeight, cylW/2, 6, 0, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(217, 119, 6, 0.6)'; 
+        ctx.ellipse(cylX + (cylW / 2), cylY - liqHeight, cylW / 2, 6, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(217, 119, 6, 0.6)';
         ctx.fill();
     }
 
     ctx.strokeStyle = '#94a3b8';
     ctx.lineWidth = 3;
-    ctx.beginPath(); 
+    ctx.beginPath();
     ctx.moveTo(cylX, 50); ctx.lineTo(cylX, cylY); ctx.lineTo(cylX + cylW, cylY); ctx.lineTo(cylX + cylW, 50);
     ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.2)'; 
+    ctx.fillStyle = 'rgba(255,255,255,0.2)';
     ctx.fillRect(cylX + 5, 50, 10, cylY - 50);
 
     ctx.fillStyle = '#0f172a';
@@ -1322,10 +1322,10 @@ function densityGameLoop() {
 
     if (densityState.volume > 0) {
         ctx.fillStyle = 'rgba(250, 204, 21, 0.3)';
-        ctx.fillRect(lensX - lensR, lensY, lensR * 2, lensR); 
-        
+        ctx.fillRect(lensX - lensR, lensY, lensR * 2, lensR);
+
         ctx.beginPath();
-        ctx.ellipse(lensX, lensY, lensR, 15, 0, 0, Math.PI * 2); 
+        ctx.ellipse(lensX, lensY, lensR, 15, 0, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(217, 119, 6, 0.7)';
         ctx.fill();
     }
@@ -1333,12 +1333,12 @@ function densityGameLoop() {
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 16px Arial';
     ctx.textAlign = 'left';
-    
+
     let startV = Math.floor((densityState.volume - 15) / 2) * 2;
     for (let v = startV; v <= densityState.volume + 15; v += 2) {
-        let diffMl = v - densityState.volume; 
+        let diffMl = v - densityState.volume;
         let yPosZoomed = lensY - (diffMl * pxPerMl * zoomFactor);
-        
+
         if (yPosZoomed > lensY - lensR && yPosZoomed < lensY + lensR) {
             ctx.beginPath();
             let isMajor = v % 10 === 0;
@@ -1353,8 +1353,8 @@ function densityGameLoop() {
         }
     }
 
-    ctx.restore(); 
-    
+    ctx.restore();
+
     ctx.beginPath();
     ctx.arc(lensX, lensY, lensR, 0, Math.PI * 2);
     let grad = ctx.createLinearGradient(lensX - lensR, lensY - lensR, lensX + lensR, lensY + lensR);
@@ -1375,11 +1375,11 @@ function logDensityDataToTable() {
         if (vInput && (!vInput.value || vInput.value === "-")) { targetedRow = row; break; }
     }
     if (!targetedRow) { alert("Data Matrix Capacity Reached."); return; }
-    
+
     targetedRow.querySelector('input[data-key="v"]').value = densityState.volume;
     targetedRow.querySelector('input[data-key="m1"]').value = densityState.emptyMass.toFixed(1);
     targetedRow.querySelector('input[data-key="m2"]').value = densityState.currentScaleReading.toFixed(1);
-    targetedRow.querySelector('input[data-key="m"]').value = ""; 
+    targetedRow.querySelector('input[data-key="m"]').value = "";
 
     const btn = event.currentTarget;
     const originalText = btn.innerHTML;
@@ -1390,7 +1390,7 @@ function logDensityDataToTable() {
 
 function renderNailMassWorkspace() {
     const host = document.getElementById('simulation-render-target');
-    
+
     host.innerHTML = `
         <div class="bench-card" style="width: 100%; max-width: 850px; display: flex; flex-wrap: wrap; gap: 20px; background: #0d1117; padding: 1.5rem; border-radius: 12px; border: 1px solid #30363d; box-sizing: border-box;">
             
@@ -1433,7 +1433,7 @@ function simulateAddNails(count) {
             y: -50 - (Math.random() * 50),
             targetY: 340 - (Math.random() * 20),
             angle: Math.random() * Math.PI * 2,
-            spin: (Math.random() * 0.2) - 0.1 
+            spin: (Math.random() * 0.2) - 0.1
         });
     }
 }
@@ -1445,7 +1445,7 @@ function clearNailScale() {
 function nailGameLoop() {
     const canvas = document.getElementById('canvas-nails');
     if (!canvas) return;
-    
+
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -1454,31 +1454,31 @@ function nailGameLoop() {
     ctx.fillStyle = '#cbd5e1'; ctx.fillRect(80, 360, 290, 40);
     ctx.fillStyle = '#64748b'; ctx.fillRect(190, 340, 70, 20);
     ctx.fillStyle = '#e2e8f0'; ctx.fillRect(150, 330, 150, 10);
-    
+
     nailState.nailsOnScale.forEach(nail => {
         totalMass += nail.mass;
 
         if (nail.y < nail.targetY) {
-            nail.y += 15; 
+            nail.y += 15;
             nail.angle += nail.spin;
         } else {
-            nail.y = nail.targetY; 
+            nail.y = nail.targetY;
         }
 
         ctx.save();
         ctx.translate(nail.x, nail.y);
         ctx.rotate(nail.angle);
-        
-        ctx.fillStyle = '#475569'; ctx.fillRect(-2, -15, 4, 30); 
-        ctx.fillStyle = '#334155'; ctx.fillRect(-6, -17, 12, 4); 
-        
+
+        ctx.fillStyle = '#475569'; ctx.fillRect(-2, -15, 4, 30);
+        ctx.fillStyle = '#334155'; ctx.fillRect(-6, -17, 12, 4);
+
         ctx.beginPath(); ctx.moveTo(-2, 15); ctx.lineTo(2, 15); ctx.lineTo(0, 22); ctx.fill();
         ctx.restore();
     });
 
     let displayMass = totalMass;
     if (totalMass > 0) displayMass += (Math.random() * 0.04 - 0.02);
-    
+
     document.getElementById('scale-lcd').innerText = displayMass.toFixed(1);
 
     nailState.animFrameId = requestAnimationFrame(nailGameLoop);
@@ -1487,7 +1487,7 @@ function nailGameLoop() {
 function logNailDataToTable() {
     const rows = document.querySelectorAll('#dynamic-data-table tbody tr');
     let targetedRow = null;
-    
+
     for (let row of rows) {
         const nInput = row.querySelector('input[data-key="n"]');
         if (nInput && (!nInput.value || nInput.value === "-")) {
@@ -1500,7 +1500,7 @@ function logNailDataToTable() {
         alert("Data Matrix Capacity Reached.");
         return;
     }
-    
+
     const count = nailState.nailsOnScale.length;
     if (count === 0) {
         alert("The balance pan is empty. Add nails before recording.");
@@ -1517,8 +1517,8 @@ function logNailDataToTable() {
     btn.innerHTML = `<i class="fas fa-check"></i> Recorded`;
     btn.style.background = 'var(--emerald)';
     btn.style.color = '#fff';
-    setTimeout(() => { 
-        btn.innerHTML = originalText; 
+    setTimeout(() => {
+        btn.innerHTML = originalText;
         btn.style.background = '#21262d';
         btn.style.color = '#c9d1d9';
     }, 1000);
@@ -1531,8 +1531,8 @@ function logNailDataToTable() {
  * ==========================================================================
  */
 let graphState = { tool: 'pan', points: [], line: null, tempLine: null, isDrawingLine: false, curves: [], currentCurve: [], isDrawingCurve: false, scaleX: 1.0, scaleY: 1.0 };
-const bigSquareSize = 40, minorSquareSize = 4, numBigSquaresX = 18, numBigSquaresY = 22; 
-const graphOriginX = 60, graphOriginY = 30 + (numBigSquaresY * bigSquareSize), graphWidth = numBigSquaresX * bigSquareSize, graphHeight = numBigSquaresY * bigSquareSize; 
+const bigSquareSize = 40, minorSquareSize = 4, numBigSquaresX = 18, numBigSquaresY = 22;
+const graphOriginX = 60, graphOriginY = 30 + (numBigSquaresY * bigSquareSize), graphWidth = numBigSquaresX * bigSquareSize, graphHeight = numBigSquaresY * bigSquareSize;
 
 function setGraphTool(selectedTool) {
     graphState.tool = selectedTool;
@@ -1561,21 +1561,21 @@ function initStudentGraph() {
 
 function redrawGraph(ctx) {
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    ctx.lineWidth = 1; ctx.strokeStyle = '#e8f5e9'; 
-    for(let x = 0; x <= graphWidth; x += minorSquareSize) { ctx.beginPath(); ctx.moveTo(graphOriginX + x, graphOriginY - graphHeight); ctx.lineTo(graphOriginX + x, graphOriginY); ctx.stroke(); }
-    for(let y = 0; y <= graphHeight; y += minorSquareSize) { ctx.beginPath(); ctx.moveTo(graphOriginX, graphOriginY - y); ctx.lineTo(graphOriginX + graphWidth, graphOriginY - y); ctx.stroke(); }
+    ctx.lineWidth = 1; ctx.strokeStyle = '#e8f5e9';
+    for (let x = 0; x <= graphWidth; x += minorSquareSize) { ctx.beginPath(); ctx.moveTo(graphOriginX + x, graphOriginY - graphHeight); ctx.lineTo(graphOriginX + x, graphOriginY); ctx.stroke(); }
+    for (let y = 0; y <= graphHeight; y += minorSquareSize) { ctx.beginPath(); ctx.moveTo(graphOriginX, graphOriginY - y); ctx.lineTo(graphOriginX + graphWidth, graphOriginY - y); ctx.stroke(); }
     ctx.strokeStyle = '#a5d6a7';
-    for(let x = 0; x <= graphWidth; x += bigSquareSize) { ctx.beginPath(); ctx.moveTo(graphOriginX + x, graphOriginY - graphHeight); ctx.lineTo(graphOriginX + x, graphOriginY); ctx.stroke(); }
-    for(let y = 0; y <= graphHeight; y += bigSquareSize) { ctx.beginPath(); ctx.moveTo(graphOriginX, graphOriginY - y); ctx.lineTo(graphOriginX + graphWidth, graphOriginY - y); ctx.stroke(); }
+    for (let x = 0; x <= graphWidth; x += bigSquareSize) { ctx.beginPath(); ctx.moveTo(graphOriginX + x, graphOriginY - graphHeight); ctx.lineTo(graphOriginX + x, graphOriginY); ctx.stroke(); }
+    for (let y = 0; y <= graphHeight; y += bigSquareSize) { ctx.beginPath(); ctx.moveTo(graphOriginX, graphOriginY - y); ctx.lineTo(graphOriginX + graphWidth, graphOriginY - y); ctx.stroke(); }
 
     ctx.lineWidth = 2.5; ctx.strokeStyle = '#0f172a';
     ctx.beginPath(); ctx.moveTo(graphOriginX, graphOriginY - graphHeight); ctx.lineTo(graphOriginX, graphOriginY); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(graphOriginX, graphOriginY); ctx.lineTo(graphOriginX + graphWidth, graphOriginY); ctx.stroke();
 
     ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-    for(let i = 0; i <= numBigSquaresX; i += 2) { ctx.fillText((i * graphState.scaleX).toFixed(2), graphOriginX + (i * bigSquareSize), graphOriginY + 18); }
+    for (let i = 0; i <= numBigSquaresX; i += 2) { ctx.fillText((i * graphState.scaleX).toFixed(2), graphOriginX + (i * bigSquareSize), graphOriginY + 18); }
     ctx.textAlign = 'right';
-    for(let i = 0; i <= numBigSquaresY; i += 2) { ctx.fillText((i * graphState.scaleY).toFixed(1), graphOriginX - 8, graphOriginY - (i * bigSquareSize) + 4); }
+    for (let i = 0; i <= numBigSquaresY; i += 2) { ctx.fillText((i * graphState.scaleY).toFixed(1), graphOriginX - 8, graphOriginY - (i * bigSquareSize) + 4); }
 
     ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2;
     graphState.points.forEach(p => {
@@ -1585,12 +1585,12 @@ function redrawGraph(ctx) {
 
     ctx.lineWidth = 2.5; ctx.strokeStyle = '#2563eb';
     if (graphState.isDrawingLine && graphState.tempLine) {
-        ctx.strokeStyle = 'rgba(37, 99, 235, 0.5)'; 
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.5)';
         let x1 = graphOriginX + ((graphState.tempLine.x1 / graphState.scaleX) * bigSquareSize), y1 = graphOriginY - ((graphState.tempLine.y1 / graphState.scaleY) * bigSquareSize);
         let x2 = graphOriginX + ((graphState.tempLine.x2 / graphState.scaleX) * bigSquareSize), y2 = graphOriginY - ((graphState.tempLine.y2 / graphState.scaleY) * bigSquareSize);
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     } else if (graphState.line) {
-        ctx.strokeStyle = '#2563eb'; 
+        ctx.strokeStyle = '#2563eb';
         let x1 = graphOriginX + ((graphState.line.x1 / graphState.scaleX) * bigSquareSize), y1 = graphOriginY - ((graphState.line.y1 / graphState.scaleY) * bigSquareSize);
         let x2 = graphOriginX + ((graphState.line.x2 / graphState.scaleX) * bigSquareSize), y2 = graphOriginY - ((graphState.line.y2 / graphState.scaleY) * bigSquareSize);
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
@@ -1613,7 +1613,7 @@ function redrawGraph(ctx) {
 function getLogicalGraphCoords(e, canvas) {
     const rect = canvas.getBoundingClientRect();
     let clientX = e.clientX, clientY = e.clientY;
-    if (e.touches && e.touches.length > 0) { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; } 
+    if (e.touches && e.touches.length > 0) { clientX = e.touches[0].clientX; clientY = e.touches[0].clientY; }
     else if (e.changedTouches && e.changedTouches.length > 0) { clientX = e.changedTouches[0].clientX; clientY = e.changedTouches[0].clientY; }
     let logicX = (((clientX - rect.left) - graphOriginX) / bigSquareSize) * graphState.scaleX;
     let logicY = ((graphOriginY - (clientY - rect.top)) / bigSquareSize) * graphState.scaleY;
@@ -1630,7 +1630,7 @@ function handleGraphMouseMove(e) {
 function handleGraphMouseDown(e) {
     if (graphState.tool === 'pan') return;
     const canvas = document.getElementById('student-graph'); const coords = getLogicalGraphCoords(e, canvas);
-    if (graphState.tool === 'plot') { graphState.points.push(coords); redrawGraph(canvas.getContext('2d')); } 
+    if (graphState.tool === 'plot') { graphState.points.push(coords); redrawGraph(canvas.getContext('2d')); }
     else if (graphState.tool === 'line') { graphState.isDrawingLine = true; graphState.tempLine = { x1: coords.x, y1: coords.y, x2: coords.x, y2: coords.y }; }
     else if (graphState.tool === 'curve') { graphState.isDrawingCurve = true; graphState.currentCurve = [coords]; }
 }
@@ -1646,7 +1646,7 @@ function handleGraphTouchEnd(e) { handleGraphMouseUp(e); }
 
 document.addEventListener('DOMContentLoaded', () => {
     const graphTabBtn = document.getElementById('btn-tab-graph');
-    if (graphTabBtn) graphTabBtn.addEventListener('click', () => setTimeout(initStudentGraph, 120)); 
+    if (graphTabBtn) graphTabBtn.addEventListener('click', () => setTimeout(initStudentGraph, 120));
 });
 
 /**
@@ -1658,7 +1658,7 @@ document.addEventListener('DOMContentLoaded', () => {
 async function submitLabForGrading() {
     const rows = document.querySelectorAll('#dynamic-data-table tbody tr');
     let tableData = [];
-    
+
     rows.forEach(row => {
         let rowData = {};
         const inputs = row.querySelectorAll('.sim-input');
@@ -1692,17 +1692,31 @@ async function submitLabForGrading() {
     try {
         const token = localStorage.getItem('token');
         const response = await fetch(`/api/labs/${experimentCode}/submit`, {
-            method: 'POST', 
-            headers: { 
+            method: 'POST',
+            headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`,
                 'x-auth-token': token
-            }, 
+            },
             body: JSON.stringify(payload)
         });
 
-        if (!response.ok) throw new Error("Evaluation Failed");
-        const gradingReport = await response.json();
+        const responseData = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            if (window.renderLabGradingError) {
+                window.renderLabGradingError(
+                    content,
+                    responseData.message || `AI grading request failed (${response.status}).`,
+                    responseData.requiresUpgrade === true
+                );
+            } else {
+                content.textContent = responseData.message || `AI grading request failed (${response.status}).`;
+            }
+            return;
+        }
+
+        const gradingReport = responseData;
 
         content.innerHTML = `
             <div style="font-size: 3rem; font-weight: 800; color: ${gradingReport.score >= 15 ? '#2ecc71' : '#e74c3c'}; margin-bottom: 10px;">
@@ -1714,7 +1728,15 @@ async function submitLabForGrading() {
         `;
     } catch (error) {
         console.error(error);
-        content.innerHTML = `<p style="color: #ef4444;"><i class="fas fa-exclamation-triangle"></i> Network error. The AI Examiner could not be reached.</p>`;
+
+        if (window.renderLabGradingError) {
+            window.renderLabGradingError(
+                content,
+                'Connection problem: the AI grading service could not be reached. Check your internet connection and try again.'
+            );
+        } else {
+            content.textContent = 'Connection problem: the AI grading service could not be reached. Check your internet connection and try again.';
+        }
     }
 }
 /**
@@ -1725,7 +1747,7 @@ async function submitLabForGrading() {
 function renderUnifiedThermalWorkspace() {
     // Configure initial physics based on the specific experiment requested
     let controlsHTML = "";
-    
+
     if (thermalState.engineMode === "thermal_cooling_ice") {
         thermalState.temp = 25.0; thermalState.ambient = 0.0; thermalState.k_constant = 0.15;
         controlsHTML = `<button onclick="startThermalSim('ice')" style="width:100%; background:#38bdf8; color:#fff; border:none; padding:12px; border-radius:6px; font-weight:bold; cursor:pointer;"><i class="fas fa-snowflake"></i> Add Ice Lumps & Start</button>`;
@@ -1783,7 +1805,7 @@ function startThermalSim(mode) {
     } else {
         thermalState.isHeating = false;
     }
-    
+
     if (!thermalState.timerRunning) {
         thermalState.timerRunning = true;
         thermalState.lastTick = performance.now();
@@ -1796,10 +1818,10 @@ function thermalLoop() {
 
     const now = performance.now();
     // Run time 10x faster (1 real second = 10 simulation seconds)
-    const dtReal = (now - thermalState.lastTick) / 1000; 
-    const dtSim = dtReal * 10; 
+    const dtReal = (now - thermalState.lastTick) / 1000;
+    const dtSim = dtReal * 10;
     const dtMins = dtSim / 60;
-    
+
     thermalState.timeMins += dtMins;
     thermalState.lastTick = now;
 
@@ -1810,7 +1832,7 @@ function thermalLoop() {
     if (thermalState.engineMode === "thermal_wax_melting" && thermalState.temp < 61.5 && thermalState.temp > 59.5) {
         if (thermalState.waxLatentBuffer > 0) {
             // Plateau! Release latent heat, stalling the temperature drop
-            thermalState.waxLatentBuffer -= (dtSim * 5); 
+            thermalState.waxLatentBuffer -= (dtSim * 5);
             deltaTemp = -0.005; // tiny micro-drop to make it look alive
         }
     }
@@ -1819,7 +1841,7 @@ function thermalLoop() {
 
     // Add sensor jitter
     let displayTemp = thermalState.temp + (Math.random() * 0.2 - 0.1);
-    
+
     document.getElementById('thermal-timer-lcd').innerText = thermalState.timeMins.toFixed(2);
     document.getElementById('thermal-temp-lcd').innerText = `${displayTemp.toFixed(1)}°C`;
 
@@ -1832,10 +1854,10 @@ function drawThermalStatic() {
     const canvas = document.getElementById('canvas-thermal');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const centerX = 150;
-    
+
     // Draw Lab Stand
     ctx.fillStyle = '#475569'; ctx.fillRect(40, 20, 12, 340);
     ctx.fillStyle = '#1e293b'; ctx.fillRect(20, 360, 140, 15);
@@ -1843,7 +1865,7 @@ function drawThermalStatic() {
 
     // Draw Beaker / Can
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(centerX - 60, 160); ctx.lineTo(centerX - 60, 320); 
+    ctx.beginPath(); ctx.moveTo(centerX - 60, 160); ctx.lineTo(centerX - 60, 320);
     ctx.lineTo(centerX + 60, 320); ctx.lineTo(centerX + 60, 160); ctx.stroke();
 
     // Draw Liquid / Wax
@@ -1853,7 +1875,7 @@ function drawThermalStatic() {
     } else if (thermalState.engineMode === "thermal_heating_candle") {
         liquidColor = 'rgba(156, 163, 175, 0.8)'; // Metal Can (solid)
     }
-    
+
     if (thermalState.engineMode !== "thermal_heating_candle") {
         ctx.fillStyle = liquidColor;
         ctx.fillRect(centerX - 56, 200, 112, 118);
@@ -1867,8 +1889,8 @@ function drawThermalStatic() {
 
     // Draw Thermometer
     ctx.fillStyle = '#f8fafc'; ctx.fillRect(centerX - 4, 60, 8, 220); // Glass tube
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(centerX, 280, 10, 0, Math.PI*2); ctx.fill(); // Bulb
-    
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(centerX, 280, 10, 0, Math.PI * 2); ctx.fill(); // Bulb
+
     // Mercury level based on Temp
     let mercuryHeight = (thermalState.temp / 100) * 180; // Scale 100C to 180px
     ctx.fillRect(centerX - 2, 270 - mercuryHeight, 4, mercuryHeight + 10);
@@ -1930,8 +1952,8 @@ function actSolidChange() {
 function actSolidReset() {
     solidDensityState.phase = 'idle';
     solidDensityState.currentV = solidDensityState.baseV1;
-    solidDensityState.animX = 50; 
-    solidDensityState.animY = 320; 
+    solidDensityState.animX = 50;
+    solidDensityState.animY = 320;
     document.getElementById('solid-scale-lcd').innerText = "0.00";
     if (solidDensityState.animFrameId) cancelAnimationFrame(solidDensityState.animFrameId);
     solidDensityLoop();
@@ -1940,42 +1962,42 @@ function actSolidReset() {
 function actSolidScale() {
     solidDensityState.phase = 'scale';
     solidDensityState.animX = 130;
-    solidDensityState.animY = 150; 
+    solidDensityState.animY = 150;
 }
 
 function actSolidWater() {
     solidDensityState.phase = 'water';
     solidDensityState.animX = 280;
-    solidDensityState.animY = 50; 
+    solidDensityState.animY = 50;
 }
 
 function solidDensityLoop() {
     const canvas = document.getElementById('canvas-solid-density');
-    if (!canvas) return; 
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const obj = solidDensityState.objects[solidDensityState.activeIdx];
-    const pxPerMl = 3; 
+    const pxPerMl = 3;
 
     let displayMass = 0;
 
     if (solidDensityState.phase === 'scale') {
-        if (solidDensityState.animY < 330 - (obj.h/2)) solidDensityState.animY += 10;
+        if (solidDensityState.animY < 330 - (obj.h / 2)) solidDensityState.animY += 10;
         else {
-            solidDensityState.animY = 330 - (obj.h/2);
+            solidDensityState.animY = 330 - (obj.h / 2);
             displayMass = obj.m + (Math.random() * 0.08 - 0.04);
         }
     } else if (solidDensityState.phase === 'water') {
-        if (solidDensityState.animY < 350 - (obj.h/2)) {
-            solidDensityState.animY += 3; 
+        if (solidDensityState.animY < 350 - (obj.h / 2)) {
+            solidDensityState.animY += 3;
             let liquidLineY = 380 - (solidDensityState.currentV * pxPerMl);
-            let objectBottomY = solidDensityState.animY + (obj.h/2);
-            
+            let objectBottomY = solidDensityState.animY + (obj.h / 2);
+
             if (objectBottomY > liquidLineY) {
                 let targetV = solidDensityState.baseV1 + obj.v;
                 if (solidDensityState.currentV < targetV) {
-                    solidDensityState.currentV += 0.5; 
+                    solidDensityState.currentV += 0.5;
                 }
             }
         }
@@ -1988,19 +2010,19 @@ function solidDensityLoop() {
     ctx.fillStyle = '#e2e8f0'; ctx.fillRect(80, 330, 100, 10);
 
     const cylX = 250; const cylY = 380; const cylW = 60;
-    
+
     ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
     let liqHeight = solidDensityState.currentV * pxPerMl;
     ctx.fillRect(cylX, cylY - liqHeight, cylW, liqHeight);
-    
+
     ctx.beginPath();
-    ctx.ellipse(cylX + (cylW/2), cylY - liqHeight, cylW/2, 5, 0, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(14, 165, 233, 0.6)'; 
+    ctx.ellipse(cylX + (cylW / 2), cylY - liqHeight, cylW / 2, 5, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(14, 165, 233, 0.6)';
     ctx.fill();
 
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(cylX, 50); ctx.lineTo(cylX, cylY); ctx.lineTo(cylX + cylW, cylY); ctx.lineTo(cylX + cylW, 50); ctx.stroke();
-    
+
     ctx.fillStyle = '#0f172a'; ctx.font = '10px Arial'; ctx.textAlign = 'right';
     for (let v = 0; v <= 100; v += 5) {
         let yPos = cylY - (v * pxPerMl);
@@ -2014,11 +2036,11 @@ function solidDensityLoop() {
         ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(solidDensityState.animX, 0); ctx.lineTo(solidDensityState.animX, solidDensityState.animY); ctx.stroke();
     }
-    
-    ctx.fillStyle = '#3f3f46'; 
-    ctx.fillRect(solidDensityState.animX - (obj.w/2), solidDensityState.animY - (obj.h/2), obj.w, obj.h);
+
+    ctx.fillStyle = '#3f3f46';
+    ctx.fillRect(solidDensityState.animX - (obj.w / 2), solidDensityState.animY - (obj.h / 2), obj.w, obj.h);
     ctx.strokeStyle = '#71717a'; ctx.lineWidth = 2;
-    ctx.strokeRect(solidDensityState.animX - (obj.w/2) + 2, solidDensityState.animY - (obj.h/2) + 2, obj.w - 4, obj.h - 4);
+    ctx.strokeRect(solidDensityState.animX - (obj.w / 2) + 2, solidDensityState.animY - (obj.h / 2) + 2, obj.w - 4, obj.h - 4);
 
     const lensX = 390; const lensY = 200; const lensR = 50; const zoomFactor = 2.5;
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath();
@@ -2030,16 +2052,16 @@ function solidDensityLoop() {
     ctx.save(); ctx.beginPath(); ctx.arc(lensX, lensY, lensR - 2, 0, Math.PI * 2); ctx.clip();
 
     ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
-    ctx.fillRect(lensX - lensR, lensY, lensR * 2, lensR); 
-    ctx.beginPath(); ctx.ellipse(lensX, lensY, lensR, 12, 0, 0, Math.PI * 2); 
+    ctx.fillRect(lensX - lensR, lensY, lensR * 2, lensR);
+    ctx.beginPath(); ctx.ellipse(lensX, lensY, lensR, 12, 0, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(14, 165, 233, 0.6)'; ctx.fill();
 
     ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px Arial'; ctx.textAlign = 'left';
     let startV = Math.floor((solidDensityState.currentV - 10) / 2) * 2;
     for (let v = startV; v <= solidDensityState.currentV + 10; v += 2) {
-        let diffMl = v - solidDensityState.currentV; 
+        let diffMl = v - solidDensityState.currentV;
         let yPosZoomed = lensY - (diffMl * pxPerMl * zoomFactor);
-        
+
         if (yPosZoomed > lensY - lensR && yPosZoomed < lensY + lensR) {
             ctx.beginPath(); let isMajor = v % 10 === 0;
             ctx.moveTo(lensX - 25, yPosZoomed); ctx.lineTo(lensX + (isMajor ? 20 : 5), yPosZoomed);
@@ -2048,7 +2070,7 @@ function solidDensityLoop() {
         }
     }
 
-    ctx.restore(); 
+    ctx.restore();
     ctx.beginPath(); ctx.arc(lensX, lensY, lensR, 0, Math.PI * 2);
     let grad = ctx.createLinearGradient(lensX - lensR, lensY - lensR, lensX + lensR, lensY + lensR);
     grad.addColorStop(0, 'rgba(255,255,255,0.4)'); grad.addColorStop(0.5, 'rgba(255,255,255,0)'); grad.addColorStop(1, 'rgba(255,255,255,0.1)');
@@ -2104,12 +2126,12 @@ function rdSetMedium(med) {
 function rdLoop() {
     const canvas = document.getElementById('canvas-rd'); if (!canvas) return;
     const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
+
     const stone = relDensityState.stones[relDensityState.activeStone];
     let apparentWeight = stone.w;
 
     if (relDensityState.medium === 'water') apparentWeight = stone.w - (stone.w / stone.d * 1.0);
-    if (relDensityState.medium === 'oil') apparentWeight = stone.w - (stone.w / stone.d * 0.85); 
+    if (relDensityState.medium === 'oil') apparentWeight = stone.w - (stone.w / stone.d * 0.85);
 
     // Animate Beaker sliding up High enough to submerge stone
     if (relDensityState.medium !== 'air') {
@@ -2119,25 +2141,25 @@ function rdLoop() {
     }
 
     // Draw Stand
-    ctx.fillStyle = '#475569'; ctx.fillRect(100, 20, 15, 380); 
-    ctx.fillRect(60, 400, 150, 15); 
-    ctx.fillRect(115, 40, 100, 15); 
+    ctx.fillStyle = '#475569'; ctx.fillRect(100, 20, 15, 380);
+    ctx.fillRect(60, 400, 150, 15);
+    ctx.fillRect(115, 40, 100, 15);
 
     // Draw Spring Balance Scale
     let springExt = 20 + (apparentWeight * 30);
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(185, 40, 30, 80); 
-    ctx.fillStyle = '#f8fafc'; ctx.fillRect(195, 50, 10, 60); 
-    
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(185, 40, 30, 80);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(195, 50, 10, 60);
+
     // Draw Pull Spring & Hook
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; 
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(200, 120); ctx.lineTo(200, 120 + springExt); ctx.stroke();
-    
+
     let hookY = 120 + springExt;
-    ctx.beginPath(); ctx.arc(200, hookY + 5, 5, -Math.PI/2, Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(200, hookY + 5, 5, -Math.PI / 2, Math.PI); ctx.stroke();
 
     // Draw Connecting String
     let stoneRadius = 15 + (stone.w * 5);
-    let stoneY = hookY + 10 + 40; 
+    let stoneY = hookY + 10 + 40;
     ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(200, hookY + 10); ctx.lineTo(200, stoneY - stoneRadius); ctx.stroke();
 
@@ -2148,16 +2170,16 @@ function rdLoop() {
     }
 
     // Draw The Stone
-    ctx.beginPath(); ctx.arc(200, stoneY, stoneRadius, 0, Math.PI*2);
-    let grad = ctx.createRadialGradient(200-5, stoneY-5, 2, 200, stoneY, stoneRadius);
+    ctx.beginPath(); ctx.arc(200, stoneY, stoneRadius, 0, Math.PI * 2);
+    let grad = ctx.createRadialGradient(200 - 5, stoneY - 5, 2, 200, stoneY, stoneRadius);
     grad.addColorStop(0, '#a1a1aa'); grad.addColorStop(1, '#3f3f46');
     ctx.fillStyle = grad; ctx.fill(); ctx.strokeStyle = '#27272a'; ctx.stroke();
 
     // Draw Liquid & Front Glass (Overlaps the stone!)
     if (relDensityState.medium !== 'air' && relDensityState.animY < 400) {
         ctx.fillStyle = relDensityState.medium === 'water' ? 'rgba(56, 189, 248, 0.6)' : 'rgba(250, 204, 21, 0.7)';
-        ctx.fillRect(132, relDensityState.animY + 60, 136, 140); 
-        
+        ctx.fillRect(132, relDensityState.animY + 60, 136, 140);
+
         ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(130, relDensityState.animY); ctx.lineTo(130, relDensityState.animY + 200);
         ctx.lineTo(270, relDensityState.animY + 200); ctx.lineTo(270, relDensityState.animY); ctx.stroke();
@@ -2226,17 +2248,17 @@ function drawRubberSimulation() {
     const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     let loadForce = (rubberBandState.mass / 1000) * 9.81;
-    let elasticityK = 45.0; 
+    let elasticityK = 45.0;
     let stretchMeters = loadForce / elasticityK;
     let stretchCm = stretchMeters * 100;
-    
+
     // Stretch physics scaling
     rubberBandState.stretch = rubberBandState.baseLength + (stretchCm * 15.0);
 
     // Draw Twin Laboratory Stands
     ctx.fillStyle = '#475569'; ctx.fillRect(80, 20, 15, 340); ctx.fillRect(350, 20, 15, 340);
     ctx.fillStyle = '#1e293b'; ctx.fillRect(40, 360, 100, 15); ctx.fillRect(310, 360, 100, 15);
-    
+
     // Draw Adjustable Clamps
     let leftClampY = rubberBandState.clampY;
     let rightClampY = 100;
@@ -2244,8 +2266,8 @@ function drawRubberSimulation() {
 
     // Draw Vertical Rubber Band Loop
     let loopBottomY = rightClampY + rubberBandState.stretch;
-    ctx.strokeStyle = '#eab308'; ctx.lineWidth = rubberBandState.mass > 150 ? 2 : 4; 
-    ctx.beginPath(); ctx.ellipse(335, rightClampY + (rubberBandState.stretch/2), 8, rubberBandState.stretch/2, 0, 0, Math.PI*2); ctx.stroke();
+    ctx.strokeStyle = '#eab308'; ctx.lineWidth = rubberBandState.mass > 150 ? 2 : 4;
+    ctx.beginPath(); ctx.ellipse(335, rightClampY + (rubberBandState.stretch / 2), 8, rubberBandState.stretch / 2, 0, 0, Math.PI * 2); ctx.stroke();
 
     // Draw Wooden Bar
     let barLeftY = leftClampY + 5;
@@ -2256,7 +2278,7 @@ function drawRubberSimulation() {
     // Draw Disposable Cups hanging from the wooden bar
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(125, barLeftY); ctx.lineTo(125, barLeftY + 20); ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.moveTo(115, barLeftY + 20); ctx.lineTo(135, barLeftY + 20); ctx.lineTo(130, barLeftY + 45); ctx.lineTo(120, barLeftY + 45); ctx.fill(); ctx.stroke();
-    
+
     let panX = 310;
     let panY = barRightY;
     ctx.beginPath(); ctx.moveTo(panX, panY); ctx.lineTo(panX, panY + 20); ctx.stroke();
@@ -2278,7 +2300,7 @@ function drawRubberSimulation() {
     }
 
     // Draw Laser tracking to Ruler & Update LCD
-    ctx.strokeStyle = 'rgba(239, 68, 68, 0.6)'; ctx.lineWidth = 2; ctx.setLineDash([4,4]);
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.6)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(335, loopBottomY); ctx.lineTo(380, loopBottomY); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(380, loopBottomY); ctx.lineTo(373, loopBottomY - 4); ctx.lineTo(373, loopBottomY + 4); ctx.fill();
 
@@ -2293,9 +2315,9 @@ function drawRubberSimulation() {
  */
 function renderOscillationEngine(engineType) {
     oscState.type = engineType === 'cantilever_oscillation' ? 'cantilever' : 'spring';
-    
+
     // MASSIVE FIX: Drastically lowered k to make oscillations visually slow and countable (T ~ 1.5s to 2s)
-    oscState.k = oscState.type === 'cantilever' ? 12.0 : 3.5; 
+    oscState.k = oscState.type === 'cantilever' ? 12.0 : 3.5;
     oscState.effectiveMass = oscState.type === 'cantilever' ? 0.12 : 0.05;
 
     document.getElementById('simulation-render-target').innerHTML = `
@@ -2336,7 +2358,7 @@ function triggerOscillation() {
     oscState.phase = 0;
     // Omega = sqrt(k / (m + m_eff))
     let totalMass = oscState.mass + oscState.effectiveMass;
-    oscState.omega = Math.sqrt(oscState.k / totalMass); 
+    oscState.omega = Math.sqrt(oscState.k / totalMass);
     oscState.amplitude = oscState.type === 'cantilever' ? 30 : 60; // Visual pixels
     oscState.isOscillating = true;
 }
@@ -2353,7 +2375,7 @@ function resetOscStopwatch() {
 
 function oscLoop() {
     const canvas = document.getElementById('canvas-osc'); if (!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const now = performance.now();
     if (oscState.swRunning) {
@@ -2364,30 +2386,30 @@ function oscLoop() {
 
     let displacement = 0;
     if (oscState.isOscillating) {
-        oscState.phase += 0.016; 
+        oscState.phase += 0.016;
         displacement = oscState.amplitude * Math.cos(oscState.omega * oscState.phase);
         // Damping
-        oscState.amplitude *= 0.998; 
+        oscState.amplitude *= 0.998;
         if (oscState.amplitude < 0.5) oscState.isOscillating = false;
     }
 
     // MASSIVE FIX: Decoupled the visual sag from the math so it stays on screen!
-    let visualSag = (oscState.mass * 200); 
+    let visualSag = (oscState.mass * 200);
     let dynamicY = visualSag + displacement;
 
     if (oscState.type === 'cantilever') {
         ctx.fillStyle = '#1e293b'; ctx.fillRect(20, 150, 80, 150);
         ctx.fillStyle = '#64748b'; ctx.fillRect(90, 130, 20, 20); // Clamp
-        
+
         ctx.strokeStyle = '#b45309'; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.beginPath();
         ctx.moveTo(100, 140); ctx.lineTo(380, 140 + dynamicY); ctx.stroke(); // Beam
 
-        ctx.fillStyle = '#475569'; ctx.fillRect(365, 140 + dynamicY, 30, 20 + (oscState.mass*100)); // Load
+        ctx.fillStyle = '#475569'; ctx.fillRect(365, 140 + dynamicY, 30, 20 + (oscState.mass * 100)); // Load
     } else {
         // Helical Spring - Fixed rendering to look tight and realistic!
         ctx.fillStyle = '#475569'; ctx.fillRect(200, 20, 50, 10); // Support
         ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(225, 30);
-        
+
         let springEndY = 80 + dynamicY;
         let loops = 25; // Tighter coils
         let step = (springEndY - 30) / loops;
@@ -2401,7 +2423,7 @@ function oscLoop() {
         ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(225, springEndY); ctx.lineTo(260, springEndY); ctx.stroke();
 
         // Draw Scale Pan & Load
-        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(210, springEndY, 30, 30 + (oscState.mass*100)); 
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(210, springEndY, 30, 30 + (oscState.mass * 100));
     }
 
     oscState.animId = requestAnimationFrame(oscLoop);
@@ -2447,23 +2469,23 @@ function renderMomentsWorkspace() {
 }
 
 function momentsLoop() {
-    const canvas = document.getElementById('canvas-moments'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-moments'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics Torque Calc
     let torqueLeft = momentsState.massM * momentsState.x;
     let torqueRight = momentsState.mass_m * momentsState.l;
     let netTorque = torqueRight - torqueLeft;
-    
+
     // Convert torque to tilt angle (visual representation)
-    let targetAngle = netTorque * 0.0003; 
+    let targetAngle = netTorque * 0.0003;
     // Smooth animation to target angle
     momentsState.angle += (targetAngle - momentsState.angle) * 0.1;
 
     // Draw Pivot
     const cx = 225, cy = 150;
     ctx.fillStyle = '#475569'; ctx.fillRect(220, 20, 10, 130); // string
-    ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI*2); ctx.fillStyle = '#ef4444'; ctx.fill(); // fulcrum
+    ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fillStyle = '#ef4444'; ctx.fill(); // fulcrum
 
     ctx.save();
     ctx.translate(cx, cy);
@@ -2473,19 +2495,19 @@ function momentsLoop() {
     ctx.fillStyle = '#b45309'; ctx.fillRect(-200, -5, 400, 10);
     // Draw Scale marks
     ctx.fillStyle = '#fff';
-    for(let i = -180; i <= 180; i += 20) { ctx.fillRect(i, -5, 2, 5); }
+    for (let i = -180; i <= 180; i += 20) { ctx.fillRect(i, -5, 2, 5); }
 
     // Draw Left Cup M
     let pxLeft = -(momentsState.x * 4); // 4px per cm
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pxLeft, 5); ctx.lineTo(pxLeft, 60); ctx.stroke();
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.8)'; ctx.fillRect(pxLeft-15, 60, 30, 30);
-    ctx.fillStyle = '#fff'; ctx.font = '10px Arial'; ctx.fillText('100g', pxLeft-10, 78);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.8)'; ctx.fillRect(pxLeft - 15, 60, 30, 30);
+    ctx.fillStyle = '#fff'; ctx.font = '10px Arial'; ctx.fillText('100g', pxLeft - 10, 78);
 
     // Draw Right Cup m
     let pxRight = (momentsState.l * 4);
     ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(pxRight, 5); ctx.lineTo(pxRight, 60); ctx.stroke();
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.8)'; ctx.fillRect(pxRight-15, 60, 30, 30);
-    ctx.fillStyle = '#0f172a'; ctx.fillText(momentsState.mass_m + 'g', pxRight-10, 78);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.8)'; ctx.fillRect(pxRight - 15, 60, 30, 30);
+    ctx.fillStyle = '#0f172a'; ctx.fillText(momentsState.mass_m + 'g', pxRight - 10, 78);
 
     ctx.restore();
 
@@ -2561,10 +2583,10 @@ function triggerPulley() {
 }
 
 function pulleyLoop() {
-    const canvas = document.getElementById('canvas-pulley'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-pulley'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    let maxVisDrop = pulleyState.h * 2.5; 
+    let maxVisDrop = pulleyState.h * 2.5;
 
     if (pulleyState.isMoving) {
         pulleyState.time += 0.016;
@@ -2577,15 +2599,15 @@ function pulleyLoop() {
     // Draw Stand
     ctx.fillStyle = '#475569'; ctx.fillRect(50, 20, 15, 360); ctx.fillRect(20, 380, 400, 20);
     ctx.fillStyle = '#334155'; ctx.fillRect(65, 50, 300, 10);
-    
+
     // Draw Pulleys
-    ctx.beginPath(); ctx.arc(120, 65, 15, 0, Math.PI*2); ctx.fillStyle = '#94a3b8'; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(330, 65, 15, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(120, 65, 15, 0, Math.PI * 2); ctx.fillStyle = '#94a3b8'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(330, 65, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
     // Strings
     let ay = 250 - pulleyState.yPos; // A goes UP
     let by = 150 + pulleyState.yPos; // B goes DOWN
-    
+
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(105, 65); ctx.lineTo(105, ay); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(135, 65); ctx.lineTo(315, 65); ctx.stroke();
@@ -2594,15 +2616,15 @@ function pulleyLoop() {
     // Masses
     ctx.fillStyle = '#ef4444'; ctx.fillRect(90, ay, 30, 30); // Mass A
     ctx.fillStyle = '#fff'; ctx.font = '10px Arial'; ctx.fillText('A', 100, ay + 20);
-    
+
     ctx.fillStyle = '#3b82f6'; ctx.fillRect(330, by, 30, 30); // Mass B
     ctx.fillStyle = '#fff'; ctx.fillText('B', 340, by + 20);
 
     // Height marker
-    ctx.strokeStyle = '#10b981'; ctx.setLineDash([4,4]);
+    ctx.strokeStyle = '#10b981'; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(90, 250); ctx.lineTo(380, 250); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(330, 250 + maxVisDrop); ctx.lineTo(380, 250 + maxVisDrop); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px Arial'; ctx.fillText(`h = ${pulleyState.h} cm`, 385, 250 + (maxVisDrop/2));
+    ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px Arial'; ctx.fillText(`h = ${pulleyState.h} cm`, 385, 250 + (maxVisDrop / 2));
 
     pulleyState.animId = requestAnimationFrame(pulleyLoop);
 }
@@ -2663,7 +2685,7 @@ function changeTuningFork() {
 
 function strikeTuningFork() {
     if (soundState.isRinging) return;
-    
+
     // Web Audio API magic!
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     soundState.audioCtx = new AudioContext();
@@ -2672,18 +2694,18 @@ function strikeTuningFork() {
 
     soundState.oscillator.type = 'sine'; // Pure tone
     soundState.oscillator.frequency.value = soundState.freq;
-    
+
     soundState.oscillator.connect(soundState.gainNode);
     soundState.gainNode.connect(soundState.audioCtx.destination);
-    
+
     soundState.gainNode.gain.value = 0.05; // Base low volume
     soundState.oscillator.start();
-    
+
     soundState.isRinging = true;
     document.getElementById('btn-strike-fork').innerHTML = `<i class="fas fa-volume-mute"></i> Stop Sound`;
     document.getElementById('btn-strike-fork').style.background = '#ef4444';
     document.getElementById('btn-strike-fork').onclick = stopTuningFork;
-    
+
     updateSoundVolume();
 }
 
@@ -2700,23 +2722,23 @@ function stopTuningFork() {
 
 function updateSoundVolume() {
     if (!soundState.isRinging) return;
-    
+
     // MATHEMATICAL RESONANCE ENGINE
     // L = (v/4f) - e
     let theoreticalResonanceL = (soundState.v / (4 * soundState.freq)) - soundState.endCorrection;
-    
+
     // Distance from the sweet spot
     let diff = Math.abs(soundState.tubeL - theoreticalResonanceL);
-    
+
     // Gaussian volume amplification curve! It swells loudly ONLY at the exact mm.
     let volumeSwell = 0.05 + 0.85 * Math.exp(-(diff * diff) / 2.0); // sharp peak
-    
+
     soundState.gainNode.gain.setTargetAtTime(volumeSwell, soundState.audioCtx.currentTime, 0.1);
 }
 
 function soundLoop() {
-    const canvas = document.getElementById('canvas-sound'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-sound'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Draw Water Cylinder
     ctx.fillStyle = 'rgba(56, 189, 248, 0.4)'; ctx.fillRect(140, 150, 120, 240);
@@ -2725,32 +2747,32 @@ function soundLoop() {
 
     // Draw PVC Pipe (Moveable)
     // 1 cm = 6 pixels. Water surface is at Y=150.
-    let tubeBottomY = 150 + (50 * 6) - (soundState.tubeL * 6); 
+    let tubeBottomY = 150 + (50 * 6) - (soundState.tubeL * 6);
     let tubeTopY = tubeBottomY - (50 * 6); // 50cm pipe
-    
+
     ctx.fillStyle = '#e2e8f0'; ctx.fillRect(175, tubeTopY, 50, 50 * 6);
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.strokeRect(175, tubeTopY, 50, 50 * 6);
 
     // Draw Ruler
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(320, 150); ctx.lineTo(320, -50); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = '10px monospace';
-    for(let i=0; i<=45; i+=5) {
-        let ty = 150 - (i*6);
+    for (let i = 0; i <= 45; i += 5) {
+        let ty = 150 - (i * 6);
         ctx.beginPath(); ctx.moveTo(320, ty); ctx.lineTo(330, ty); ctx.stroke();
-        ctx.fillText(i, 335, ty+3);
+        ctx.fillText(i, 335, ty + 3);
     }
 
     // Dynamic Sound Waves Visualizer!
     if (soundState.isRinging) {
         let theoreticalResonanceL = (soundState.v / (4 * soundState.freq)) - soundState.endCorrection;
         let diff = Math.abs(soundState.tubeL - theoreticalResonanceL);
-        
+
         let isResonating = diff < 2.0; // Close to resonance
         let waveColor = isResonating ? 'rgba(239, 68, 68, ' : 'rgba(56, 189, 248, '; // Turns red and thick!
-        
+
         let time = performance.now() / 1000;
         ctx.lineWidth = isResonating ? 4 : 1;
-        
+
         for (let i = 0; i < 3; i++) {
             let radius = ((time * 50 + (i * 20)) % 60) + 10;
             let alpha = 1 - (radius / 70);
@@ -2761,8 +2783,8 @@ function soundLoop() {
         // Draw tuning fork vibrating
         ctx.fillStyle = '#94a3b8'; ctx.fillRect(195, tubeTopY - 60, 10, 30);
         let forkVib = Math.sin(time * 50) * 2;
-        ctx.beginPath(); ctx.moveTo(195, tubeTopY - 60); ctx.quadraticCurveTo(180+forkVib, tubeTopY-80, 180, tubeTopY-100); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(205, tubeTopY - 60); ctx.quadraticCurveTo(220-forkVib, tubeTopY-80, 220, tubeTopY-100); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(195, tubeTopY - 60); ctx.quadraticCurveTo(180 + forkVib, tubeTopY - 80, 180, tubeTopY - 100); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(205, tubeTopY - 60); ctx.quadraticCurveTo(220 - forkVib, tubeTopY - 80, 220, tubeTopY - 100); ctx.stroke();
     }
 
     soundState.animId = requestAnimationFrame(soundLoop);
@@ -2799,30 +2821,30 @@ function renderConcurrentWorkspace() {
 }
 
 function concurrentLoop() {
-    const canvas = document.getElementById('canvas-concurrent'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-concurrent'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics
     let forceY = (concurrentState.mass / 1000) * 9.81; // Load
     // Spring stretches based on Y force component
-    concurrentState.l2 = concurrentState.l0 + (forceY * 1.5); 
+    concurrentState.l2 = concurrentState.l0 + (forceY * 1.5);
     // Angle opens up as weight pulls down
-    concurrentState.beta = 90 - (forceY * 8); 
+    concurrentState.beta = 90 - (forceY * 8);
 
     let angleRad = (concurrentState.beta / 2) * (Math.PI / 180);
     let pX = 225, pY = 100 + (concurrentState.l2 * 8);
 
     // Draw Bar
     ctx.fillStyle = '#b45309'; ctx.fillRect(50, 40, 350, 15);
-    
+
     // Draw Spring and String
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; 
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
     let springTopX = pX - (Math.tan(angleRad) * (pY - 40));
     let stringTopX = pX + (Math.tan(angleRad) * (pY - 40));
 
     // Spring (Left)
-    ctx.beginPath(); ctx.moveTo(springTopX, 55); 
-    for(let i=0; i<10; i++) { ctx.lineTo(springTopX + ((pX-springTopX)/10)*i + (i%2==0?10:-10), 55 + ((pY-55)/10)*i); }
+    ctx.beginPath(); ctx.moveTo(springTopX, 55);
+    for (let i = 0; i < 10; i++) { ctx.lineTo(springTopX + ((pX - springTopX) / 10) * i + (i % 2 == 0 ? 10 : -10), 55 + ((pY - 55) / 10) * i); }
     ctx.lineTo(pX, pY); ctx.stroke();
 
     // String (Right)
@@ -2830,11 +2852,11 @@ function concurrentLoop() {
 
     // Draw Protractor Overlay
     ctx.strokeStyle = 'rgba(239, 68, 68, 0.4)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(pX, pY, 60, -Math.PI/2 - angleRad, -Math.PI/2 + angleRad); ctx.stroke();
+    ctx.beginPath(); ctx.arc(pX, pY, 60, -Math.PI / 2 - angleRad, -Math.PI / 2 + angleRad); ctx.stroke();
     ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px Arial'; ctx.fillText(`β = ${concurrentState.beta.toFixed(1)}°`, pX - 25, pY - 70);
 
     // Load
-    ctx.fillStyle = '#334155'; ctx.fillRect(pX - 20, pY, 40, 20 + (concurrentState.mass*0.1));
+    ctx.fillStyle = '#334155'; ctx.fillRect(pX - 20, pY, 40, 20 + (concurrentState.mass * 0.1));
     ctx.fillStyle = '#fff'; ctx.fillText(concurrentState.mass + 'g', pX - 10, pY + 15);
 
     concurrentState.animId = requestAnimationFrame(concurrentLoop);
@@ -2892,15 +2914,15 @@ function toggleVaporPower() {
 }
 
 function vaporLoop() {
-    const canvas = document.getElementById('canvas-vapor'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-vapor'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (vaporState.isBoiling) {
         const now = performance.now();
         let dt = (now - vaporState.lastTick) / 1000;
-        
+
         // Time accelerates slightly for user experience (1 real sec = 4 sim secs)
-        let simDt = dt * 4; 
+        let simDt = dt * 4;
         vaporState.time += simDt;
         vaporState.lastTick = now;
 
@@ -2911,13 +2933,13 @@ function vaporLoop() {
 
         // Generate Bubbles
         if (Math.random() < 0.4) {
-            vaporState.bubbles.push({ x: 160 + Math.random()*80, y: 310, r: Math.random()*4 + 2, s: Math.random()*2 + 1 });
+            vaporState.bubbles.push({ x: 160 + Math.random() * 80, y: 310, r: Math.random() * 4 + 2, s: Math.random() * 2 + 1 });
         }
         document.getElementById('vapor-time-lcd').innerText = vaporState.time.toFixed(1);
     }
 
     // Display Jitter
-    let displayMass = vaporState.mass + (vaporState.isBoiling ? (Math.random()*0.4 - 0.2) : 0);
+    let displayMass = vaporState.mass + (vaporState.isBoiling ? (Math.random() * 0.4 - 0.2) : 0);
     document.getElementById('vapor-mass-lcd').innerText = displayMass.toFixed(1);
 
     // Draw Top Pan Balance
@@ -2927,15 +2949,15 @@ function vaporLoop() {
     // Draw Plastic Cup & Water
     let waterLevelY = 330 - ((vaporState.mass - 150) * 0.3); // 150g is cup mass
     ctx.fillStyle = 'rgba(56, 189, 248, 0.5)'; ctx.fillRect(150, waterLevelY, 100, 330 - waterLevelY);
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; 
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(150, 150); ctx.lineTo(150, 330); ctx.lineTo(250, 330); ctx.lineTo(250, 150); ctx.stroke();
 
     // Draw Heating Coil
     ctx.strokeStyle = '#b45309'; ctx.lineWidth = 6; ctx.beginPath();
-    ctx.moveTo(350, 50); ctx.lineTo(200, 50); ctx.lineTo(200, 280); 
+    ctx.moveTo(350, 50); ctx.lineTo(200, 50); ctx.lineTo(200, 280);
     // Coil loops
-    for(let i=0; i<4; i++) {
-        ctx.lineTo(170, 285 + (i*10)); ctx.lineTo(230, 290 + (i*10));
+    for (let i = 0; i < 4; i++) {
+        ctx.lineTo(170, 285 + (i * 10)); ctx.lineTo(230, 290 + (i * 10));
     }
     ctx.stroke();
 
@@ -2943,7 +2965,7 @@ function vaporLoop() {
     ctx.fillStyle = 'rgba(255,255,255,0.7)';
     for (let i = vaporState.bubbles.length - 1; i >= 0; i--) {
         let b = vaporState.bubbles[i];
-        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
         b.y -= b.s; // Float up
         b.x += Math.sin(b.y / 10); // Wiggle
         if (b.y < waterLevelY) vaporState.bubbles.splice(i, 1); // Pop at surface
@@ -2952,9 +2974,9 @@ function vaporLoop() {
     // Draw Steam if boiling
     if (vaporState.isBoiling) {
         ctx.fillStyle = 'rgba(226, 232, 240, 0.4)';
-        for(let i=0; i<3; i++) {
-            ctx.beginPath(); 
-            ctx.arc(200 + Math.sin(performance.now()/300 + i)*20, waterLevelY - 20 - (performance.now()/20 % 50) - (i*15), 15 + i*5, 0, Math.PI*2); 
+        for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.arc(200 + Math.sin(performance.now() / 300 + i) * 20, waterLevelY - 20 - (performance.now() / 20 % 50) - (i * 15), 15 + i * 5, 0, Math.PI * 2);
             ctx.fill();
         }
     }
@@ -3008,15 +3030,15 @@ function renderOpticalBenchWorkspace() {
 function opticsLoop() {
     const canvasBench = document.getElementById('canvas-optics-bench');
     const canvasMonitor = document.getElementById('canvas-optics-monitor');
-    if(!canvasBench || !canvasMonitor) return;
-    
-    const ctxB = canvasBench.getContext('2d'); ctxB.clearRect(0,0, canvasBench.width, canvasBench.height);
-    const ctxM = canvasMonitor.getContext('2d'); ctxM.clearRect(0,0, canvasMonitor.width, canvasMonitor.height);
+    if (!canvasBench || !canvasMonitor) return;
+
+    const ctxB = canvasBench.getContext('2d'); ctxB.clearRect(0, 0, canvasBench.width, canvasBench.height);
+    const ctxM = canvasMonitor.getContext('2d'); ctxM.clearRect(0, 0, canvasMonitor.width, canvasMonitor.height);
 
     // --- MATH: Thin Lens Equation (1/f = 1/u + 1/v) ---
     // Calculate where the true sharp image is physically located
     let exactV = (opticsState.u * opticsState.focalLength) / (opticsState.u - opticsState.focalLength);
-    
+
     // Calculate blur magnitude based on how far the screen is from the exact focal point
     let errorDistance = Math.abs(opticsState.v - exactV);
     let blurPx = errorDistance * 1.5; // Visual blur multiplier
@@ -3030,10 +3052,10 @@ function opticsLoop() {
     // Draw Ruler Base
     ctxB.fillStyle = '#1e293b'; ctxB.fillRect(20, 300, 410, 20);
     ctxB.fillStyle = '#fff'; ctxB.font = '9px monospace';
-    for(let i=0; i<=100; i+=10) {
+    for (let i = 0; i <= 100; i += 10) {
         let x = 25 + (i * 3.8); // 3.8 pixels per cm
         ctxB.fillRect(x, 300, 2, 5);
-        ctxB.fillText(i, x-5, 318);
+        ctxB.fillText(i, x - 5, 318);
     }
 
     let lensX = 25 + (50 * 3.8); // Lens fixed at 50cm mark
@@ -3042,8 +3064,8 @@ function opticsLoop() {
 
     // Draw Lens
     ctxB.fillStyle = 'rgba(56, 189, 248, 0.5)';
-    ctxB.beginPath(); ctxB.ellipse(lensX, 220, 8, 80, 0, 0, Math.PI*2); ctxB.fill(); ctxB.stroke();
-    
+    ctxB.beginPath(); ctxB.ellipse(lensX, 220, 8, 80, 0, 0, Math.PI * 2); ctxB.fill(); ctxB.stroke();
+
     // Draw Object (Light Box)
     ctxB.fillStyle = '#f59e0b'; ctxB.fillRect(objX - 10, 180, 20, 80);
     ctxB.fillStyle = '#0f172a'; ctxB.fillRect(objX - 2, 300, 4, -40);
@@ -3055,7 +3077,7 @@ function opticsLoop() {
     // Draw Light Rays
     ctxB.strokeStyle = 'rgba(245, 158, 11, 0.6)'; ctxB.lineWidth = 2;
     let exactScreenX = lensX + (exactV * 3.8);
-    
+
     ctxB.beginPath(); ctxB.moveTo(objX, 220); ctxB.lineTo(lensX, 160); ctxB.lineTo(exactScreenX, 220); ctxB.stroke(); // Top ray
     ctxB.beginPath(); ctxB.moveTo(objX, 220); ctxB.lineTo(lensX, 220); ctxB.lineTo(exactScreenX, 220); ctxB.stroke(); // Center ray
     ctxB.beginPath(); ctxB.moveTo(objX, 220); ctxB.lineTo(lensX, 280); ctxB.lineTo(exactScreenX, 220); ctxB.stroke(); // Bottom ray
@@ -3071,17 +3093,17 @@ function opticsLoop() {
     // ==========================================
     ctxM.save();
     // Apply CSS blur filter directly to the canvas context!
-    ctxM.filter = `blur(${blurPx}px) brightness(${1 + (1/ (errorDistance+1))})`; 
-    
+    ctxM.filter = `blur(${blurPx}px) brightness(${1 + (1 / (errorDistance + 1))})`;
+
     // Draw an illuminated arrow
     let arrowSize = 40 * mag; // Scales based on physics magnification!
     ctxM.translate(100, 75); // Center
     ctxM.rotate(Math.PI); // Real images are inverted!
 
     ctxM.strokeStyle = '#facc15'; ctxM.lineWidth = 6; ctxM.lineCap = 'round';
-    ctxM.beginPath(); ctxM.moveTo(0, -arrowSize/2); ctxM.lineTo(0, arrowSize/2); ctxM.stroke(); // Shaft
-    ctxM.beginPath(); ctxM.moveTo(-15, (arrowSize/2)-15); ctxM.lineTo(0, arrowSize/2); ctxM.lineTo(15, (arrowSize/2)-15); ctxM.stroke(); // Tip
-    
+    ctxM.beginPath(); ctxM.moveTo(0, -arrowSize / 2); ctxM.lineTo(0, arrowSize / 2); ctxM.stroke(); // Shaft
+    ctxM.beginPath(); ctxM.moveTo(-15, (arrowSize / 2) - 15); ctxM.lineTo(0, arrowSize / 2); ctxM.lineTo(15, (arrowSize / 2) - 15); ctxM.stroke(); // Tip
+
     ctxM.restore();
 
     opticsState.animId = requestAnimationFrame(opticsLoop);
@@ -3114,7 +3136,7 @@ function renderCalorimetryWorkspace() {
     `;
 
     document.getElementById('slider-cal-m').addEventListener('input', (e) => {
-        if(!calState.isTransferred) calState.massBlock = parseInt(e.target.value);
+        if (!calState.isTransferred) calState.massBlock = parseInt(e.target.value);
         document.getElementById('lbl-cal-m').innerText = `${calState.massBlock} g`;
     });
 
@@ -3126,7 +3148,7 @@ function resetCalorimetry() {
     calState.animX = 80; calState.animY = 280;
     document.getElementById('btn-cal-transfer').disabled = false;
     document.getElementById('btn-cal-transfer').style.opacity = '1.0';
-    if(calState.animId) cancelAnimationFrame(calState.animId);
+    if (calState.animId) cancelAnimationFrame(calState.animId);
     calLoop();
 }
 
@@ -3142,14 +3164,14 @@ function triggerCalTransfer() {
 }
 
 function calLoop() {
-    const canvas = document.getElementById('canvas-calorimetry'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-calorimetry'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Animate Transfer
-    if(calState.isTransferred) {
-        if(calState.animY > 100 && calState.animX < 320) calState.animY -= 10; // Lift out of boiling water
-        else if(calState.animX < 320) calState.animX += 10; // Move over calorimeter
-        else if(calState.animY < 280) calState.animY += 10; // Drop in calorimeter
+    if (calState.isTransferred) {
+        if (calState.animY > 100 && calState.animX < 320) calState.animY -= 10; // Lift out of boiling water
+        else if (calState.animX < 320) calState.animX += 10; // Move over calorimeter
+        else if (calState.animY < 280) calState.animY += 10; // Drop in calorimeter
         else {
             // Newton's law approach to final mix temp
             calState.tempWater += (calState.mixTemp - calState.tempWater) * 0.05;
@@ -3161,25 +3183,25 @@ function calLoop() {
     // Draw Boiling Beaker
     ctx.fillStyle = 'rgba(239, 68, 68, 0.2)'; ctx.fillRect(40, 200, 100, 120); // Hot water
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(40, 150); ctx.lineTo(40, 320); ctx.lineTo(140, 320); ctx.lineTo(140, 150); ctx.stroke();
-    
+
     // Draw Steam
     ctx.fillStyle = 'rgba(203, 213, 225, 0.4)';
-    ctx.beginPath(); ctx.arc(90 + Math.sin(performance.now()/200)*10, 140 - (performance.now()/30 % 40), 15, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(90 + Math.sin(performance.now() / 200) * 10, 140 - (performance.now() / 30 % 40), 15, 0, Math.PI * 2); ctx.fill();
 
     // Draw Calorimeter (Copper/Lagged)
     ctx.fillStyle = '#b45309'; ctx.fillRect(270, 160, 100, 160); // Copper cup
     ctx.fillStyle = 'rgba(56, 189, 248, 0.4)'; ctx.fillRect(275, 200, 90, 120); // Cold water
-    
+
     // Draw Calorimeter Thermometer
     ctx.fillStyle = '#fff'; ctx.fillRect(330, 80, 10, 200);
-    ctx.fillStyle = '#ef4444'; ctx.fillRect(333, 280 - ((calState.tempWater/100)*150), 4, ((calState.tempWater/100)*150));
-    ctx.beginPath(); ctx.arc(335, 285, 8, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(333, 280 - ((calState.tempWater / 100) * 150), 4, ((calState.tempWater / 100) * 150));
+    ctx.beginPath(); ctx.arc(335, 285, 8, 0, Math.PI * 2); ctx.fill();
 
     // Draw Metal Block
     ctx.fillStyle = '#3f3f46';
     let blockSize = 20 + (calState.massBlock * 0.15);
-    ctx.fillRect(calState.animX - (blockSize/2), calState.animY - (blockSize/2), blockSize, blockSize);
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(calState.animX, calState.animY - (blockSize/2)); ctx.lineTo(calState.animX, calState.animY - 100); ctx.stroke(); // Holding string
+    ctx.fillRect(calState.animX - (blockSize / 2), calState.animY - (blockSize / 2), blockSize, blockSize);
+    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(calState.animX, calState.animY - (blockSize / 2)); ctx.lineTo(calState.animX, calState.animY - 100); ctx.stroke(); // Holding string
 
     calState.animId = requestAnimationFrame(calLoop);
 }
@@ -3218,18 +3240,18 @@ function resetHeatFlow() {
     document.getElementById('hf-hot-lcd').innerText = "75.0°C";
     document.getElementById('hf-cold-lcd').innerText = "25.0°C";
     document.getElementById('hf-time-lcd').innerText = "0.00";
-    if(heatFlowState.animId) cancelAnimationFrame(heatFlowState.animId);
+    if (heatFlowState.animId) cancelAnimationFrame(heatFlowState.animId);
     heatFlowLoop();
 }
 
 function toggleHeatFlow() {
     heatFlowState.timerRunning = !heatFlowState.timerRunning;
-    if(heatFlowState.timerRunning) heatFlowState.lastTick = performance.now();
+    if (heatFlowState.timerRunning) heatFlowState.lastTick = performance.now();
 }
 
 function heatFlowLoop() {
-    const canvas = document.getElementById('canvas-heatflow'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-heatflow'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (heatFlowState.timerRunning) {
         const now = performance.now();
@@ -3258,9 +3280,9 @@ function heatFlowLoop() {
     ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(175, 120); ctx.lineTo(175, 330); ctx.lineTo(275, 330); ctx.lineTo(275, 120); ctx.stroke();
 
     // Heat gradient arrows
-    if(heatFlowState.timerRunning && (heatFlowState.tempHot - heatFlowState.tempCold > 5)) {
+    if (heatFlowState.timerRunning && (heatFlowState.tempHot - heatFlowState.tempCold > 5)) {
         ctx.fillStyle = 'rgba(239, 68, 68, 0.6)'; ctx.font = '20px Arial';
-        let arrowOffset = Math.sin(performance.now()/200)*5;
+        let arrowOffset = Math.sin(performance.now() / 200) * 5;
         ctx.fillText('→', 280 + arrowOffset, 250);
         ctx.fillText('←', 150 - arrowOffset, 250);
     }
@@ -3268,9 +3290,9 @@ function heatFlowLoop() {
     // Thermometers
     ctx.fillStyle = '#fff'; ctx.fillRect(200, 40, 10, 250); ctx.fillRect(300, 40, 10, 250); // Glass
     // Thermometer A (Hot)
-    ctx.fillStyle = '#ef4444'; ctx.fillRect(203, 290 - (heatFlowState.tempHot*2), 4, heatFlowState.tempHot*2); ctx.beginPath(); ctx.arc(205, 295, 8, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(203, 290 - (heatFlowState.tempHot * 2), 4, heatFlowState.tempHot * 2); ctx.beginPath(); ctx.arc(205, 295, 8, 0, Math.PI * 2); ctx.fill();
     // Thermometer B (Cold)
-    ctx.fillStyle = '#38bdf8'; ctx.fillRect(303, 290 - (heatFlowState.tempCold*2), 4, heatFlowState.tempCold*2); ctx.beginPath(); ctx.arc(305, 295, 8, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(303, 290 - (heatFlowState.tempCold * 2), 4, heatFlowState.tempCold * 2); ctx.beginPath(); ctx.arc(305, 295, 8, 0, Math.PI * 2); ctx.fill();
 
     heatFlowState.animId = requestAnimationFrame(heatFlowLoop);
 }
@@ -3320,12 +3342,12 @@ function renderParallaxWorkspace() {
 }
 
 function parallaxLoop() {
-    const canvas = document.getElementById('canvas-parallax'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-parallax'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics Engine: 1/f = 1/u + 1/v
     let exact_v = (parallaxState.u * parallaxState.focalLength) / (parallaxState.u - parallaxState.focalLength);
-    
+
     // Parallax logic: Parallax error shifts objects based on distance and head movement.
     // If exact_v == v_pin, shift is identical (they stay aligned!).
     let imageShift = parallaxState.headPos * (50 / exact_v);
@@ -3334,23 +3356,23 @@ function parallaxLoop() {
     const cx = 225;
 
     // Draw Optical Lens Edge
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.1)'; ctx.beginPath(); ctx.arc(cx, 190, 150, 0, Math.PI*2); ctx.fill();
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)'; ctx.lineWidth=3; ctx.stroke();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.1)'; ctx.beginPath(); ctx.arc(cx, 190, 150, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)'; ctx.lineWidth = 3; ctx.stroke();
 
     // Draw Inverted Optical Image of Pin O (Blueish)
     let mag = exact_v / parallaxState.u;
     let imgHeight = 60 * mag;
     let imgX = cx + imageShift;
-    
+
     ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 4; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(imgX, 190); ctx.lineTo(imgX, 190 + imgHeight); ctx.stroke(); // Inverted!
-    ctx.beginPath(); ctx.arc(imgX, 190 + imgHeight, 5, 0, Math.PI*2); ctx.fillStyle='#3b82f6'; ctx.fill(); // Pin head
+    ctx.beginPath(); ctx.arc(imgX, 190 + imgHeight, 5, 0, Math.PI * 2); ctx.fillStyle = '#3b82f6'; ctx.fill(); // Pin head
 
     // Draw Physical Search Pin I (Reddish)
     let pinX = cx + pinShift;
     ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.moveTo(pinX, 190); ctx.lineTo(pinX, 400); ctx.stroke();
-    ctx.beginPath(); ctx.arc(pinX, 190, 5, 0, Math.PI*2); ctx.fillStyle='#ef4444'; ctx.fill();
+    ctx.beginPath(); ctx.arc(pinX, 190, 5, 0, Math.PI * 2); ctx.fillStyle = '#ef4444'; ctx.fill();
 
     // Parallax warning text
     if (Math.abs(imageShift - pinShift) > 2 && parallaxState.headPos !== 0) {
@@ -3391,17 +3413,17 @@ function renderResistivity() {
     loopRes();
 }
 function loopRes() {
-    const ctx = document.getElementById('canvas-res').getContext('2d'); ctx.clearRect(0,0,450,200);
-    let area = Math.PI * Math.pow((resState.d/10/2), 2); // cm^2
-    resState.r = (resState.rho * resState.length) / area + (Math.random()*0.1);
+    const ctx = document.getElementById('canvas-res').getContext('2d'); ctx.clearRect(0, 0, 450, 200);
+    let area = Math.PI * Math.pow((resState.d / 10 / 2), 2); // cm^2
+    resState.r = (resState.rho * resState.length) / area + (Math.random() * 0.1);
     document.getElementById('res-lcd').innerText = resState.r.toFixed(2);
     ctx.fillStyle = '#b45309'; ctx.fillRect(20, 100, 400, 15); // Metre rule
-    ctx.fillStyle = '#fff'; for(let i=20; i<=420; i+=4) { ctx.fillRect(i, 100, 1, 4); }
+    ctx.fillStyle = '#fff'; for (let i = 20; i <= 420; i += 4) { ctx.fillRect(i, 100, 1, 4); }
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, 95); ctx.lineTo(420, 95); ctx.stroke(); // Wire
     let px = 20 + (resState.length * 4);
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(px, 70); ctx.lineTo(px-5, 95); ctx.lineTo(px+5, 95); ctx.fill(); // Jockey
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(px, 70); ctx.lineTo(px - 5, 95); ctx.lineTo(px + 5, 95); ctx.fill(); // Jockey
     ctx.strokeStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(px, 70); ctx.lineTo(225, 20); ctx.lineTo(20, 20); ctx.lineTo(20, 95); ctx.stroke(); // Wires
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(200, 10, 50, 25); ctx.fillStyle='#fff'; ctx.font='10px Arial'; ctx.fillText('METER', 208, 25);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(200, 10, 50, 25); ctx.fillStyle = '#fff'; ctx.font = '10px Arial'; ctx.fillText('METER', 208, 25);
 }
 
 function renderEMF() {
@@ -3425,22 +3447,22 @@ function renderEMF() {
     loopEMF();
 }
 function loopEMF() {
-    const ctx = document.getElementById('canvas-emf').getContext('2d'); ctx.clearRect(0,0,450,200);
+    const ctx = document.getElementById('canvas-emf').getContext('2d'); ctx.clearRect(0, 0, 450, 200);
     let totalR = emfState.junctions === 0 ? Infinity : emfState.junctions * emfState.resValue;
     let current = emfState.junctions === 0 ? 0 : emfState.e0 / (emfState.r + totalR);
     let voltage = emfState.e0 - (current * emfState.r);
-    document.getElementById('emf-v').innerText = (voltage + (Math.random()*0.02-0.01)).toFixed(2);
-    document.getElementById('emf-i').innerText = (current + (current>0?Math.random()*0.002-0.001:0)).toFixed(3);
-    
+    document.getElementById('emf-v').innerText = (voltage + (Math.random() * 0.02 - 0.01)).toFixed(2);
+    document.getElementById('emf-i').innerText = (current + (current > 0 ? Math.random() * 0.002 - 0.001 : 0)).toFixed(3);
+
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(50, 150); ctx.lineTo(50, 50); ctx.lineTo(400, 50); ctx.stroke(); // Circuit wires
-    ctx.fillStyle = '#facc15'; ctx.fillRect(30, 150, 40, 20); ctx.fillStyle='#000'; ctx.fillText('3V', 40, 165); // Battery
-    
-    for(let i=0; i<10; i++) {
-        let rx = 70 + (i*32);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(30, 150, 40, 20); ctx.fillStyle = '#000'; ctx.fillText('3V', 40, 165); // Battery
+
+    for (let i = 0; i < 10; i++) {
+        let rx = 70 + (i * 32);
         ctx.fillStyle = '#e2e8f0'; ctx.fillRect(rx, 45, 20, 10); ctx.strokeRect(rx, 45, 20, 10);
-        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(rx-2, 50, 3, 0, Math.PI*2); ctx.fill(); // Junction node
+        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(rx - 2, 50, 3, 0, Math.PI * 2); ctx.fill(); // Junction node
     }
-    let probeX = emfState.junctions === 0 ? 50 : 70 + (emfState.junctions*32) - 2;
+    let probeX = emfState.junctions === 0 ? 50 : 70 + (emfState.junctions * 32) - 2;
     ctx.strokeStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(probeX, 50); ctx.lineTo(probeX, 100); ctx.lineTo(250, 150); ctx.stroke(); // Ammeter probe
 }
 
@@ -3466,34 +3488,34 @@ function renderCapacitor() {
 }
 function capAction(action) {
     capState.phase = action; capState.lastTick = performance.now();
-    if(action==='charge'){ capState.time = 0; capState.v = 3.0; document.getElementById('cap-t').innerText = "0 s"; }
+    if (action === 'charge') { capState.time = 0; capState.v = 3.0; document.getElementById('cap-t').innerText = "0 s"; }
 }
 function loopCap() {
-    const canvas = document.getElementById('canvas-cap'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-cap'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if(capState.phase === 'discharge') {
-        const now = performance.now(); let dt = (now - capState.lastTick)/1000; capState.time += (dt * 10); // 10x speed
+    if (capState.phase === 'discharge') {
+        const now = performance.now(); let dt = (now - capState.lastTick) / 1000; capState.time += (dt * 10); // 10x speed
         capState.lastTick = now;
         let tau = capState.r * capState.c; // 750s
         capState.v = capState.v0 * Math.exp(-capState.time / tau);
         document.getElementById('cap-t').innerText = `${Math.floor(capState.time)} s`;
     }
-    document.getElementById('cap-v').innerText = (capState.v + (capState.v>0.1?Math.random()*0.02-0.01:0)).toFixed(2);
+    document.getElementById('cap-v').innerText = (capState.v + (capState.v > 0.1 ? Math.random() * 0.02 - 0.01 : 0)).toFixed(2);
 
     // Draw simple circuit diagram
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.strokeRect(100, 50, 250, 100);
     ctx.fillStyle = '#fff'; ctx.fillRect(215, 40, 20, 20); // Break for Capacitor
     ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(215, 40); ctx.lineTo(215, 60); ctx.moveTo(235, 40); ctx.lineTo(235, 60); ctx.stroke(); // Cap plates
-    
+
     // Visual charge bar inside capacitor!
     let chargePct = capState.v / capState.v0;
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.5)'; ctx.fillRect(218, 40 + (20*(1-chargePct)), 14, 20*chargePct);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.5)'; ctx.fillRect(218, 40 + (20 * (1 - chargePct)), 14, 20 * chargePct);
 
     // Switch representation
     ctx.fillStyle = '#fff'; ctx.fillRect(80, 90, 40, 20);
-    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(100, 110); 
-    if(capState.phase === 'charge') ctx.lineTo(100, 90); else if(capState.phase==='discharge') ctx.lineTo(120, 100); else ctx.lineTo(80, 100);
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(100, 110);
+    if (capState.phase === 'charge') ctx.lineTo(100, 90); else if (capState.phase === 'discharge') ctx.lineTo(120, 100); else ctx.lineTo(80, 100);
     ctx.stroke();
 
     capState.animId = requestAnimationFrame(loopCap);
@@ -3521,30 +3543,30 @@ function renderMagFlux() {
     loopFlux();
 }
 function loopFlux() {
-    const ctx = document.getElementById('canvas-flux').getContext('2d'); ctx.clearRect(0,0,450,200);
+    const ctx = document.getElementById('canvas-flux').getContext('2d'); ctx.clearRect(0, 0, 450, 200);
     // tan(theta) = B_mag / B_earth. B_mag ~ 1/x^3.
     let k = 50000; let tanTheta = k / Math.pow(fluxState.x, 3);
-    fluxState.theta = Math.atan(tanTheta) * (180/Math.PI);
-    
+    fluxState.theta = Math.atan(tanTheta) * (180 / Math.PI);
+
     // Draw Grid Paper
     ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
-    for(let i=0; i<450; i+=20) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,200); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(450,i); ctx.stroke(); }
-    
+    for (let i = 0; i < 450; i += 20) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 200); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(450, i); ctx.stroke(); }
+
     // Magnet at left (0, 100)
     ctx.fillStyle = '#ef4444'; ctx.fillRect(20, 85, 40, 30); ctx.fillStyle = '#3b82f6'; ctx.fillRect(60, 85, 40, 30);
-    ctx.fillStyle='#fff'; ctx.font='bold 14px Arial'; ctx.fillText('N', 30, 105); ctx.fillText('S', 70, 105);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 14px Arial'; ctx.fillText('N', 30, 105); ctx.fillText('S', 70, 105);
 
     // Compass
     let px = 100 + (fluxState.x * 5);
-    ctx.beginPath(); ctx.arc(px, 100, 20, 0, Math.PI*2); ctx.fillStyle='#f8fafc'; ctx.fill(); ctx.strokeStyle='#0f172a'; ctx.lineWidth=2; ctx.stroke();
-    
+    ctx.beginPath(); ctx.arc(px, 100, 20, 0, Math.PI * 2); ctx.fillStyle = '#f8fafc'; ctx.fill(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
+
     // Needle
-    ctx.save(); ctx.translate(px, 100); ctx.rotate(-fluxState.theta * Math.PI/180);
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(0,-3); ctx.lineTo(15,0); ctx.lineTo(0,3); ctx.fill();
-    ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(0,-3); ctx.lineTo(-15,0); ctx.lineTo(0,3); ctx.fill();
+    ctx.save(); ctx.translate(px, 100); ctx.rotate(-fluxState.theta * Math.PI / 180);
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(15, 0); ctx.lineTo(0, 3); ctx.fill();
+    ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(0, -3); ctx.lineTo(-15, 0); ctx.lineTo(0, 3); ctx.fill();
     ctx.restore();
 
-    ctx.fillStyle = '#0f172a'; ctx.font='bold 14px Arial'; ctx.fillText(`θ = ${fluxState.theta.toFixed(1)}°`, px - 25, 140);
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px Arial'; ctx.fillText(`θ = ${fluxState.theta.toFixed(1)}°`, px - 25, 140);
 }
 
 function renderMagInertia() {
@@ -3569,8 +3591,8 @@ function renderMagInertia() {
 }
 function resetInertia() { inertiaState.snapped = false; inertiaState.magnetX = 350; document.getElementById('slider-inert-x').value = 350; inertiaState.criticalS = 80 + (200 / inertiaState.n); }
 function loopInertia() {
-    const canvas = document.getElementById('canvas-inertia'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0,450,200);
+    const canvas = document.getElementById('canvas-inertia'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, 450, 200);
 
     let pinsX = 100;
     let dist = inertiaState.magnetX - pinsX - 40; // 40 is half magnet width
@@ -3585,17 +3607,17 @@ function loopInertia() {
     // Draw Magnet
     ctx.fillStyle = '#ef4444'; ctx.fillRect(inertiaState.magnetX - 40, 85, 40, 30);
     ctx.fillStyle = '#3b82f6'; ctx.fillRect(inertiaState.magnetX, 85, 40, 30);
-    
+
     // Draw Pins
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
-    for(let i=0; i<inertiaState.n; i++) {
-        ctx.beginPath(); ctx.moveTo(pinsX, 90 + (i*2)); ctx.lineTo(pinsX - 15, 90 + (i*2)); ctx.stroke();
+    for (let i = 0; i < inertiaState.n; i++) {
+        ctx.beginPath(); ctx.moveTo(pinsX, 90 + (i * 2)); ctx.lineTo(pinsX - 15, 90 + (i * 2)); ctx.stroke();
     }
 
     // Ruler
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(50, 130); ctx.lineTo(400, 130); ctx.stroke();
 
-    if(!inertiaState.snapped) document.getElementById('lbl-inert-x').innerText = `Slide Left...`;
+    if (!inertiaState.snapped) document.getElementById('lbl-inert-x').innerText = `Slide Left...`;
     inertiaState.animId = requestAnimationFrame(loopInertia);
 }
 
@@ -3622,50 +3644,50 @@ function renderRadioCubes() {
                 <canvas id="canvas-cubes" width="450" height="300" style="max-width:100%; height:auto; display:block;"></canvas>
             </div>
         </div>`;
-    
+
     // Initialize 250 cubes
     cubesState.cubesData = [];
-    for(let i=0; i<250; i++) {
-        cubesState.cubesData.push({ x: 50 + Math.random()*350, y: 50 + Math.random()*200, vx: 0, vy: 0, decayed: false, alpha: 1 });
+    for (let i = 0; i < 250; i++) {
+        cubesState.cubesData.push({ x: 50 + Math.random() * 350, y: 50 + Math.random() * 200, vx: 0, vy: 0, decayed: false, alpha: 1 });
     }
-    if(cubesState.animId) cancelAnimationFrame(cubesState.animId);
+    if (cubesState.animId) cancelAnimationFrame(cubesState.animId);
     loopCubes();
 }
 function tossCubes() {
-    if(cubesState.isTossing || cubesState.N <= 0) return;
+    if (cubesState.isTossing || cubesState.N <= 0) return;
     cubesState.isTossing = true; cubesState.t++; document.getElementById('lbl-toss-count').innerText = cubesState.t;
     document.getElementById('btn-toss').style.opacity = '0.5';
-    
+
     // Give velocities and calculate decays (1/6 chance)
     let removedThisToss = 0;
     cubesState.cubesData.forEach(c => {
-        if(!c.decayed) {
+        if (!c.decayed) {
             c.vx = (Math.random() - 0.5) * 10; c.vy = (Math.random() - 0.5) * 10;
-            if(Math.random() < 0.166) { c.decayed = true; removedThisToss++; }
+            if (Math.random() < 0.166) { c.decayed = true; removedThisToss++; }
         }
     });
     cubesState.removed = removedThisToss;
     cubesState.N -= removedThisToss;
     document.getElementById('lbl-toss-rem').innerText = removedThisToss;
     document.getElementById('cubes-lcd').innerText = cubesState.N;
-    
+
     setTimeout(() => { cubesState.isTossing = false; document.getElementById('btn-toss').style.opacity = '1'; }, 1500);
 }
 function loopCubes() {
-    const canvas = document.getElementById('canvas-cubes'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-cubes'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     cubesState.cubesData.forEach(c => {
-        if(c.decayed && c.alpha <= 0) return; // Gone
-        
-        if(cubesState.isTossing && !c.decayed) {
+        if (c.decayed && c.alpha <= 0) return; // Gone
+
+        if (cubesState.isTossing && !c.decayed) {
             c.x += c.vx; c.y += c.vy; c.vx *= 0.9; c.vy *= 0.9; // Friction
             // Bounds
-            if(c.x < 10 || c.x > 440) c.vx *= -1; if(c.y < 10 || c.y > 290) c.vy *= -1;
+            if (c.x < 10 || c.x > 440) c.vx *= -1; if (c.y < 10 || c.y > 290) c.vy *= -1;
         }
 
         ctx.fillStyle = c.decayed ? `rgba(239, 68, 68, ${c.alpha})` : '#3b82f6';
-        if(c.decayed) c.alpha -= 0.02; // Fade out red
+        if (c.decayed) c.alpha -= 0.02; // Fade out red
         ctx.fillRect(c.x, c.y, 8, 8);
     });
 
@@ -3690,20 +3712,20 @@ function renderRadioBurette() {
             </div>
         </div>`;
     buretteState.isFlowing = false; buretteState.time = 0; buretteState.vLeft = 50.0;
-    if(buretteState.animId) cancelAnimationFrame(buretteState.animId); loopBurette();
+    if (buretteState.animId) cancelAnimationFrame(buretteState.animId); loopBurette();
 }
 function toggleBurette() {
     buretteState.isFlowing = !buretteState.isFlowing;
     let btn = document.getElementById('btn-bur-tap');
-    if(buretteState.isFlowing) { buretteState.lastTick = performance.now(); btn.innerHTML = "Close Tap"; btn.style.background = '#ef4444'; }
+    if (buretteState.isFlowing) { buretteState.lastTick = performance.now(); btn.innerHTML = "Close Tap"; btn.style.background = '#ef4444'; }
     else { btn.innerHTML = "Open Tap"; btn.style.background = 'var(--emerald)'; }
 }
 function loopBurette() {
-    const canvas = document.getElementById('canvas-burette'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-burette'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (buretteState.isFlowing && buretteState.vLeft > 0) {
-        const now = performance.now(); let dt = (now - buretteState.lastTick)/1000;
+        const now = performance.now(); let dt = (now - buretteState.lastTick) / 1000;
         buretteState.time += dt * 5; // Sim speed
         buretteState.lastTick = now;
         // Exponential decay of volume (pressure head simulation)
@@ -3716,7 +3738,7 @@ function loopBurette() {
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(215, 20); ctx.lineTo(215, 250); ctx.lineTo(220, 270); ctx.lineTo(220, 290); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(235, 20); ctx.lineTo(235, 250); ctx.lineTo(230, 270); ctx.lineTo(230, 290); ctx.stroke();
-    
+
     // Tap
     ctx.fillStyle = '#334155'; ctx.fillRect(210, 260, 30, 10);
 
@@ -3726,8 +3748,8 @@ function loopBurette() {
     ctx.fillStyle = 'rgba(56, 189, 248, 0.6)'; ctx.fillRect(217, waterY, 16, 250 - waterY);
 
     // Drip animation
-    if(buretteState.isFlowing && buretteState.vLeft > 1) {
-        ctx.beginPath(); ctx.arc(225, 290 + ((performance.now()/2)%40), 3, 0, Math.PI*2); ctx.fill();
+    if (buretteState.isFlowing && buretteState.vLeft > 1) {
+        ctx.beginPath(); ctx.arc(225, 290 + ((performance.now() / 2) % 40), 3, 0, Math.PI * 2); ctx.fill();
     }
 
     buretteState.animId = requestAnimationFrame(loopBurette);
@@ -3740,8 +3762,8 @@ function loopBurette() {
  */
 function renderStationDiameters() {
     // Generate slight random variances per session so students can't copy answers
-    stationDiametersState.trueMass = 30.0 + (Math.random() * 5.0); 
-    stationDiametersState.trueDiameter = 1.90 + (Math.random() * 0.20); 
+    stationDiametersState.trueMass = 30.0 + (Math.random() * 5.0);
+    stationDiametersState.trueDiameter = 1.90 + (Math.random() * 0.20);
 
     document.getElementById('simulation-render-target').innerHTML = `
         <div class="bench-card" style="width: 100%; max-width: 850px; display: flex; flex-wrap: wrap; gap: 20px; background: #0d1117; padding: 1.5rem; border-radius: 12px; border: 1px solid #30363d; box-sizing: border-box;">
@@ -3771,7 +3793,7 @@ function renderStationDiameters() {
 
 function useStationTool(tool) {
     stationDiametersState.activeTool = tool;
-    
+
     // Add realistic reading noise based on the instrument's precision
     if (tool === 'balance') {
         stationDiametersState.displayValue = (stationDiametersState.trueMass + (Math.random() * 0.02 - 0.01)).toFixed(2);
@@ -3796,46 +3818,46 @@ function useStationTool(tool) {
 }
 
 function stationLoop() {
-    const canvas = document.getElementById('canvas-station'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-station'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const cx = 225, cy = 175;
 
     if (stationDiametersState.activeTool === 'idle') {
         ctx.fillStyle = '#0f172a'; ctx.font = '16px Poppins'; ctx.textAlign = 'center';
         ctx.fillText("Steel Ball Bearing resting on lab bench.", cx, cy + 40);
-        ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI*2);
-        let grad = ctx.createRadialGradient(cx-10, cy-10, 5, cx, cy, 30);
+        ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+        let grad = ctx.createRadialGradient(cx - 10, cy - 10, 5, cx, cy, 30);
         grad.addColorStop(0, '#f1f5f9'); grad.addColorStop(1, '#475569');
         ctx.fillStyle = grad; ctx.fill(); ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2; ctx.stroke();
-    } 
+    }
     else if (stationDiametersState.activeTool === 'balance') {
         ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cx - 80, cy + 30, 160, 40);
         ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 50, cy + 20, 100, 10);
         ctx.fillStyle = '#10b981'; ctx.fillRect(cx - 20, cy + 45, 40, 15);
-        ctx.beginPath(); ctx.arc(cx, cy - 10, 30, 0, Math.PI*2);
-        let grad = ctx.createRadialGradient(cx-10, cy-20, 5, cx, cy-10, 30);
+        ctx.beginPath(); ctx.arc(cx, cy - 10, 30, 0, Math.PI * 2);
+        let grad = ctx.createRadialGradient(cx - 10, cy - 20, 5, cx, cy - 10, 30);
         grad.addColorStop(0, '#f1f5f9'); grad.addColorStop(1, '#475569');
         ctx.fillStyle = grad; ctx.fill(); ctx.stroke();
     }
     else if (stationDiametersState.activeTool === 'vernier') {
-        ctx.fillStyle = '#94a3b8'; 
-        ctx.fillRect(cx - 100, cy - 80, 20, 160); 
-        ctx.fillRect(cx + 40, cy - 80, 20, 160); 
-        ctx.fillRect(cx - 100, cy - 100, 250, 20); 
-        ctx.beginPath(); ctx.arc(cx - 25, cy, 30, 0, Math.PI*2);
-        let grad = ctx.createRadialGradient(cx-35, cy-10, 5, cx-25, cy, 30);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(cx - 100, cy - 80, 20, 160);
+        ctx.fillRect(cx + 40, cy - 80, 20, 160);
+        ctx.fillRect(cx - 100, cy - 100, 250, 20);
+        ctx.beginPath(); ctx.arc(cx - 25, cy, 30, 0, Math.PI * 2);
+        let grad = ctx.createRadialGradient(cx - 35, cy - 10, 5, cx - 25, cy, 30);
         grad.addColorStop(0, '#f1f5f9'); grad.addColorStop(1, '#475569');
         ctx.fillStyle = grad; ctx.fill(); ctx.stroke();
     }
     else if (stationDiametersState.activeTool === 'micrometer') {
         ctx.strokeStyle = '#334155'; ctx.lineWidth = 25; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.arc(cx - 20, cy, 70, Math.PI/2, Math.PI * 1.5); ctx.stroke();
-        ctx.fillStyle = '#cbd5e1'; 
-        ctx.fillRect(cx - 90, cy - 5, 20, 10); 
-        ctx.fillRect(cx + 10, cy - 5, 60, 10); 
-        ctx.beginPath(); ctx.arc(cx - 25, cy, 30, 0, Math.PI*2);
-        let grad = ctx.createRadialGradient(cx-35, cy-10, 5, cx-25, cy, 30);
+        ctx.beginPath(); ctx.arc(cx - 20, cy, 70, Math.PI / 2, Math.PI * 1.5); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(cx - 90, cy - 5, 20, 10);
+        ctx.fillRect(cx + 10, cy - 5, 60, 10);
+        ctx.beginPath(); ctx.arc(cx - 25, cy, 30, 0, Math.PI * 2);
+        let grad = ctx.createRadialGradient(cx - 35, cy - 10, 5, cx - 25, cy, 30);
         grad.addColorStop(0, '#f1f5f9'); grad.addColorStop(1, '#475569');
         ctx.fillStyle = grad; ctx.fill(); ctx.stroke();
     }
@@ -3866,19 +3888,19 @@ function renderStation4() {
     `;
     st4Test('idle');
 }
-function st4Test(sol) { st4State.activeSol = sol; if(st4State.animId) cancelAnimationFrame(st4State.animId); st4Loop(); }
+function st4Test(sol) { st4State.activeSol = sol; if (st4State.animId) cancelAnimationFrame(st4State.animId); st4Loop(); }
 function st4Loop() {
-    const canvas = document.getElementById('canvas-st4'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
-    
+    const canvas = document.getElementById('canvas-st4'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     // Draw Battery & Lamp
     ctx.fillStyle = '#facc15'; ctx.fillRect(150, 40, 60, 30); ctx.fillStyle = '#000'; ctx.fillText('3V', 170, 60);
     ctx.fillStyle = '#475569'; ctx.fillRect(260, 30, 40, 40); // Lamp base
-    
+
     let isGlowing = st4State.activeSol === 'P'; // Let's make P the salt (conductor)
-    ctx.beginPath(); ctx.arc(280, 20, 25, 0, Math.PI*2);
-    ctx.fillStyle = isGlowing ? '#fef08a' : '#e2e8f0'; ctx.fill(); ctx.strokeStyle='#94a3b8'; ctx.lineWidth=2; ctx.stroke();
-    if(isGlowing) { ctx.shadowBlur = 20; ctx.shadowColor = '#facc15'; ctx.stroke(); ctx.shadowBlur = 0; }
+    ctx.beginPath(); ctx.arc(280, 20, 25, 0, Math.PI * 2);
+    ctx.fillStyle = isGlowing ? '#fef08a' : '#e2e8f0'; ctx.fill(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.stroke();
+    if (isGlowing) { ctx.shadowBlur = 20; ctx.shadowColor = '#facc15'; ctx.stroke(); ctx.shadowBlur = 0; }
 
     // Draw Wires
     ctx.strokeStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(150, 55); ctx.lineTo(100, 55); ctx.lineTo(100, 150); ctx.stroke();
@@ -3891,19 +3913,19 @@ function st4Loop() {
         ctx.fillStyle = st4State.activeSol === 'P' ? 'rgba(56,189,248,0.3)' : 'rgba(216,180,254,0.3)';
         ctx.fillRect(142, 200, 166, 118);
         ctx.fillStyle = '#0f172a'; ctx.font = 'bold 24px Poppins'; ctx.fillText(st4State.activeSol, 215, 270);
-        
+
         // Draw Nails dipped in
         ctx.fillStyle = '#64748b'; ctx.fillRect(160, 150, 10, 100); ctx.fillRect(280, 150, 10, 100);
         // Connect wires to nails
         ctx.strokeStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(100, 150); ctx.lineTo(165, 150); ctx.stroke();
         ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(350, 150); ctx.lineTo(285, 150); ctx.stroke();
-        
+
         // Bubbles if conducting
-        if(isGlowing) {
+        if (isGlowing) {
             ctx.fillStyle = 'rgba(255,255,255,0.8)';
-            for(let i=0; i<5; i++) {
-                ctx.beginPath(); ctx.arc(165 + Math.random()*4-2, 250 - (performance.now()/20%50) - i*10, 2, 0, Math.PI*2); ctx.fill();
-                ctx.beginPath(); ctx.arc(285 + Math.random()*4-2, 250 - (performance.now()/20%50) - i*10, 2, 0, Math.PI*2); ctx.fill();
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath(); ctx.arc(165 + Math.random() * 4 - 2, 250 - (performance.now() / 20 % 50) - i * 10, 2, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(285 + Math.random() * 4 - 2, 250 - (performance.now() / 20 % 50) - i * 10, 2, 0, Math.PI * 2); ctx.fill();
             }
         }
     }
@@ -3936,57 +3958,57 @@ function renderStation7() {
     `;
     st7Action('idle');
 }
-function st7Action(act) { 
-    st7State.phase = act; 
-    if(act==='idle') { st7State.animY = 50; st7State.dispVol = 0; document.getElementById('st7-lcd').innerText = "0.00 g"; }
-    else if(act==='weigh') { document.getElementById('st7-lcd').innerText = (st7State.trueMass + (Math.random()*0.04-0.02)).toFixed(2) + " g"; }
+function st7Action(act) {
+    st7State.phase = act;
+    if (act === 'idle') { st7State.animY = 50; st7State.dispVol = 0; document.getElementById('st7-lcd').innerText = "0.00 g"; }
+    else if (act === 'weigh') { document.getElementById('st7-lcd').innerText = (st7State.trueMass + (Math.random() * 0.04 - 0.02)).toFixed(2) + " g"; }
     else { document.getElementById('st7-lcd').innerText = "0.00 g"; }
-    if(st7State.animId) cancelAnimationFrame(st7State.animId); st7Loop(); 
+    if (st7State.animId) cancelAnimationFrame(st7State.animId); st7Loop();
 }
 function st7Loop() {
-    const canvas = document.getElementById('canvas-st7'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st7'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Draw Balance
     ctx.fillStyle = '#cbd5e1'; ctx.fillRect(20, 280, 120, 40); ctx.fillStyle = '#1e293b'; ctx.fillRect(30, 270, 100, 10);
-    
+
     // Draw Overflow Can
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(200, 120); ctx.lineTo(200, 280); ctx.lineTo(300, 280); ctx.lineTo(300, 120); ctx.stroke();
     ctx.fillStyle = 'rgba(56,189,248,0.3)'; ctx.fillRect(202, 140, 96, 138); // Water right up to spout
-    ctx.beginPath(); ctx.moveTo(300, 140); ctx.lineTo(330, 160); ctx.lineTo(330, 170); ctx.lineTo(300, 150); ctx.fillStyle='#64748b'; ctx.fill(); // Spout
+    ctx.beginPath(); ctx.moveTo(300, 140); ctx.lineTo(330, 160); ctx.lineTo(330, 170); ctx.lineTo(300, 150); ctx.fillStyle = '#64748b'; ctx.fill(); // Spout
 
     // Draw Measuring Cylinder
     ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(330, 180); ctx.lineTo(330, 320); ctx.lineTo(380, 320); ctx.lineTo(380, 180); ctx.stroke();
-    
+
     // Object Animation
     ctx.fillStyle = '#3f3f46';
-    if(st7State.phase === 'weigh') {
+    if (st7State.phase === 'weigh') {
         ctx.fillRect(70, 240, 30, 30);
-    } else if(st7State.phase === 'drop') {
-        if(st7State.animY < 240) { st7State.animY += 3; }
+    } else if (st7State.phase === 'drop') {
+        if (st7State.animY < 240) { st7State.animY += 3; }
         ctx.fillRect(235, st7State.animY, 30, 30);
-        
+
         // Water displacement animation
-        if(st7State.animY > 140 && st7State.dispVol < st7State.trueVol) {
+        if (st7State.animY > 140 && st7State.dispVol < st7State.trueVol) {
             st7State.dispVol += 0.2;
             // Drip from spout
-            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(330, 170 + ((performance.now()/10)%150), 3, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(330, 170 + ((performance.now() / 10) % 150), 3, 0, Math.PI * 2); ctx.fill();
         }
     }
 
     // Filled Volume in Cylinder
-    if(st7State.dispVol > 0) {
+    if (st7State.dispVol > 0) {
         ctx.fillStyle = 'rgba(56,189,248,0.5)';
         let pxH = st7State.dispVol * 4; // Visual scaling
         ctx.fillRect(332, 320 - pxH, 46, pxH);
     }
-    
+
     // Cylinder Ticks
     ctx.fillStyle = '#0f172a'; ctx.font = '10px Arial';
-    for(let i=0; i<=20; i+=5) {
-        let ty = 320 - (i*4);
+    for (let i = 0; i <= 20; i += 5) {
+        let ty = 320 - (i * 4);
         ctx.beginPath(); ctx.moveTo(330, ty); ctx.lineTo(335, ty); ctx.stroke();
-        if(i>0) ctx.fillText(i, 315, ty+4);
+        if (i > 0) ctx.fillText(i, 315, ty + 4);
     }
 
     st7State.animId = requestAnimationFrame(st7Loop);
@@ -4020,34 +4042,34 @@ function renderStation8() {
     document.getElementById('slider-st8').addEventListener('input', (e) => { st8State.magnetDist = parseInt(e.target.value); });
     st8Action('A');
 }
-function st8Action(box) { st8State.activeBox = box; document.getElementById('slider-st8').value = 150; st8State.magnetDist = 150; if(st8State.animId) cancelAnimationFrame(st8State.animId); st8Loop(); }
+function st8Action(box) { st8State.activeBox = box; document.getElementById('slider-st8').value = 150; st8State.magnetDist = 150; if (st8State.animId) cancelAnimationFrame(st8State.animId); st8Loop(); }
 function st8Loop() {
-    const canvas = document.getElementById('canvas-st8'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st8'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics mapping: A = Ferro (Attracts), B = Magnet (Repels North), C = Non-Mag (Nothing)
     let pull = 0;
-    if(st8State.activeBox === 'A') pull = -2000 / Math.pow(st8State.magnetDist, 1.5); // Attracts
-    else if(st8State.activeBox === 'B') pull = 2000 / Math.pow(st8State.magnetDist, 1.5); // Repels
-    
+    if (st8State.activeBox === 'A') pull = -2000 / Math.pow(st8State.magnetDist, 1.5); // Attracts
+    else if (st8State.activeBox === 'B') pull = 2000 / Math.pow(st8State.magnetDist, 1.5); // Repels
+
     // Draw Stand
     ctx.fillStyle = '#1e293b'; ctx.fillRect(20, 20, 200, 15); ctx.fillRect(20, 20, 15, 300);
-    
+
     // Calculate Box Position
     let cx = 150; let cy = 35; let strL = 150;
-    let angle = Math.max(-Math.PI/4, Math.min(Math.PI/4, pull)); // Limit swing
-    let bx = cx + Math.sin(angle)*strL;
-    let by = cy + Math.cos(angle)*strL;
+    let angle = Math.max(-Math.PI / 4, Math.min(Math.PI / 4, pull)); // Limit swing
+    let bx = cx + Math.sin(angle) * strL;
+    let by = cy + Math.cos(angle) * strL;
 
     // String & Box
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.stroke();
-    ctx.fillStyle = '#0f172a'; ctx.fillRect(bx-25, by-25, 50, 50);
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Arial'; ctx.textAlign = 'center'; ctx.fillText(st8State.activeBox, bx, by+7);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(bx - 25, by - 25, 50, 50);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Arial'; ctx.textAlign = 'center'; ctx.fillText(st8State.activeBox, bx, by + 7);
 
     // Draw Magnet being brought close
     let mx = bx + st8State.magnetDist;
-    ctx.fillStyle = '#ef4444'; ctx.fillRect(mx, by-15, 60, 30); ctx.fillStyle = '#3b82f6'; ctx.fillRect(mx+60, by-15, 60, 30);
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Arial'; ctx.fillText('N', mx+30, by+5); ctx.fillText('S', mx+90, by+5);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(mx, by - 15, 60, 30); ctx.fillStyle = '#3b82f6'; ctx.fillRect(mx + 60, by - 15, 60, 30);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Arial'; ctx.fillText('N', mx + 30, by + 5); ctx.fillText('S', mx + 90, by + 5);
 
     st8State.animId = requestAnimationFrame(st8Loop);
 }
@@ -4076,45 +4098,45 @@ function renderStation9() {
             </div>
         </div>
     `;
-    document.getElementById('slider-st9').addEventListener('input', (e) => { 
-        st9State.pinHeight = parseFloat(e.target.value); 
+    document.getElementById('slider-st9').addEventListener('input', (e) => {
+        st9State.pinHeight = parseFloat(e.target.value);
         document.getElementById('st9-lcd').innerText = st9State.pinHeight.toFixed(1);
     });
-    if(st9State.animId) cancelAnimationFrame(st9State.animId); st9Loop();
+    if (st9State.animId) cancelAnimationFrame(st9State.animId); st9Loop();
 }
 function st9Loop() {
-    const canvas = document.getElementById('canvas-st9'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st9'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const cx = 225; const cy = 250; // Lens center
 
     // Draw Mirror at bottom
-    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cx-60, cy+10, 120, 10);
+    ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cx - 60, cy + 10, 120, 10);
     // Draw Lens
-    ctx.fillStyle = 'rgba(56,189,248,0.4)'; ctx.beginPath(); ctx.ellipse(cx, cy, 50, 10, 0, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle='#0f172a'; ctx.stroke();
-    
+    ctx.fillStyle = 'rgba(56,189,248,0.4)'; ctx.beginPath(); ctx.ellipse(cx, cy, 50, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#0f172a'; ctx.stroke();
+
     // Draw Ruler
-    ctx.strokeStyle = '#000'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx-100, cy); ctx.lineTo(cx-100, 50); ctx.stroke();
-    ctx.font = '10px Arial'; ctx.fillStyle='#000';
-    for(let i=0; i<=40; i+=10) { let y = cy - (i*4.5); ctx.fillText(i, cx-125, y+4); ctx.beginPath(); ctx.moveTo(cx-100,y); ctx.lineTo(cx-95,y); ctx.stroke(); }
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 100, cy); ctx.lineTo(cx - 100, 50); ctx.stroke();
+    ctx.font = '10px Arial'; ctx.fillStyle = '#000';
+    for (let i = 0; i <= 40; i += 10) { let y = cy - (i * 4.5); ctx.fillText(i, cx - 125, y + 4); ctx.beginPath(); ctx.moveTo(cx - 100, y); ctx.lineTo(cx - 95, y); ctx.stroke(); }
 
     // Pin Graphics
     let pxY = cy - (st9State.pinHeight * 4.5);
-    
+
     // Image Pin (Inverted, blurs if not at focus)
     let error = Math.abs(st9State.pinHeight - st9State.focalLength);
     let blur = error * 2; let imgY = cy - (st9State.focalLength * 4.5) + (error * 1.5); // Shifts and blurs
-    
-    ctx.save(); ctx.globalAlpha = Math.max(0.1, 1 - (error/15)); // Fades out if too far
+
+    ctx.save(); ctx.globalAlpha = Math.max(0.1, 1 - (error / 15)); // Fades out if too far
     ctx.filter = `blur(${blur}px)`;
-    ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(cx-5, imgY-30); ctx.lineTo(cx+5, imgY-30); ctx.lineTo(cx, imgY); ctx.fill(); // Inverted triangle tip
+    ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(cx - 5, imgY - 30); ctx.lineTo(cx + 5, imgY - 30); ctx.lineTo(cx, imgY); ctx.fill(); // Inverted triangle tip
     ctx.restore();
 
     // Real Pin
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(cx-5, pxY+30); ctx.lineTo(cx+5, pxY+30); ctx.lineTo(cx, pxY); ctx.fill();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(cx - 5, pxY + 30); ctx.lineTo(cx + 5, pxY + 30); ctx.lineTo(cx, pxY); ctx.fill();
 
     // Visual cue if perfect
-    if(error < 0.5) { ctx.fillStyle = '#10b981'; ctx.font = 'bold 16px Poppins'; ctx.textAlign='center'; ctx.fillText('NO PARALLAX ACHIEVED (u = f)', cx, 30); }
+    if (error < 0.5) { ctx.fillStyle = '#10b981'; ctx.font = 'bold 16px Poppins'; ctx.textAlign = 'center'; ctx.fillText('NO PARALLAX ACHIEVED (u = f)', cx, 30); }
 
     st9State.animId = requestAnimationFrame(st9Loop);
 }
@@ -4146,53 +4168,53 @@ function renderStation10() {
     st10Action('reset');
 }
 function st10Action(act) {
-    if(act === 'reset') {
+    if (act === 'reset') {
         st10State.fanOn = false; st10State.t1 = 25.0; st10State.t2 = 25.0; st10State.timeMins = 0;
         document.getElementById('btn-st10').innerHTML = '<i class="fas fa-fan"></i> Turn Fan ON'; document.getElementById('btn-st10').style.background = '#8b5cf6';
     } else if (act === 'fan') {
         st10State.fanOn = !st10State.fanOn;
         st10State.lastTick = performance.now();
-        if(st10State.fanOn) { document.getElementById('btn-st10').innerHTML = 'Turn Fan OFF'; document.getElementById('btn-st10').style.background = '#475569'; }
+        if (st10State.fanOn) { document.getElementById('btn-st10').innerHTML = 'Turn Fan OFF'; document.getElementById('btn-st10').style.background = '#475569'; }
         else { document.getElementById('btn-st10').innerHTML = '<i class="fas fa-fan"></i> Turn Fan ON'; document.getElementById('btn-st10').style.background = '#8b5cf6'; }
     }
-    if(st10State.animId) cancelAnimationFrame(st10State.animId); st10Loop();
+    if (st10State.animId) cancelAnimationFrame(st10State.animId); st10Loop();
 }
 function st10Loop() {
-    const canvas = document.getElementById('canvas-st10'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st10'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (st10State.fanOn && st10State.timeMins < 3.0) {
-        const now = performance.now(); let dtMins = ((now - st10State.lastTick)/1000) * 0.1; // sim speed
+        const now = performance.now(); let dtMins = ((now - st10State.lastTick) / 1000) * 0.1; // sim speed
         st10State.timeMins += dtMins; st10State.lastTick = now;
-        
+
         // Wet bulb drops due to latent heat of vaporization (EtOH evaporates fast!)
-        if(st10State.t1 > 16.0) st10State.t1 -= (dtMins * 8.0);
+        if (st10State.t1 > 16.0) st10State.t1 -= (dtMins * 8.0);
     }
 
-    document.getElementById('st10-t1').innerText = (st10State.t1 + (Math.random()*0.2-0.1)).toFixed(1);
-    document.getElementById('st10-t2').innerText = (st10State.t2 + (Math.random()*0.2-0.1)).toFixed(1);
+    document.getElementById('st10-t1').innerText = (st10State.t1 + (Math.random() * 0.2 - 0.1)).toFixed(1);
+    document.getElementById('st10-t2').innerText = (st10State.t2 + (Math.random() * 0.2 - 0.1)).toFixed(1);
     document.getElementById('st10-time').innerText = st10State.timeMins.toFixed(2) + " mins";
 
     // Draw Stand
     ctx.fillStyle = '#1e293b'; ctx.fillRect(220, 20, 10, 300); ctx.fillRect(170, 70, 110, 10); ctx.fillRect(170, 170, 110, 10);
 
     // Dry Thermometer (Top)
-    ctx.fillStyle = '#f8fafc'; ctx.fillRect(80, 65, 120, 20); ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(90, 75, 12, 0, Math.PI*2); ctx.fill();
-    ctx.fillRect(100, 72, (st10State.t2/50)*80, 6);
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(80, 65, 120, 20); ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(90, 75, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillRect(100, 72, (st10State.t2 / 50) * 80, 6);
 
     // Wet Thermometer (Bottom)
-    ctx.fillStyle = '#f8fafc'; ctx.fillRect(80, 165, 120, 20); ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(90, 175, 12, 0, Math.PI*2); ctx.fill();
-    ctx.fillRect(100, 172, (st10State.t1/50)*80, 6);
-    
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(80, 165, 120, 20); ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(90, 175, 12, 0, Math.PI * 2); ctx.fill();
+    ctx.fillRect(100, 172, (st10State.t1 / 50) * 80, 6);
+
     // Toilet Tissue wrap (Wet)
-    ctx.fillStyle = 'rgba(56,189,248,0.6)'; ctx.beginPath(); ctx.arc(90, 175, 15, 0, Math.PI*2); ctx.fill(); // Blue wet tint
+    ctx.fillStyle = 'rgba(56,189,248,0.6)'; ctx.beginPath(); ctx.arc(90, 175, 15, 0, Math.PI * 2); ctx.fill(); // Blue wet tint
 
     // Draw Fan Wind
-    if(st10State.fanOn) {
+    if (st10State.fanOn) {
         ctx.strokeStyle = 'rgba(148,163,184,0.5)'; ctx.lineWidth = 3;
-        for(let i=0; i<5; i++) {
-            let wx = 350 - ((performance.now()/5 + i*40) % 300);
-            ctx.beginPath(); ctx.moveTo(wx, 50+i*40); ctx.lineTo(wx-30, 50+i*40); ctx.stroke();
+        for (let i = 0; i < 5; i++) {
+            let wx = 350 - ((performance.now() / 5 + i * 40) % 300);
+            ctx.beginPath(); ctx.moveTo(wx, 50 + i * 40); ctx.lineTo(wx - 30, 50 + i * 40); ctx.stroke();
         }
     }
 
@@ -4223,37 +4245,37 @@ function renderStation12() {
     st12Loop();
 }
 function st12Loop() {
-    const canvas = document.getElementById('canvas-st12'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st12'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics: h = 2T / (r * rho * g). Scaled for visual representation.
-    let h_cm = 1.48 / st12State.radiusMm; 
+    let h_cm = 1.48 / st12State.radiusMm;
     let pxHeight = h_cm * 20; // 20px per cm
 
     // Draw Beaker & Water
     ctx.fillStyle = 'rgba(56, 189, 248, 0.3)'; ctx.fillRect(150, 250, 150, 100);
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(150, 200); ctx.lineTo(150, 350); ctx.lineTo(300, 350); ctx.lineTo(300, 200); ctx.stroke();
-    
+
     // Draw Ruler
     ctx.fillStyle = '#facc15'; ctx.fillRect(200, 50, 20, 300);
     ctx.fillStyle = '#000'; ctx.font = '10px Arial';
-    for(let i=0; i<=10; i++) {
-        let ty = 250 - (i*20); // 0 is at water level (250)
+    for (let i = 0; i <= 10; i++) {
+        let ty = 250 - (i * 20); // 0 is at water level (250)
         ctx.beginPath(); ctx.moveTo(200, ty); ctx.lineTo(210, ty); ctx.stroke();
-        if(i>0) ctx.fillText(i, 205, ty+10);
+        if (i > 0) ctx.fillText(i, 205, ty + 10);
     }
 
     // Draw Capillary Tube
     let tubeW = st12State.radiusMm * 4;
-    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(230 - tubeW/2, 50, tubeW, 280);
-    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1; ctx.strokeRect(230 - tubeW/2, 50, tubeW, 280);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(230 - tubeW / 2, 50, tubeW, 280);
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1; ctx.strokeRect(230 - tubeW / 2, 50, tubeW, 280);
 
     // Draw Water inside Tube
     ctx.fillStyle = 'rgba(14, 165, 233, 0.8)';
-    ctx.fillRect(230 - tubeW/2 + 1, 250 - pxHeight, tubeW - 2, pxHeight + 30);
-    
+    ctx.fillRect(230 - tubeW / 2 + 1, 250 - pxHeight, tubeW - 2, pxHeight + 30);
+
     // Meniscus Curve
-    ctx.beginPath(); ctx.arc(230, 250 - pxHeight, tubeW/2 - 1, 0, Math.PI, false); ctx.fill();
+    ctx.beginPath(); ctx.arc(230, 250 - pxHeight, tubeW / 2 - 1, 0, Math.PI, false); ctx.fill();
 
     st12State.animId = requestAnimationFrame(st12Loop);
 }
@@ -4285,16 +4307,16 @@ function renderStation13() {
     st13Loop();
 }
 function st13Loop() {
-    const canvas = document.getElementById('canvas-st13'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st13'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics of U-Tube balancing: Hydrostatic Pressure
-    let baseLevel = 280; 
+    let baseLevel = 280;
     let pxPerVol = 5;
-    
+
     let heightA = st13State.volA * pxPerVol;
     let heightB = st13State.volB * pxPerVol;
-    
+
     // Balance calculation
     let shift = (heightA * st13State.densityA - heightB * st13State.densityB) / 2.0;
 
@@ -4304,16 +4326,16 @@ function st13Loop() {
 
     // Draw Ruler in center
     ctx.fillStyle = '#e2e8f0'; ctx.fillRect(215, 20, 20, 300);
-    ctx.fillStyle = '#0f172a'; ctx.font='10px Arial';
-    for(let i=0; i<=25; i+=5) {
-        let ty = 300 - (i*10); ctx.beginPath(); ctx.moveTo(215, ty); ctx.lineTo(235, ty); ctx.stroke();
-        if(i>0) ctx.fillText(i, 220, ty-2);
+    ctx.fillStyle = '#0f172a'; ctx.font = '10px Arial';
+    for (let i = 0; i <= 25; i += 5) {
+        let ty = 300 - (i * 10); ctx.beginPath(); ctx.moveTo(215, ty); ctx.lineTo(235, ty); ctx.stroke();
+        if (i > 0) ctx.fillText(i, 220, ty - 2);
     }
 
     // Draw U-Tube Glass
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.beginPath();
     ctx.moveTo(150, 50); ctx.lineTo(150, 280); ctx.arc(225, 280, 75, Math.PI, 0, true); ctx.lineTo(300, 50); ctx.stroke();
-    
+
     ctx.beginPath();
     ctx.moveTo(180, 50); ctx.lineTo(180, 280); ctx.arc(225, 280, 45, Math.PI, 0, true); ctx.lineTo(270, 50); ctx.stroke();
 
@@ -4332,9 +4354,9 @@ function st13Loop() {
 
     // Line of balance
     if (st13State.volA > 0 && st13State.volB > 0) {
-        ctx.strokeStyle = '#ef4444'; ctx.setLineDash([4,4]);
+        ctx.strokeStyle = '#ef4444'; ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(130, boundaryY); ctx.lineTo(320, boundaryY); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = '#ef4444'; ctx.fillText("Equilibrium Boundary", 330, boundaryY+4);
+        ctx.fillStyle = '#ef4444'; ctx.fillText("Equilibrium Boundary", 330, boundaryY + 4);
     }
 
     st13State.animId = requestAnimationFrame(st13Loop);
@@ -4369,43 +4391,43 @@ function renderStation14() {
     `;
     st14Reset();
 }
-function st14Reset() { st14State.isOn = false; st14State.time = 0; st14State.temp = 25.0; document.getElementById('btn-st14').style.background = 'var(--emerald)'; if(st14State.animId) cancelAnimationFrame(st14State.animId); st14Loop(); }
+function st14Reset() { st14State.isOn = false; st14State.time = 0; st14State.temp = 25.0; document.getElementById('btn-st14').style.background = 'var(--emerald)'; if (st14State.animId) cancelAnimationFrame(st14State.animId); st14Loop(); }
 function st14Toggle() {
     st14State.isOn = !st14State.isOn;
-    if(st14State.isOn) { st14State.lastTick = performance.now(); document.getElementById('btn-st14').style.background = '#f59e0b'; }
+    if (st14State.isOn) { st14State.lastTick = performance.now(); document.getElementById('btn-st14').style.background = '#f59e0b'; }
     else document.getElementById('btn-st14').style.background = 'var(--emerald)';
 }
 function st14Loop() {
-    const canvas = document.getElementById('canvas-st14'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st14'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if(st14State.isOn) {
-        const now = performance.now(); let dt = (now - st14State.lastTick)/1000;
+    if (st14State.isOn) {
+        const now = performance.now(); let dt = (now - st14State.lastTick) / 1000;
         let simDt = dt * 10; // Speed up time 10x
         st14State.time += simDt; st14State.lastTick = now;
-        
+
         // E = Pt = mc(dT) -> dT = (Pt)/(mc). c for water = 4.2 J/gC
         let energy = st14State.power * simDt;
         st14State.temp += energy / (st14State.mass * 4.2);
     }
-    
+
     document.getElementById('st14-temp').innerText = st14State.temp.toFixed(1);
     document.getElementById('st14-time').innerText = st14State.time.toFixed(1);
 
     const cx = 225;
     // Calorimeter
-    ctx.fillStyle = '#b45309'; ctx.fillRect(cx-70, 150, 140, 180);
-    ctx.fillStyle = 'rgba(56,189,248,0.5)'; ctx.fillRect(cx-65, 180, 130, 140);
-    
+    ctx.fillStyle = '#b45309'; ctx.fillRect(cx - 70, 150, 140, 180);
+    ctx.fillStyle = 'rgba(56,189,248,0.5)'; ctx.fillRect(cx - 65, 180, 130, 140);
+
     // Heater Coil
     ctx.strokeStyle = st14State.isOn ? '#ef4444' : '#64748b'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(cx-20, 50); ctx.lineTo(cx-20, 280); 
-    ctx.lineTo(cx-40, 290); ctx.lineTo(cx, 300); ctx.lineTo(cx-40, 310); ctx.lineTo(cx, 320); ctx.stroke(); // coils
-    
+    ctx.beginPath(); ctx.moveTo(cx - 20, 50); ctx.lineTo(cx - 20, 280);
+    ctx.lineTo(cx - 40, 290); ctx.lineTo(cx, 300); ctx.lineTo(cx - 40, 310); ctx.lineTo(cx, 320); ctx.stroke(); // coils
+
     // Thermometer
-    ctx.fillStyle = '#fff'; ctx.fillRect(cx+30, 50, 10, 240);
-    ctx.fillStyle = '#ef4444'; ctx.fillRect(cx+33, 270 - (st14State.temp*1.5), 4, (st14State.temp*1.5));
-    ctx.beginPath(); ctx.arc(cx+35, 280, 8, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillRect(cx + 30, 50, 10, 240);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(cx + 33, 270 - (st14State.temp * 1.5), 4, (st14State.temp * 1.5));
+    ctx.beginPath(); ctx.arc(cx + 35, 280, 8, 0, Math.PI * 2); ctx.fill();
 
     st14State.animId = requestAnimationFrame(st14Loop);
 }
@@ -4433,40 +4455,40 @@ function renderStation16() {
     `;
     st16Move('air');
 }
-function st16Move(loc) { 
-    st16State.location = loc; 
-    if(loc==='air') st16State.targetSize = 30;
-    else if(loc==='cold') st16State.targetSize = 10; // Deflates
-    else if(loc==='hot') st16State.targetSize = 65; // Expands heavily
-    if(st16State.animId) cancelAnimationFrame(st16State.animId); st16Loop(); 
+function st16Move(loc) {
+    st16State.location = loc;
+    if (loc === 'air') st16State.targetSize = 30;
+    else if (loc === 'cold') st16State.targetSize = 10; // Deflates
+    else if (loc === 'hot') st16State.targetSize = 65; // Expands heavily
+    if (st16State.animId) cancelAnimationFrame(st16State.animId); st16Loop();
 }
 function st16Loop() {
-    const canvas = document.getElementById('canvas-st16'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st16'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Smooth physics transition for balloon size
     st16State.currentSize += (st16State.targetSize - st16State.currentSize) * 0.05;
 
     // Draw Baths
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.2)'; ctx.fillRect(30, 200, 130, 130); ctx.fillStyle='#0f172a'; ctx.fillText("ICE WATER", 60, 345);
-    ctx.fillStyle = 'rgba(239, 68, 68, 0.2)'; ctx.fillRect(290, 200, 130, 130); ctx.fillStyle='#0f172a'; ctx.fillText("HOT WATER", 320, 345);
-    
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.2)'; ctx.fillRect(30, 200, 130, 130); ctx.fillStyle = '#0f172a'; ctx.fillText("ICE WATER", 60, 345);
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.2)'; ctx.fillRect(290, 200, 130, 130); ctx.fillStyle = '#0f172a'; ctx.fillText("HOT WATER", 320, 345);
+
     // Determine Bottle Position
     let bx = 225; let by = 220; // Center (Air)
-    if(st16State.location === 'cold') { bx = 95; by = 240; }
-    else if(st16State.location === 'hot') { bx = 355; by = 240; }
+    if (st16State.location === 'cold') { bx = 95; by = 240; }
+    else if (st16State.location === 'hot') { bx = 355; by = 240; }
 
     // Draw Bottle
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(bx-25, by); ctx.lineTo(bx-25, by+80); ctx.lineTo(bx+25, by+80); ctx.lineTo(bx+25, by); 
-    ctx.lineTo(bx+10, by-30); ctx.lineTo(bx-10, by-30); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx - 25, by); ctx.lineTo(bx - 25, by + 80); ctx.lineTo(bx + 25, by + 80); ctx.lineTo(bx + 25, by);
+    ctx.lineTo(bx + 10, by - 30); ctx.lineTo(bx - 10, by - 30); ctx.closePath(); ctx.stroke();
 
     // Draw Balloon (Dynamic Arc)
     ctx.fillStyle = 'rgba(244, 63, 94, 0.8)'; // Pinkish red balloon
-    ctx.beginPath(); 
-    ctx.moveTo(bx-12, by-30); 
+    ctx.beginPath();
+    ctx.moveTo(bx - 12, by - 30);
     // Bezier curves expand outward based on currentSize
-    ctx.bezierCurveTo(bx-st16State.currentSize, by-30-st16State.currentSize, bx+st16State.currentSize, by-30-st16State.currentSize, bx+12, by-30);
+    ctx.bezierCurveTo(bx - st16State.currentSize, by - 30 - st16State.currentSize, bx + st16State.currentSize, by - 30 - st16State.currentSize, bx + 12, by - 30);
     ctx.fill();
 
     st16State.animId = requestAnimationFrame(st16Loop);
@@ -4502,46 +4524,46 @@ function st17Connect(box) {
     st17State.activeBox = box;
     // Box A is Series (High R -> Low I). Let R = 100 ohms each. Series = 200 ohms. I = 3V/200 = 0.015 A = 15 mA.
     // Box B is Parallel (Low R -> High I). Parallel = 50 ohms. I = 3V/50 = 0.060 A = 60 mA.
-    if(box === 'A') st17State.current = 15.0; 
-    else if(box === 'B') st17State.current = 60.0;
+    if (box === 'A') st17State.current = 15.0;
+    else if (box === 'B') st17State.current = 60.0;
     else st17State.current = 0.0;
-    
-    if(st17State.animId) cancelAnimationFrame(st17State.animId); st17Loop();
+
+    if (st17State.animId) cancelAnimationFrame(st17State.animId); st17Loop();
 }
 function st17Loop() {
-    const canvas = document.getElementById('canvas-st17'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st17'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    let displayCurrent = st17State.current + (st17State.current > 0 ? Math.random()*0.4 - 0.2 : 0);
+    let displayCurrent = st17State.current + (st17State.current > 0 ? Math.random() * 0.4 - 0.2 : 0);
     document.getElementById('st17-lcd').innerText = displayCurrent.toFixed(2);
 
     // Circuit Board Layout
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke(); // Main wires
-    
+
     // Battery
-    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle='#000'; ctx.font='12px Arial'; ctx.fillText('3.0 V', 85, 215);
-    
+    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle = '#000'; ctx.font = '12px Arial'; ctx.fillText('3.0 V', 85, 215);
+
     // Ammeter node
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText('mA', 215, 105);
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('mA', 215, 105);
 
     // Box Nodes (Terminals)
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(100, 250, 6, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(350, 250, 6, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(100, 250, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(350, 250, 6, 0, Math.PI * 2); ctx.fill();
 
     // Draw active box connected
-    if(st17State.activeBox !== 'none') {
+    if (st17State.activeBox !== 'none') {
         ctx.strokeStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(150, 280); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(350, 250); ctx.lineTo(300, 280); ctx.stroke();
-        
+
         ctx.fillStyle = '#0f172a'; ctx.fillRect(150, 260, 150, 60);
-        ctx.fillStyle = '#fff'; ctx.font='bold 20px Poppins'; ctx.fillText("BOX " + st17State.activeBox, 195, 295);
-        
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Poppins'; ctx.fillText("BOX " + st17State.activeBox, 195, 295);
+
         // Electron flow animation
         ctx.fillStyle = '#ef4444';
         let speed = st17State.current / 10;
         let pos = (performance.now() * speed) % 250;
-        ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI * 2); ctx.fill();
     }
 
     st17State.animId = requestAnimationFrame(st17Loop);
@@ -4577,21 +4599,21 @@ function renderStation18() {
 function st18Action(act) {
     st18State.phase = act;
     let cardMass = 5.2; // Mass of empty cardboard cylinder
-    if(act === 'weigh') st18State.scaleVal = cardMass + st18State.sandMass;
-    else if(act === 'measure') st18State.scaleVal = cardMass;
+    if (act === 'weigh') st18State.scaleVal = cardMass + st18State.sandMass;
+    else if (act === 'measure') st18State.scaleVal = cardMass;
     else st18State.scaleVal = 0.0;
-    
-    document.getElementById('st18-lcd').innerText = (st18State.scaleVal + (st18State.scaleVal > 0 ? (Math.random()*0.04-0.02) : 0)).toFixed(2) + " g";
-    if(st18State.animId) cancelAnimationFrame(st18State.animId); st18Loop();
+
+    document.getElementById('st18-lcd').innerText = (st18State.scaleVal + (st18State.scaleVal > 0 ? (Math.random() * 0.04 - 0.02) : 0)).toFixed(2) + " g";
+    if (st18State.animId) cancelAnimationFrame(st18State.animId); st18Loop();
 }
 function st18Loop() {
-    const canvas = document.getElementById('canvas-st18'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st18'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Draw Balance
     ctx.fillStyle = '#cbd5e1'; ctx.fillRect(250, 280, 140, 40);
     ctx.fillStyle = '#1e293b'; ctx.fillRect(270, 270, 100, 10);
-    
+
     // Draw Tray & Sand Pile
     ctx.fillStyle = '#94a3b8'; ctx.fillRect(30, 300, 150, 15); // Tray
     ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.moveTo(50, 300); ctx.quadraticCurveTo(105, 230, 160, 300); ctx.fill(); // Sand pile
@@ -4599,28 +4621,28 @@ function st18Loop() {
     // Draw Cardboard Cylinder
     let cx = st18State.phase === 'weigh' ? 320 : 105;
     let cy = st18State.phase === 'weigh' ? 270 : 150;
-    
+
     // Cylinder body
     ctx.fillStyle = '#fcd34d'; ctx.fillRect(cx - 30, cy - 100, 60, 100);
     ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.strokeRect(cx - 30, cy - 100, 60, 100);
     // Cylinder top/bottom ellipses
-    ctx.beginPath(); ctx.ellipse(cx, cy - 100, 30, 8, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(cx, cy, 30, 8, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy - 100, 30, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy, 30, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-    if(st18State.phase === 'fill' || st18State.phase === 'weigh') {
+    if (st18State.phase === 'fill' || st18State.phase === 'weigh') {
         // Draw Sand inside
         ctx.fillStyle = '#b45309';
         ctx.fillRect(cx - 28, cy - 90, 56, 90);
-        ctx.beginPath(); ctx.ellipse(cx, cy - 90, 28, 6, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx, cy - 90, 28, 6, 0, 0, Math.PI * 2); ctx.fill();
     }
 
-    if(st18State.phase === 'measure') {
+    if (st18State.phase === 'measure') {
         // Vernier Caliper measuring diameter
-        ctx.fillStyle = '#64748b'; 
+        ctx.fillStyle = '#64748b';
         ctx.fillRect(cx - 80, cy - 50, 200, 15); // Ruler
         ctx.fillRect(cx - 30, cy - 50, 5, 40); // Left Jaw
         ctx.fillRect(cx + 25, cy - 50, 5, 40); // Right Jaw
-        
+
         ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Arial';
         ctx.fillText(`h = ${st18State.cylH} cm`, cx + 50, cy - 80);
         ctx.fillText(`d = ${st18State.cylD} cm`, cx - 80, cy - 60);
@@ -4662,20 +4684,20 @@ function st19Connect(res) {
     st19State.activeResistor = res;
     // Map Resistors to Ohms (with slight manufacturing tolerance noise)
     const resMap = { 'A': 10.2, 'B': 46.8, 'C': 328.5, 'D': 995.0, 'E': 4680.0 };
-    if(res === 'none') {
+    if (res === 'none') {
         st19State.reading = "1. . ."; // Open circuit symbol on DMM
     } else {
         let noise = (Math.random() * 2) - 1.0;
         st19State.reading = (resMap[res] + noise).toFixed(1);
     }
-    if(st19State.animId) cancelAnimationFrame(st19State.animId); st19Loop();
+    if (st19State.animId) cancelAnimationFrame(st19State.animId); st19Loop();
 }
 function st19Loop() {
-    const canvas = document.getElementById('canvas-st19'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st19'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     let displayVal = st19State.reading;
-    if(st19State.activeResistor !== 'none') {
+    if (st19State.activeResistor !== 'none') {
         let noise = (Math.random() * 0.4) - 0.2;
         displayVal = (parseFloat(st19State.reading) + noise).toFixed(1);
     }
@@ -4684,24 +4706,24 @@ function st19Loop() {
     // Draw Multimeter Body
     ctx.fillStyle = '#facc15'; ctx.fillRect(175, 40, 100, 150); // Yellow casing
     ctx.fillStyle = '#1e293b'; ctx.fillRect(210, 110, 30, 30); // Dial
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(225, 125, 5, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(225, 125, 5, 0, Math.PI * 2); ctx.fill();
 
     // Draw Probes
     ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(200, 190); ctx.lineTo(150, 250); ctx.stroke();
     ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(250, 190); ctx.lineTo(300, 250); ctx.stroke();
-    
+
     // Probe Tips
     ctx.fillStyle = '#ef4444'; ctx.fillRect(145, 250, 10, 40); ctx.fillStyle = '#94a3b8'; ctx.fillRect(148, 290, 4, 15);
     ctx.fillStyle = '#000'; ctx.fillRect(295, 250, 10, 40); ctx.fillStyle = '#94a3b8'; ctx.fillRect(298, 290, 4, 15);
 
     // Draw Resistor if connected
-    if(st19State.activeResistor !== 'none') {
+    if (st19State.activeResistor !== 'none') {
         // Resistor body
         ctx.fillStyle = '#d97706'; ctx.fillRect(195, 285, 60, 25);
         ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(152, 297); ctx.lineTo(195, 297); ctx.stroke(); // Left wire
         ctx.beginPath(); ctx.moveTo(255, 297); ctx.lineTo(300, 297); ctx.stroke(); // Right wire
-        
+
         // Color Bands
         ctx.fillStyle = '#ef4444'; ctx.fillRect(205, 285, 5, 25);
         ctx.fillStyle = '#3b82f6'; ctx.fillRect(220, 285, 5, 25);
@@ -4743,44 +4765,44 @@ function renderStation21() {
 }
 function st21Action(act) {
     st21State.phase = act; st21State.lastTick = performance.now();
-    if(act === 'charge') { st21State.voltage = 3.0; st21State.time = 0; }
-    if(st21State.animId) cancelAnimationFrame(st21State.animId); st21Loop();
+    if (act === 'charge') { st21State.voltage = 3.0; st21State.time = 0; }
+    if (st21State.animId) cancelAnimationFrame(st21State.animId); st21Loop();
 }
 function st21Loop() {
-    const canvas = document.getElementById('canvas-st21'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st21'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if(st21State.phase === 'charge') {
-        const now = performance.now(); let dt = (now - st21State.lastTick)/1000;
+    if (st21State.phase === 'charge') {
+        const now = performance.now(); let dt = (now - st21State.lastTick) / 1000;
         st21State.time += (dt * 10); // Simulation speed
         st21State.lastTick = now;
-        if(st21State.time > 180) st21State.time = 180; // Max 3 mins
+        if (st21State.time > 180) st21State.time = 180; // Max 3 mins
     } else if (st21State.phase === 'discharge') {
-        const now = performance.now(); let dt = (now - st21State.lastTick)/1000;
+        const now = performance.now(); let dt = (now - st21State.lastTick) / 1000;
         st21State.lastTick = now;
         // Dielectric leakage through cardboard
-        st21State.voltage -= (dt * 0.05); 
-        if(st21State.voltage < 0) st21State.voltage = 0;
+        st21State.voltage -= (dt * 0.05);
+        if (st21State.voltage < 0) st21State.voltage = 0;
     }
 
     let min = Math.floor(st21State.time / 60); let sec = Math.floor(st21State.time % 60);
     document.getElementById('st21-t').innerText = `${min}:${sec < 10 ? '0' : ''}${sec} mins`;
-    document.getElementById('st21-v').innerText = (st21State.phase==='discharge' ? st21State.voltage.toFixed(2) : "---");
+    document.getElementById('st21-v').innerText = (st21State.phase === 'discharge' ? st21State.voltage.toFixed(2) : "---");
 
     // Draw Cardboard / Foil setup
     ctx.fillStyle = '#b45309'; ctx.fillRect(150, 80, 150, 200); // Back board
     ctx.fillStyle = 'rgba(226, 232, 240, 0.9)'; ctx.fillRect(160, 90, 130, 180); // Foil 1
-    
+
     ctx.fillStyle = 'rgba(180, 83, 9, 0.8)'; ctx.fillRect(140, 70, 150, 200); // Front board offset
     ctx.fillStyle = 'rgba(203, 213, 225, 0.9)'; ctx.fillRect(150, 80, 130, 180); // Foil 2
 
     // Connections
     if (st21State.phase === 'charge') {
         // Battery
-        ctx.fillStyle = '#facc15'; ctx.fillRect(350, 150, 40, 60); ctx.fillStyle='#000'; ctx.fillText('3V', 360, 185);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(350, 150, 40, 60); ctx.fillStyle = '#000'; ctx.fillText('3V', 360, 185);
         ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(350, 165); ctx.lineTo(280, 165); ctx.stroke(); // Front foil
         ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(350, 195); ctx.lineTo(310, 195); ctx.stroke(); // Back foil
-        
+
         // Show charge building up
         let chargeAlpha = st21State.time / 180;
         ctx.fillStyle = `rgba(239, 68, 68, ${chargeAlpha})`; ctx.fillText('+++++', 180, 120);
@@ -4788,9 +4810,9 @@ function st21Loop() {
 
     } else if (st21State.phase === 'discharge') {
         // Voltmeter Probes
-        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(50, 150); ctx.lineTo(150, 150); ctx.stroke(); 
-        ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(50, 200); ctx.lineTo(160, 200); ctx.stroke(); 
-        ctx.fillStyle = '#1e293b'; ctx.fillRect(10, 150, 40, 50); ctx.fillStyle='#fff'; ctx.fillText('V', 25, 180);
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(50, 150); ctx.lineTo(150, 150); ctx.stroke();
+        ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(50, 200); ctx.lineTo(160, 200); ctx.stroke();
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(10, 150, 40, 50); ctx.fillStyle = '#fff'; ctx.fillText('V', 25, 180);
     }
 
     st21State.animId = requestAnimationFrame(st21Loop);
@@ -4826,46 +4848,46 @@ function st22Connect(box) {
     st22State.activeBox = box;
     // Box A is Series (High R -> Low I). 100 ohms each. Series = 200 ohms. I = 3V/200 = 0.015 A = 15 mA.
     // Box B is Parallel (Low R -> High I). Parallel = 50 ohms. I = 3V/50 = 0.060 A = 60 mA.
-    if(box === 'A') st22State.current = 15.0; 
-    else if(box === 'B') st22State.current = 60.0;
+    if (box === 'A') st22State.current = 15.0;
+    else if (box === 'B') st22State.current = 60.0;
     else st22State.current = 0.0;
-    
-    if(st22State.animId) cancelAnimationFrame(st22State.animId); st22Loop();
+
+    if (st22State.animId) cancelAnimationFrame(st22State.animId); st22Loop();
 }
 function st22Loop() {
-    const canvas = document.getElementById('canvas-st22'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st22'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    let displayCurrent = st22State.current + (st22State.current > 0 ? Math.random()*0.4 - 0.2 : 0);
+    let displayCurrent = st22State.current + (st22State.current > 0 ? Math.random() * 0.4 - 0.2 : 0);
     document.getElementById('st22-lcd').innerText = displayCurrent.toFixed(2);
 
     // Circuit Board Layout
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke(); // Main wires
-    
+
     // Battery
-    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle='#000'; ctx.font='12px Arial'; ctx.fillText('3.0 V', 85, 215);
-    
+    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle = '#000'; ctx.font = '12px Arial'; ctx.fillText('3.0 V', 85, 215);
+
     // Ammeter node
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText('mA', 215, 105);
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('mA', 215, 105);
 
     // Box Nodes (Terminals)
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(100, 250, 6, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(350, 250, 6, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(100, 250, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(350, 250, 6, 0, Math.PI * 2); ctx.fill();
 
     // Draw active box connected
-    if(st22State.activeBox !== 'none') {
+    if (st22State.activeBox !== 'none') {
         ctx.strokeStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(150, 280); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(350, 250); ctx.lineTo(300, 280); ctx.stroke();
-        
+
         ctx.fillStyle = '#0f172a'; ctx.fillRect(150, 260, 150, 60);
-        ctx.fillStyle = '#fff'; ctx.font='bold 20px Poppins'; ctx.fillText("BOX " + st22State.activeBox, 195, 295);
-        
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Poppins'; ctx.fillText("BOX " + st22State.activeBox, 195, 295);
+
         // Electron flow animation
         ctx.fillStyle = '#ef4444';
         let speed = st22State.current / 10;
         let pos = (performance.now() * speed) % 250;
-        ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI * 2); ctx.fill();
     }
 
     st22State.animId = requestAnimationFrame(st22Loop);
@@ -4923,13 +4945,13 @@ function stV2_1Strike() {
     stV2_1State.audioCtx = new AudioContext();
     stV2_1State.oscillator = stV2_1State.audioCtx.createOscillator();
     stV2_1State.gainNode = stV2_1State.audioCtx.createGain();
-    stV2_1State.oscillator.type = 'sine'; 
+    stV2_1State.oscillator.type = 'sine';
     stV2_1State.oscillator.frequency.value = stV2_1State.freq;
     stV2_1State.oscillator.connect(stV2_1State.gainNode);
     stV2_1State.gainNode.connect(stV2_1State.audioCtx.destination);
-    stV2_1State.gainNode.gain.value = 0.05; 
+    stV2_1State.gainNode.gain.value = 0.05;
     stV2_1State.oscillator.start();
-    
+
     stV2_1State.isRinging = true;
     document.getElementById('btn-strike-v2').innerHTML = `<i class="fas fa-volume-mute"></i> Stop Sound`;
     document.getElementById('btn-strike-v2').style.background = '#ef4444';
@@ -4949,38 +4971,38 @@ function stV2_1UpdateVol() {
     if (!stV2_1State.isRinging) return;
     let theoreticalResonanceL = (stV2_1State.v / (4 * stV2_1State.freq)) - stV2_1State.endCorrection;
     let diff = Math.abs(stV2_1State.tubeL - theoreticalResonanceL);
-    let volumeSwell = 0.05 + 0.85 * Math.exp(-(diff * diff) / 2.0); 
+    let volumeSwell = 0.05 + 0.85 * Math.exp(-(diff * diff) / 2.0);
     stV2_1State.gainNode.gain.setTargetAtTime(volumeSwell, stV2_1State.audioCtx.currentTime, 0.1);
 }
 
 function stV2_1Loop() {
-    const canvas = document.getElementById('canvas-stV2-1'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-1'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = 'rgba(56, 189, 248, 0.4)'; ctx.fillRect(140, 180, 120, 210); // Water
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(140, 80); ctx.lineTo(140, 390); ctx.lineTo(260, 390); ctx.lineTo(260, 80); ctx.stroke(); // Cylinder
 
-    let tubeBottomY = 180 + (60 * 5) - (stV2_1State.tubeL * 5); 
+    let tubeBottomY = 180 + (60 * 5) - (stV2_1State.tubeL * 5);
     let tubeTopY = tubeBottomY - (60 * 5); // 60cm pipe, 5px per cm
-    
+
     ctx.fillStyle = '#e2e8f0'; ctx.fillRect(175, tubeTopY, 50, 60 * 5);
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.strokeRect(175, tubeTopY, 50, 60 * 5);
 
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(320, 180); ctx.lineTo(320, -70); ctx.stroke(); // Ruler
     ctx.fillStyle = '#fff'; ctx.font = '10px monospace';
-    for(let i=0; i<=50; i+=5) {
-        let ty = 180 - (i*5);
+    for (let i = 0; i <= 50; i += 5) {
+        let ty = 180 - (i * 5);
         ctx.beginPath(); ctx.moveTo(320, ty); ctx.lineTo(330, ty); ctx.stroke();
-        ctx.fillText(i, 335, ty+3);
+        ctx.fillText(i, 335, ty + 3);
     }
 
     if (stV2_1State.isRinging) {
         let diff = Math.abs(stV2_1State.tubeL - ((stV2_1State.v / (4 * stV2_1State.freq)) - stV2_1State.endCorrection));
-        let waveColor = diff < 2.0 ? 'rgba(239, 68, 68, ' : 'rgba(56, 189, 248, '; 
+        let waveColor = diff < 2.0 ? 'rgba(239, 68, 68, ' : 'rgba(56, 189, 248, ';
         let time = performance.now() / 1000;
         ctx.lineWidth = diff < 2.0 ? 4 : 1;
-        
+
         for (let i = 0; i < 3; i++) {
             let radius = ((time * 50 + (i * 20)) % 60) + 10;
             let alpha = 1 - (radius / 70);
@@ -4989,8 +5011,8 @@ function stV2_1Loop() {
         }
         ctx.fillStyle = '#94a3b8'; ctx.fillRect(195, tubeTopY - 60, 10, 30);
         let forkVib = Math.sin(time * 50) * 2;
-        ctx.beginPath(); ctx.moveTo(195, tubeTopY - 60); ctx.quadraticCurveTo(180+forkVib, tubeTopY-80, 180, tubeTopY-100); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(205, tubeTopY - 60); ctx.quadraticCurveTo(220-forkVib, tubeTopY-80, 220, tubeTopY-100); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(195, tubeTopY - 60); ctx.quadraticCurveTo(180 + forkVib, tubeTopY - 80, 180, tubeTopY - 100); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(205, tubeTopY - 60); ctx.quadraticCurveTo(220 - forkVib, tubeTopY - 80, 220, tubeTopY - 100); ctx.stroke();
     }
     stV2_1State.animId = requestAnimationFrame(stV2_1Loop);
 }
@@ -5023,37 +5045,37 @@ function renderStationV2_2() {
 }
 function stV2_2Connect(box) {
     stV2_2State.activeBox = box;
-    if(box === 'A') stV2_2State.current = 15.0; // Series (High R)
-    else if(box === 'B') stV2_2State.current = 60.0; // Parallel (Low R)
+    if (box === 'A') stV2_2State.current = 15.0; // Series (High R)
+    else if (box === 'B') stV2_2State.current = 60.0; // Parallel (Low R)
     else stV2_2State.current = 0.0;
-    if(stV2_2State.animId) cancelAnimationFrame(stV2_2State.animId); stV2_2Loop();
+    if (stV2_2State.animId) cancelAnimationFrame(stV2_2State.animId); stV2_2Loop();
 }
 function stV2_2Loop() {
-    const canvas = document.getElementById('canvas-stV2-2'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-2'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    let displayCurrent = stV2_2State.current + (stV2_2State.current > 0 ? Math.random()*0.4 - 0.2 : 0);
+    let displayCurrent = stV2_2State.current + (stV2_2State.current > 0 ? Math.random() * 0.4 - 0.2 : 0);
     document.getElementById('stV2-2-lcd').innerText = displayCurrent.toFixed(2);
 
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke(); // Wires
-    
-    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle='#000'; ctx.font='12px Arial'; ctx.fillText('3.0 V', 85, 215); // Battery
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText('mA', 215, 105); // Ammeter
 
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(100, 250, 6, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(350, 250, 6, 0, Math.PI*2); ctx.fill(); // Terminals
+    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle = '#000'; ctx.font = '12px Arial'; ctx.fillText('3.0 V', 85, 215); // Battery
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('mA', 215, 105); // Ammeter
 
-    if(stV2_2State.activeBox !== 'none') {
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(100, 250, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(350, 250, 6, 0, Math.PI * 2); ctx.fill(); // Terminals
+
+    if (stV2_2State.activeBox !== 'none') {
         ctx.strokeStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(150, 280); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(350, 250); ctx.lineTo(300, 280); ctx.stroke();
-        
+
         ctx.fillStyle = '#94a3b8'; ctx.fillRect(150, 260, 150, 60); // GREY BOX
         ctx.strokeStyle = '#475569'; ctx.strokeRect(150, 260, 150, 60);
-        ctx.fillStyle = '#0f172a'; ctx.font='bold 20px Poppins'; ctx.fillText("BOX " + stV2_2State.activeBox, 195, 295);
-        
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px Poppins'; ctx.fillText("BOX " + stV2_2State.activeBox, 195, 295);
+
         ctx.fillStyle = '#ef4444'; let speed = stV2_2State.current / 10; let pos = (performance.now() * speed) % 250;
-        ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI*2); ctx.fill(); // Electrons
+        ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI * 2); ctx.fill(); // Electrons
     }
     stV2_2State.animId = requestAnimationFrame(stV2_2Loop);
 }
@@ -5084,16 +5106,16 @@ function renderStationV2_3() {
 }
 function stV2_3Load(massType) {
     stV2_3State.load = massType;
-    if(stV2_3State.animId) cancelAnimationFrame(stV2_3State.animId); stV2_3Loop();
+    if (stV2_3State.animId) cancelAnimationFrame(stV2_3State.animId); stV2_3Loop();
 }
 function stV2_3Loop() {
-    const canvas = document.getElementById('canvas-stV2-3'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-3'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     let appliedMass = 0;
-    if(stV2_3State.load === '50') appliedMass = 50;
-    else if(stV2_3State.load === '100') appliedMass = 100;
-    else if(stV2_3State.load === 'unknown') appliedMass = stV2_3State.trueUnknown;
+    if (stV2_3State.load === '50') appliedMass = 50;
+    else if (stV2_3State.load === '100') appliedMass = 100;
+    else if (stV2_3State.load === 'unknown') appliedMass = stV2_3State.trueUnknown;
 
     // Smooth spring physics
     let targetExt = (appliedMass * 1.5); // pixels
@@ -5119,13 +5141,13 @@ function stV2_3Loop() {
 
     // Plastic Cup
     ctx.strokeStyle = '#d1d5db'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(160, endY); ctx.lineTo(140, endY + 30); ctx.moveTo(160, endY); ctx.lineTo(180, endY + 30); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.beginPath(); ctx.moveTo(140, endY+30); ctx.lineTo(180, endY+30); ctx.lineTo(170, endY+60); ctx.lineTo(150, endY+60); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.beginPath(); ctx.moveTo(140, endY + 30); ctx.lineTo(180, endY + 30); ctx.lineTo(170, endY + 60); ctx.lineTo(150, endY + 60); ctx.fill(); ctx.stroke();
 
     // Mass in cup
-    if(stV2_3State.load === '50' || stV2_3State.load === '100') {
-        ctx.fillStyle = '#d97706'; ctx.fillRect(150, endY+45, 20, 15); ctx.fillStyle='#fff'; ctx.font='8px Arial'; ctx.fillText(stV2_3State.load+'g', 152, endY+55);
-    } else if(stV2_3State.load === 'unknown') {
-        ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(160, endY+50, 10, 0, Math.PI*2); ctx.fill(); // Stone
+    if (stV2_3State.load === '50' || stV2_3State.load === '100') {
+        ctx.fillStyle = '#d97706'; ctx.fillRect(150, endY + 45, 20, 15); ctx.fillStyle = '#fff'; ctx.font = '8px Arial'; ctx.fillText(stV2_3State.load + 'g', 152, endY + 55);
+    } else if (stV2_3State.load === 'unknown') {
+        ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(160, endY + 50, 10, 0, Math.PI * 2); ctx.fill(); // Stone
     }
 
     // Ruler
@@ -5134,7 +5156,7 @@ function stV2_3Loop() {
     for (let r = 0; r <= 180; r++) {
         let ty = 30 + (r * 2); let isMajor = r % 10 === 0; let isMed = r % 5 === 0 && !isMajor;
         ctx.beginPath(); ctx.moveTo(250, ty); ctx.lineTo(250 + (isMajor ? 14 : (isMed ? 9 : 5)), ty); ctx.lineWidth = isMajor ? 2 : 1; ctx.stroke();
-        if (isMajor) ctx.fillText(`${r/10} cm`, 268, ty + 4);
+        if (isMajor) ctx.fillText(`${r / 10} cm`, 268, ty + 4);
     }
 
     stV2_3State.animId = requestAnimationFrame(stV2_3Loop);
@@ -5170,35 +5192,35 @@ function renderStationV2_4() {
 }
 function stV2_4Tool(tool) {
     stV2_4State.activeTool = tool;
-    if (tool === 'balance') { stV2_4State.disp = (stV2_4State.trueMass + (Math.random()*0.02-0.01)).toFixed(2); stV2_4State.unit = "grams (g)"; }
-    else if (tool === 'ruler') { stV2_4State.disp = (stV2_4State.trueL + (Math.random()*0.2-0.1)).toFixed(1); stV2_4State.unit = "centimeters (cm)"; }
-    else if (tool === 'micrometer') { stV2_4State.disp = (stV2_4State.trueD + (Math.random()*0.02-0.01)).toFixed(2); stV2_4State.unit = "millimeters (mm)"; }
+    if (tool === 'balance') { stV2_4State.disp = (stV2_4State.trueMass + (Math.random() * 0.02 - 0.01)).toFixed(2); stV2_4State.unit = "grams (g)"; }
+    else if (tool === 'ruler') { stV2_4State.disp = (stV2_4State.trueL + (Math.random() * 0.2 - 0.1)).toFixed(1); stV2_4State.unit = "centimeters (cm)"; }
+    else if (tool === 'micrometer') { stV2_4State.disp = (stV2_4State.trueD + (Math.random() * 0.02 - 0.01)).toFixed(2); stV2_4State.unit = "millimeters (mm)"; }
     else { stV2_4State.disp = "---"; stV2_4State.unit = "Select an instrument"; }
 
     document.getElementById('stV2-4-lcd').innerText = stV2_4State.disp;
     document.getElementById('stV2-4-unit').innerText = stV2_4State.unit;
-    if(stV2_4State.animId) cancelAnimationFrame(stV2_4State.animId); stV2_4Loop();
+    if (stV2_4State.animId) cancelAnimationFrame(stV2_4State.animId); stV2_4Loop();
 }
 function stV2_4Loop() {
-    const canvas = document.getElementById('canvas-stV2-4'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-4'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
     const cx = 225, cy = 175;
 
-    if(stV2_4State.activeTool === 'idle') {
+    if (stV2_4State.activeTool === 'idle') {
         ctx.fillStyle = '#0f172a'; ctx.font = '16px Poppins'; ctx.textAlign = 'center'; ctx.fillText("Coiled wire resting on lab bench.", cx, cy);
         ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.beginPath();
-        for(let i=0; i<30; i++) { ctx.arc(cx, cy+40, 15 + i*0.5, i, i+Math.PI); } ctx.stroke();
-    } else if(stV2_4State.activeTool === 'balance') {
+        for (let i = 0; i < 30; i++) { ctx.arc(cx, cy + 40, 15 + i * 0.5, i, i + Math.PI); } ctx.stroke();
+    } else if (stV2_4State.activeTool === 'balance') {
         ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cx - 80, cy + 30, 160, 40); ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 50, cy + 20, 100, 10);
         ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.beginPath();
-        for(let i=0; i<30; i++) { ctx.arc(cx, cy+10, 15 + i*0.5, i, i+Math.PI); } ctx.stroke();
-    } else if(stV2_4State.activeTool === 'ruler') {
+        for (let i = 0; i < 30; i++) { ctx.arc(cx, cy + 10, 15 + i * 0.5, i, i + Math.PI); } ctx.stroke();
+    } else if (stV2_4State.activeTool === 'ruler') {
         ctx.fillStyle = '#fcd34d'; ctx.fillRect(20, cy, 410, 30); // Ruler
-        ctx.fillStyle = '#000'; ctx.font='10px Arial'; for(let i=0; i<=100; i+=10) { let rx = 25+(i*3.8); ctx.fillRect(rx, cy, 2, 8); ctx.fillText(i, rx-5, cy+20); }
-        ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(25, cy-5); ctx.lineTo(25 + (stV2_4State.trueL*3.8), cy-5); ctx.stroke(); // Straight wire
-    } else if(stV2_4State.activeTool === 'micrometer') {
-        ctx.strokeStyle = '#334155'; ctx.lineWidth = 25; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx - 20, cy, 70, Math.PI/2, Math.PI * 1.5); ctx.stroke();
-        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cx - 90, cy - 5, 20, 10); ctx.fillRect(cx + 10, cy - 5, 60, 10); 
+        ctx.fillStyle = '#000'; ctx.font = '10px Arial'; for (let i = 0; i <= 100; i += 10) { let rx = 25 + (i * 3.8); ctx.fillRect(rx, cy, 2, 8); ctx.fillText(i, rx - 5, cy + 20); }
+        ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(25, cy - 5); ctx.lineTo(25 + (stV2_4State.trueL * 3.8), cy - 5); ctx.stroke(); // Straight wire
+    } else if (stV2_4State.activeTool === 'micrometer') {
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 25; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx - 20, cy, 70, Math.PI / 2, Math.PI * 1.5); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cx - 90, cy - 5, 20, 10); ctx.fillRect(cx + 10, cy - 5, 60, 10);
         ctx.fillStyle = '#b45309'; ctx.fillRect(cx - 70, cy - 1, 80, 2); // Tiny wire gripped
     }
 
@@ -5231,11 +5253,11 @@ function renderStationV2_5() {
     `;
     stV2_5Connect('none');
 }
-function stV2_5Connect(box) { stV2_5State.activeBox = box; stV2_5State.isConnected = false; stV2_5State.current = 0; document.getElementById('btn-stV2-5-pwr').innerHTML = "Turn Power ON"; document.getElementById('btn-stV2-5-pwr').style.background = "var(--emerald)"; if(stV2_5State.animId) cancelAnimationFrame(stV2_5State.animId); stV2_5Loop(); }
+function stV2_5Connect(box) { stV2_5State.activeBox = box; stV2_5State.isConnected = false; stV2_5State.current = 0; document.getElementById('btn-stV2-5-pwr').innerHTML = "Turn Power ON"; document.getElementById('btn-stV2-5-pwr').style.background = "var(--emerald)"; if (stV2_5State.animId) cancelAnimationFrame(stV2_5State.animId); stV2_5Loop(); }
 function stV2_5Power() {
-    if(stV2_5State.activeBox === 'none') { alert("Connect a box first!"); return; }
+    if (stV2_5State.activeBox === 'none') { alert("Connect a box first!"); return; }
     stV2_5State.isConnected = !stV2_5State.isConnected;
-    if(stV2_5State.isConnected) {
+    if (stV2_5State.isConnected) {
         stV2_5State.lastTick = performance.now(); stV2_5State.time = 0;
         document.getElementById('btn-stV2-5-pwr').innerHTML = "Turn Power OFF"; document.getElementById('btn-stV2-5-pwr').style.background = "#ef4444";
     } else {
@@ -5244,41 +5266,41 @@ function stV2_5Power() {
     }
 }
 function stV2_5Loop() {
-    const canvas = document.getElementById('canvas-stV2-5'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-5'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if(stV2_5State.isConnected) {
-        const now = performance.now(); let dt = (now - stV2_5State.lastTick)/1000; stV2_5State.time += dt*5; stV2_5State.lastTick = now;
-        
+    if (stV2_5State.isConnected) {
+        const now = performance.now(); let dt = (now - stV2_5State.lastTick) / 1000; stV2_5State.time += dt * 5; stV2_5State.lastTick = now;
+
         // Box A = Series (Cap blocks DC). I = I0 * e^(-t/RC). Spikes then hits 0.
         // Box B = Parallel (Cap charges, R allows flow). I = I_steady + I0 * e^(-t/RC). Spikes then hits steady state.
         let I0 = 2.5; let steady = stV2_5State.activeBox === 'B' ? 0.8 : 0.0;
         stV2_5State.current = steady + (I0 * Math.exp(-stV2_5State.time / 2.0)); // Fake RC constant
     }
 
-    let displayCurrent = stV2_5State.current + (stV2_5State.current > 0.05 ? Math.random()*0.02 - 0.01 : 0);
+    let displayCurrent = stV2_5State.current + (stV2_5State.current > 0.05 ? Math.random() * 0.02 - 0.01 : 0);
     document.getElementById('stV2-5-lcd').innerText = displayCurrent.toFixed(2);
 
     // Circuit Board Layout
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke(); 
-    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle='#000'; ctx.font='12px Arial'; ctx.fillText('DC Batt', 80, 215);
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText('A', 220, 105);
+    ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle = '#000'; ctx.font = '12px Arial'; ctx.fillText('DC Batt', 80, 215);
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('A', 220, 105);
 
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(100, 250, 6, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(350, 250, 6, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(100, 250, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(350, 250, 6, 0, Math.PI * 2); ctx.fill();
 
-    if(stV2_5State.activeBox !== 'none') {
+    if (stV2_5State.activeBox !== 'none') {
         ctx.strokeStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(150, 280); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(350, 250); ctx.lineTo(300, 280); ctx.stroke();
-        
+
         ctx.fillStyle = '#64748b'; ctx.fillRect(150, 260, 150, 60);
-        ctx.fillStyle = '#fff'; ctx.font='bold 20px Poppins'; ctx.fillText("BOX " + stV2_5State.activeBox, 195, 295);
-        
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Poppins'; ctx.fillText("BOX " + stV2_5State.activeBox, 195, 295);
+
         // Electron flow animation
-        if(stV2_5State.current > 0.05) {
+        if (stV2_5State.current > 0.05) {
             ctx.fillStyle = '#ef4444'; let speed = stV2_5State.current * 2; let pos = (performance.now() * speed) % 250;
-            ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI * 2); ctx.fill();
         }
     }
     stV2_5State.animId = requestAnimationFrame(stV2_5Loop);
@@ -5312,12 +5334,12 @@ function renderStationV2_6() {
         stV2_6State.mass = parseInt(e.target.value);
         document.getElementById('lbl-ym-m').innerText = `${stV2_6State.mass} g`;
     });
-    if(stV2_6State.animId) cancelAnimationFrame(stV2_6State.animId); stV2_6Loop();
+    if (stV2_6State.animId) cancelAnimationFrame(stV2_6State.animId); stV2_6Loop();
 }
 
 function stV2_6Loop() {
-    const canvas = document.getElementById('canvas-stV2-6'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-6'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics Deflection (y = 4L^3 W / Ebd^3). Scaled for UI.
     let targetDeflection = (stV2_6State.mass / 50) * 12; // visual pixels
@@ -5342,24 +5364,24 @@ function stV2_6Loop() {
 
     // Draw Mass
     let endY = 105 + stV2_6State.animY;
-    if(stV2_6State.mass > 0) {
-        ctx.fillStyle = '#475569'; ctx.fillRect(startX + beamWidth - 15, endY, 30, 10 + (stV2_6State.mass/20));
-        ctx.fillStyle = '#fff'; ctx.font = '10px Arial'; ctx.fillText(stV2_6State.mass+'g', startX + beamWidth - 12, endY + 15 + (stV2_6State.mass/40));
+    if (stV2_6State.mass > 0) {
+        ctx.fillStyle = '#475569'; ctx.fillRect(startX + beamWidth - 15, endY, 30, 10 + (stV2_6State.mass / 20));
+        ctx.fillStyle = '#fff'; ctx.font = '10px Arial'; ctx.fillText(stV2_6State.mass + 'g', startX + beamWidth - 12, endY + 15 + (stV2_6State.mass / 40));
     }
 
     // Ruler
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(410, 20); ctx.lineTo(410, 300); ctx.stroke();
     ctx.fillStyle = '#0f172a'; ctx.font = '10px monospace';
-    for(let i=0; i<=15; i++) {
-        let ty = 105 + (i*10);
-        ctx.beginPath(); ctx.moveTo(410, ty); ctx.lineTo(i%5===0 ? 395 : 402, ty); ctx.stroke();
-        if(i%5===0) ctx.fillText(i, 415, ty+3);
+    for (let i = 0; i <= 15; i++) {
+        let ty = 105 + (i * 10);
+        ctx.beginPath(); ctx.moveTo(410, ty); ctx.lineTo(i % 5 === 0 ? 395 : 402, ty); ctx.stroke();
+        if (i % 5 === 0) ctx.fillText(i, 415, ty + 3);
     }
 
     // Red pointer
-    ctx.strokeStyle = 'rgba(239,68,68,0.5)'; ctx.setLineDash([4,4]);
+    ctx.strokeStyle = 'rgba(239,68,68,0.5)'; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(startX + beamWidth, endY); ctx.lineTo(410, endY); ctx.stroke(); ctx.setLineDash([]);
-    
+
     let displayY = (stV2_6State.animY / 10).toFixed(2);
     ctx.fillStyle = '#ef4444'; ctx.fillText(`y = ${displayY} cm`, 330, endY - 10);
 
@@ -5391,40 +5413,40 @@ function renderStationV2_7() {
     `;
     stV2_7Reset();
 }
-function stV2_7Reset() { stV2_7State.temp = 35.0; stV2_7State.iceAdded = 0; if(stV2_7State.animId) cancelAnimationFrame(stV2_7State.animId); stV2_7Loop(); }
+function stV2_7Reset() { stV2_7State.temp = 35.0; stV2_7State.iceAdded = 0; if (stV2_7State.animId) cancelAnimationFrame(stV2_7State.animId); stV2_7Loop(); }
 function stV2_7AddIce() {
     stV2_7State.iceAdded++;
     // Physics: Each ice block cools the water due to Latent Heat + Sensible Heat
-    stV2_7State.targetTemp = stV2_7State.temp - 6.5; 
+    stV2_7State.targetTemp = stV2_7State.temp - 6.5;
 }
 function stV2_7Loop() {
-    const canvas = document.getElementById('canvas-stV2-7'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-7'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (stV2_7State.iceAdded > 0) {
-        if(stV2_7State.temp > stV2_7State.targetTemp) stV2_7State.temp -= 0.05; // Melting cooling effect
+        if (stV2_7State.temp > stV2_7State.targetTemp) stV2_7State.temp -= 0.05; // Melting cooling effect
     }
 
-    let dispTemp = stV2_7State.temp + (Math.random()*0.1 - 0.05);
+    let dispTemp = stV2_7State.temp + (Math.random() * 0.1 - 0.05);
     document.getElementById('stV2-7-temp').innerText = dispTemp.toFixed(1);
 
     const cx = 225;
     // Calorimeter
-    ctx.fillStyle = '#b45309'; ctx.fillRect(cx-70, 150, 140, 180);
-    ctx.fillStyle = 'rgba(56,189,248,0.5)'; ctx.fillRect(cx-65, 180 - (stV2_7State.iceAdded*5), 130, 140 + (stV2_7State.iceAdded*5));
-    
+    ctx.fillStyle = '#b45309'; ctx.fillRect(cx - 70, 150, 140, 180);
+    ctx.fillStyle = 'rgba(56,189,248,0.5)'; ctx.fillRect(cx - 65, 180 - (stV2_7State.iceAdded * 5), 130, 140 + (stV2_7State.iceAdded * 5));
+
     // Ice blocks floating
-    if(stV2_7State.temp > stV2_7State.targetTemp) { // Actively melting
+    if (stV2_7State.temp > stV2_7State.targetTemp) { // Actively melting
         ctx.fillStyle = 'rgba(255,255,255,0.8)';
-        for(let i=0; i<stV2_7State.iceAdded; i++) {
-            ctx.fillRect(cx - 30 + (i*15), 180 - (stV2_7State.iceAdded*5) + Math.sin(performance.now()/200+i)*3, 20, 20);
+        for (let i = 0; i < stV2_7State.iceAdded; i++) {
+            ctx.fillRect(cx - 30 + (i * 15), 180 - (stV2_7State.iceAdded * 5) + Math.sin(performance.now() / 200 + i) * 3, 20, 20);
         }
     }
-    
+
     // Thermometer
-    ctx.fillStyle = '#fff'; ctx.fillRect(cx+30, 50, 10, 240);
-    ctx.fillStyle = '#ef4444'; ctx.fillRect(cx+33, 280 - (stV2_7State.temp*3), 4, (stV2_7State.temp*3));
-    ctx.beginPath(); ctx.arc(cx+35, 285, 8, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillRect(cx + 30, 50, 10, 240);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(cx + 33, 280 - (stV2_7State.temp * 3), 4, (stV2_7State.temp * 3));
+    ctx.beginPath(); ctx.arc(cx + 35, 285, 8, 0, Math.PI * 2); ctx.fill();
 
     stV2_7State.animId = requestAnimationFrame(stV2_7Loop);
 }
@@ -5453,7 +5475,7 @@ function renderStationV2_8() {
         </div>
     `;
     stV2_8State.inFlame = false; stV2_8State.temp = 25; stV2_8State.current = 0;
-    if(stV2_8State.animId) cancelAnimationFrame(stV2_8State.animId); stV2_8Loop();
+    if (stV2_8State.animId) cancelAnimationFrame(stV2_8State.animId); stV2_8Loop();
 }
 function stV2_8Toggle() {
     stV2_8State.inFlame = !stV2_8State.inFlame;
@@ -5461,37 +5483,37 @@ function stV2_8Toggle() {
     document.getElementById('btn-stv2-8').style.background = stV2_8State.inFlame ? "#64748b" : "#ef4444";
 }
 function stV2_8Loop() {
-    const canvas = document.getElementById('canvas-stV2-8'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-8'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if(stV2_8State.inFlame) {
-        if(stV2_8State.temp < 800) stV2_8State.temp += 5.0; // Rapid heating
+    if (stV2_8State.inFlame) {
+        if (stV2_8State.temp < 800) stV2_8State.temp += 5.0; // Rapid heating
     } else {
-        if(stV2_8State.temp > 25) stV2_8State.temp -= 2.0; // Cooling
+        if (stV2_8State.temp > 25) stV2_8State.temp -= 2.0; // Cooling
     }
 
     // Seebeck effect physics mapping: Current proportional to delta T
     stV2_8State.current = (stV2_8State.temp - 25) * 0.045;
-    
-    let disp = stV2_8State.current + (stV2_8State.current > 0 ? (Math.random()*0.4 - 0.2) : 0);
+
+    let disp = stV2_8State.current + (stV2_8State.current > 0 ? (Math.random() * 0.4 - 0.2) : 0);
     document.getElementById('stV2-8-lcd').innerText = disp.toFixed(1);
 
     // Ammeter
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(250, 100, 120, 80); ctx.fillStyle = '#fff'; ctx.font='bold 16px Poppins'; ctx.fillText('µA Meter', 270, 145);
-    
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(250, 100, 120, 80); ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Poppins'; ctx.fillText('µA Meter', 270, 145);
+
     // Dissimilar Wires (Copper & Constantan)
     let jY = stV2_8State.inFlame ? 250 : 200; // Drops into flame
     ctx.strokeStyle = '#b45309'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(270, 180); ctx.lineTo(150, jY); ctx.stroke(); // Copper
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(350, 180); ctx.lineTo(150, jY); ctx.stroke(); // Constantan
-    
+
     // Hot Junction
     ctx.fillStyle = stV2_8State.temp > 100 ? '#ef4444' : '#000';
-    ctx.beginPath(); ctx.arc(150, jY, 8, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(150, jY, 8, 0, Math.PI * 2); ctx.fill();
 
     // Candle Flame
     ctx.fillStyle = '#fff'; ctx.fillRect(140, 270, 20, 80); // Wax
     ctx.fillStyle = '#f59e0b';
-    ctx.beginPath(); ctx.moveTo(150, 230 - Math.random()*10); ctx.quadraticCurveTo(165, 270, 150, 270); ctx.quadraticCurveTo(135, 270, 150, 230); ctx.fill(); // Fire
+    ctx.beginPath(); ctx.moveTo(150, 230 - Math.random() * 10); ctx.quadraticCurveTo(165, 270, 150, 270); ctx.quadraticCurveTo(135, 270, 150, 230); ctx.fill(); // Fire
 
     stV2_8State.animId = requestAnimationFrame(stV2_8Loop);
 }
@@ -5517,19 +5539,19 @@ function renderStationV2_9() {
         </div>
     `;
     document.getElementById('slider-stV2-9').addEventListener('input', (e) => { stV2_9State.compassX = parseInt(e.target.value); });
-    if(stV2_9State.animId) cancelAnimationFrame(stV2_9State.animId); stV2_9Loop();
+    if (stV2_9State.animId) cancelAnimationFrame(stV2_9State.animId); stV2_9Loop();
 }
 function stV2_9Loop() {
-    const canvas = document.getElementById('canvas-stV2-9'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-9'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Box P: Magnet (Strong pull/repel). Box Q: Ferro (Mild attract). Box R: Non-Mag.
     let pxP = 100, pxQ = 225, pxR = 350;
 
     // Draw Boxes
-    ctx.fillStyle = '#0f172a'; 
-    ctx.fillRect(pxP-25, 100, 50, 50); ctx.fillRect(pxQ-25, 100, 50, 50); ctx.fillRect(pxR-25, 100, 50, 50);
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Arial'; ctx.textAlign='center';
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(pxP - 25, 100, 50, 50); ctx.fillRect(pxQ - 25, 100, 50, 50); ctx.fillRect(pxR - 25, 100, 50, 50);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Arial'; ctx.textAlign = 'center';
     ctx.fillText('P', pxP, 132); ctx.fillText('Q', pxQ, 132); ctx.fillText('R', pxR, 132);
 
     // Compass physics
@@ -5538,10 +5560,10 @@ function stV2_9Loop() {
     let distQ = Math.sqrt(Math.pow(cx - pxQ, 2) + Math.pow(cy - 125, 2));
 
     let angle = 0; // Earth North (pointing up)
-    if(distP < 150) {
+    if (distP < 150) {
         // Magnet dictates field lines heavily.
-        angle = Math.atan2(cy - 125, cx - pxP) + (Math.PI/2); // Swings to align with flux
-    } else if(distQ < 100) {
+        angle = Math.atan2(cy - 125, cx - pxP) + (Math.PI / 2); // Swings to align with flux
+    } else if (distQ < 100) {
         // Ferro attracts either pole, needle just points towards it slightly
         let pull = 1000 / (distQ * distQ);
         angle = (cx > pxQ ? -pull : pull);
@@ -5551,10 +5573,10 @@ function stV2_9Loop() {
     stV2_9State.theta += (angle - stV2_9State.theta) * 0.1;
 
     // Draw Compass
-    ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI*2); ctx.fillStyle='#f8fafc'; ctx.fill(); ctx.strokeStyle='#1e293b'; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2); ctx.fillStyle = '#f8fafc'; ctx.fill(); ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3; ctx.stroke();
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(stV2_9State.theta);
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(0,-20); ctx.lineTo(6,0); ctx.lineTo(-6,0); ctx.fill(); // North red
-    ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(0,20); ctx.lineTo(6,0); ctx.lineTo(-6,0); ctx.fill(); // South grey
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(6, 0); ctx.lineTo(-6, 0); ctx.fill(); // North red
+    ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(0, 20); ctx.lineTo(6, 0); ctx.lineTo(-6, 0); ctx.fill(); // South grey
     ctx.restore();
 
     stV2_9State.animId = requestAnimationFrame(stV2_9Loop);
@@ -5592,52 +5614,52 @@ function renderStationV2_10() {
 function stV2_10Select() {
     stV2_10State.activeComp = document.getElementById('stV2-10-comp').value;
     stV2_10State.isCovered = false;
-    if(stV2_10State.animId) cancelAnimationFrame(stV2_10State.animId); stV2_10Loop();
+    if (stV2_10State.animId) cancelAnimationFrame(stV2_10State.animId); stV2_10Loop();
 }
 function stV2_10Cover(state) {
     stV2_10State.isCovered = state;
     document.getElementById('btn-stV2-10').style.background = state ? '#ef4444' : 'var(--emerald)';
 }
 function stV2_10Loop() {
-    const canvas = document.getElementById('canvas-stV2-10'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-stV2-10'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     let targetI = 0;
     // Comp A = Thermistor. Heat (thumb) LOWERS resistance -> Current INCREASES.
     // Comp B = LDR. Dark (thumb) INCREASES resistance -> Current DECREASES.
-    if(stV2_10State.activeComp === 'A') {
+    if (stV2_10State.activeComp === 'A') {
         targetI = stV2_10State.isCovered ? 45.0 : 15.0; // Heats up, flows more
     } else if (stV2_10State.activeComp === 'B') {
         targetI = stV2_10State.isCovered ? 2.0 : 35.0; // Goes dark, flow stops
     }
-    
+
     stV2_10State.current += (targetI - stV2_10State.current) * 0.05; // Smooth transition
-    let dispI = stV2_10State.current + (stV2_10State.current > 1 ? Math.random()*0.2-0.1 : 0);
+    let dispI = stV2_10State.current + (stV2_10State.current > 1 ? Math.random() * 0.2 - 0.1 : 0);
     document.getElementById('stV2-10-lcd').innerText = dispI.toFixed(2);
 
     // Circuit
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke(); 
-    
-    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle='#000'; ctx.font='12px Arial'; ctx.fillText('1.5 V', 85, 215); // Battery
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText('mA', 215, 105); // Ammeter
+    ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke();
+
+    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle = '#000'; ctx.font = '12px Arial'; ctx.fillText('1.5 V', 85, 215); // Battery
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('mA', 215, 105); // Ammeter
 
     // Component placement
-    if(stV2_10State.activeComp !== 'none') {
+    if (stV2_10State.activeComp !== 'none') {
         ctx.strokeStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(180, 250); ctx.moveTo(350, 250); ctx.lineTo(270, 250); ctx.stroke();
-        
-        ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(225, 250, 30, 0, Math.PI*2); ctx.fill(); // The component
-        
+
+        ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(225, 250, 30, 0, Math.PI * 2); ctx.fill(); // The component
+
         // Draw Thumb
-        if(stV2_10State.isCovered) {
+        if (stV2_10State.isCovered) {
             ctx.fillStyle = 'rgba(253, 186, 116, 0.9)'; // Skin tone
-            ctx.beginPath(); ctx.ellipse(225, 250, 50, 80, Math.PI/4, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(225, 250, 50, 80, Math.PI / 4, 0, Math.PI * 2); ctx.fill();
         }
 
         // Electrons
-        if(stV2_10State.current > 1) {
+        if (stV2_10State.current > 1) {
             ctx.fillStyle = '#ef4444'; let speed = stV2_10State.current / 5; let pos = (performance.now() * speed) % 250;
-            ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI * 2); ctx.fill();
         }
     }
 
@@ -5665,15 +5687,15 @@ function renderStation4_1() {
             </div>
         </div>
     `;
-    document.getElementById('slider-st4-1').addEventListener('input', (e) => { 
-        st4_1State.vol = parseInt(e.target.value); 
+    document.getElementById('slider-st4-1').addEventListener('input', (e) => {
+        st4_1State.vol = parseInt(e.target.value);
         document.getElementById('lbl-st4-1-v').innerText = st4_1State.vol;
     });
-    if(st4_1State.animId) cancelAnimationFrame(st4_1State.animId); st4_1Loop();
+    if (st4_1State.animId) cancelAnimationFrame(st4_1State.animId); st4_1Loop();
 }
 function st4_1Loop() {
-    const canvas = document.getElementById('canvas-st4-1'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st4-1'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics: V = pi * r^2 * h => h = V / (pi * r^2)
     let area = Math.PI * Math.pow(st4_1State.radius, 2);
@@ -5686,17 +5708,17 @@ function st4_1Loop() {
     ctx.beginPath(); ctx.moveTo(170, 50); ctx.lineTo(170, 300); ctx.lineTo(230, 300); ctx.lineTo(230, 50); ctx.stroke(); // Pipe
 
     // Water
-    if(st4_1State.vol > 0) {
+    if (st4_1State.vol > 0) {
         ctx.fillStyle = 'rgba(56, 189, 248, 0.6)';
         ctx.fillRect(172, 300 - pxHeight, 56, pxHeight);
-        ctx.beginPath(); ctx.ellipse(200, 300 - pxHeight, 28, 5, 0, 0, Math.PI*2); ctx.fillStyle='rgba(14, 165, 233, 0.8)'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(200, 300 - pxHeight, 28, 5, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(14, 165, 233, 0.8)'; ctx.fill();
     }
 
     // Ruler
-    ctx.fillStyle = '#facc15'; ctx.fillRect(250, 50, 20, 260); ctx.fillStyle='#000'; ctx.font='10px Arial';
-    for(let i=0; i<=30; i+=5) {
-        let ty = 300 - (i*8); ctx.beginPath(); ctx.moveTo(250, ty); ctx.lineTo(260, ty); ctx.stroke();
-        if(i>0) ctx.fillText(i, 255, ty+10);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(250, 50, 20, 260); ctx.fillStyle = '#000'; ctx.font = '10px Arial';
+    for (let i = 0; i <= 30; i += 5) {
+        let ty = 300 - (i * 8); ctx.beginPath(); ctx.moveTo(250, ty); ctx.lineTo(260, ty); ctx.stroke();
+        if (i > 0) ctx.fillText(i, 255, ty + 10);
     }
     st4_1State.animId = requestAnimationFrame(st4_1Loop);
 }
@@ -5726,19 +5748,19 @@ function renderStation4_2() {
         </div>
     `;
     st4_2State.isCharging = false; st4_2State.time = 0; st4_2State.voltage = 0;
-    if(st4_2State.animId) cancelAnimationFrame(st4_2State.animId); st4_2Loop();
+    if (st4_2State.animId) cancelAnimationFrame(st4_2State.animId); st4_2Loop();
 }
 function st4_2Toggle() {
     st4_2State.isCharging = !st4_2State.isCharging;
-    if(st4_2State.isCharging) { st4_2State.lastTick = performance.now(); document.getElementById('btn-st4-2').innerHTML = "Open Switch (Read)"; document.getElementById('btn-st4-2').style.background = "#ef4444"; }
+    if (st4_2State.isCharging) { st4_2State.lastTick = performance.now(); document.getElementById('btn-st4-2').innerHTML = "Open Switch (Read)"; document.getElementById('btn-st4-2').style.background = "#ef4444"; }
     else { document.getElementById('btn-st4-2').innerHTML = "Close Switch (Charge)"; document.getElementById('btn-st4-2').style.background = "var(--emerald)"; }
 }
 function st4_2Loop() {
-    const canvas = document.getElementById('canvas-st4-2'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st4-2'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if(st4_2State.isCharging) {
-        const now = performance.now(); let dt = (now - st4_2State.lastTick)/1000;
+    if (st4_2State.isCharging) {
+        const now = performance.now(); let dt = (now - st4_2State.lastTick) / 1000;
         st4_2State.time += dt * 5; // Sim speed
         st4_2State.lastTick = now;
         st4_2State.voltage = 3.0 * (1 - Math.exp(-st4_2State.time / 20)); // RC charge curve
@@ -5746,22 +5768,22 @@ function st4_2Loop() {
 
     let m = Math.floor(st4_2State.time / 60); let s = Math.floor(st4_2State.time % 60);
     document.getElementById('st4-2-time').innerText = `${m}:${s < 10 ? '0' : ''}${s} mins`;
-    
+
     // Only show voltage accurately if switch is OPEN after charging, else it shows charging state
-    let dispV = st4_2State.voltage + (st4_2State.voltage > 0 ? (Math.random()*0.02-0.01) : 0);
+    let dispV = st4_2State.voltage + (st4_2State.voltage > 0 ? (Math.random() * 0.02 - 0.01) : 0);
     document.getElementById('st4-2-v').innerText = dispV.toFixed(2);
 
     // Circuit
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(150, 100); ctx.moveTo(250, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke();
-    
+
     // Switch
     ctx.fillStyle = '#b45309'; ctx.fillRect(150, 90, 100, 20); // Wood block
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(170, 100, 5, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(230, 100, 5, 0, Math.PI*2); ctx.fill(); // Thumbtacks
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(170, 100, 5, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(230, 100, 5, 0, Math.PI * 2); ctx.fill(); // Thumbtacks
     ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(170, 100); ctx.lineTo(st4_2State.isCharging ? 230 : 210, st4_2State.isCharging ? 100 : 70); ctx.stroke();
 
     // Battery
-    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 150, 60, 30); ctx.fillStyle='#000'; ctx.font='12px Arial'; ctx.fillText('3.0V Cell', 75, 170);
+    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 150, 60, 30); ctx.fillStyle = '#000'; ctx.font = '12px Arial'; ctx.fillText('3.0V Cell', 75, 170);
 
     // Capacitor
     ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(150, 250); ctx.moveTo(350, 250); ctx.lineTo(300, 250); ctx.stroke();
@@ -5769,9 +5791,9 @@ function st4_2Loop() {
     ctx.fillStyle = '#0f172a'; ctx.fillText('1000 µF', 200, 280);
 
     // Voltmeter attached
-    ctx.strokeStyle = '#ef4444'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(150, 250); ctx.lineTo(150, 320); ctx.lineTo(200, 320); ctx.stroke();
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(150, 250); ctx.lineTo(150, 320); ctx.lineTo(200, 320); ctx.stroke();
     ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.moveTo(290, 250); ctx.lineTo(290, 320); ctx.lineTo(250, 320); ctx.stroke();
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(200, 300, 50, 40); ctx.fillStyle='#fff'; ctx.fillText('V', 220, 325);
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(200, 300, 50, 40); ctx.fillStyle = '#fff'; ctx.fillText('V', 220, 325);
 
     st4_2State.animId = requestAnimationFrame(st4_2Loop);
 }
@@ -5802,38 +5824,38 @@ function renderStation4_3() {
 }
 function st4_3Action(box) {
     st4_3State.activeBox = box;
-    st4_3State.angle = (Math.random() * Math.PI) - (Math.PI/2); // Start random
-    if(st4_3State.animId) cancelAnimationFrame(st4_3State.animId); st4_3Loop();
+    st4_3State.angle = (Math.random() * Math.PI) - (Math.PI / 2); // Start random
+    if (st4_3State.animId) cancelAnimationFrame(st4_3State.animId); st4_3Loop();
 }
 function st4_3Loop() {
-    const canvas = document.getElementById('canvas-st4-3'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st4-3'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const cx = 225, cy = 175;
 
     // Earth's Magnetic Field Indicator
     ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)'; ctx.lineWidth = 2;
-    for(let i=50; i<400; i+=50) {
+    for (let i = 50; i < 400; i += 50) {
         ctx.beginPath(); ctx.moveTo(i, 350); ctx.lineTo(i, 50); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(i-5, 60); ctx.lineTo(i, 50); ctx.lineTo(i+5, 60); ctx.stroke(); // Arrows UP
+        ctx.beginPath(); ctx.moveTo(i - 5, 60); ctx.lineTo(i, 50); ctx.lineTo(i + 5, 60); ctx.stroke(); // Arrows UP
     }
     ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px Arial'; ctx.fillText("Earth's Magnetic North", 150, 30);
 
     // Stand Top
-    ctx.fillStyle = '#475569'; ctx.fillRect(cx-50, 40, 100, 10);
+    ctx.fillStyle = '#475569'; ctx.fillRect(cx - 50, 40, 100, 10);
 
-    if(st4_3State.activeBox !== 'none') {
+    if (st4_3State.activeBox !== 'none') {
         // Physics: Box Q is Magnet (aligns 0 radians). P and R are random.
-        let targetAngle = st4_3State.angle; 
-        if(st4_3State.activeBox === 'Q') targetAngle = 0; // Aligns N-S
-        
+        let targetAngle = st4_3State.angle;
+        if (st4_3State.activeBox === 'Q') targetAngle = 0; // Aligns N-S
+
         st4_3State.angle += (targetAngle - st4_3State.angle) * 0.05; // Smooth rotate
 
         ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, 50); ctx.lineTo(cx, cy); ctx.stroke(); // String
 
         ctx.save(); ctx.translate(cx, cy); ctx.rotate(st4_3State.angle);
         ctx.fillStyle = '#64748b'; ctx.fillRect(-40, -15, 80, 30); // The Box
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Poppins'; ctx.textAlign='center'; ctx.fillText(st4_3State.activeBox, 0, 5);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Poppins'; ctx.textAlign = 'center'; ctx.fillText(st4_3State.activeBox, 0, 5);
         ctx.restore();
     } else {
         ctx.fillStyle = '#94a3b8'; ctx.font = 'italic 16px Poppins'; ctx.fillText("Select a box to suspend...", 140, 200);
@@ -5866,7 +5888,7 @@ function renderStation5_1() {
         </div>
     `;
     st5_1State.isClosed = false;
-    if(st5_1State.animId) cancelAnimationFrame(st5_1State.animId); st5_1Loop();
+    if (st5_1State.animId) cancelAnimationFrame(st5_1State.animId); st5_1Loop();
 }
 function st5_1Toggle() {
     st5_1State.isClosed = !st5_1State.isClosed;
@@ -5874,29 +5896,29 @@ function st5_1Toggle() {
     document.getElementById('btn-st5-1').style.background = st5_1State.isClosed ? "#64748b" : "#ef4444";
 }
 function st5_1Loop() {
-    const canvas = document.getElementById('canvas-st5-1'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st5-1'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Physics: I = E / (R + r). V = E - Ir.
     let I = st5_1State.isClosed ? st5_1State.E / (st5_1State.R + st5_1State.r) : 0;
     let V = st5_1State.E - (I * st5_1State.r);
 
-    document.getElementById('st5-1-v').innerText = (V + (Math.random()*0.02-0.01)).toFixed(2);
-    document.getElementById('st5-1-i').innerText = (I + (I>0?Math.random()*0.002-0.001:0)).toFixed(2);
+    document.getElementById('st5-1-v').innerText = (V + (Math.random() * 0.02 - 0.01)).toFixed(2);
+    document.getElementById('st5-1-i').innerText = (I + (I > 0 ? Math.random() * 0.002 - 0.001 : 0)).toFixed(2);
 
     // Circuit Layout
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(100, 200); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 200); ctx.stroke(); 
-    
+    ctx.beginPath(); ctx.moveTo(100, 200); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 200); ctx.stroke();
+
     // Battery
-    ctx.fillStyle = '#facc15'; ctx.fillRect(195, 85, 60, 30); ctx.fillStyle='#000'; ctx.font='12px Arial'; ctx.fillText('Cell', 210, 105);
-    
+    ctx.fillStyle = '#facc15'; ctx.fillRect(195, 85, 60, 30); ctx.fillStyle = '#000'; ctx.font = '12px Arial'; ctx.fillText('Cell', 210, 105);
+
     // Voltmeter across Battery
     ctx.strokeStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(180, 100); ctx.lineTo(180, 50); ctx.lineTo(270, 50); ctx.lineTo(270, 100); ctx.stroke();
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 50, 15, 0, Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText('V', 221, 55);
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 50, 15, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('V', 221, 55);
 
     // Ammeter
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(100, 150, 15, 0, Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText('A', 96, 155);
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(100, 150, 15, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('A', 96, 155);
 
     // Switch
     ctx.fillStyle = '#b45309'; ctx.fillRect(330, 200, 40, 15);
@@ -5904,11 +5926,11 @@ function st5_1Loop() {
 
     // Resistor
     ctx.strokeStyle = '#0f172a'; ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(350, 250); ctx.stroke();
-    ctx.fillStyle = '#d97706'; ctx.fillRect(195, 235, 60, 30); ctx.fillStyle='#fff'; ctx.fillText('10 Ω', 210, 255);
+    ctx.fillStyle = '#d97706'; ctx.fillRect(195, 235, 60, 30); ctx.fillStyle = '#fff'; ctx.fillText('10 Ω', 210, 255);
 
-    if(st5_1State.isClosed) {
+    if (st5_1State.isClosed) {
         ctx.fillStyle = '#ef4444'; let speed = I * 10; let pos = (performance.now() * speed) % 250;
-        ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI*2); ctx.fill(); // Flow
+        ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI * 2); ctx.fill(); // Flow
     }
 
     st5_1State.animId = requestAnimationFrame(st5_1Loop);
@@ -5942,35 +5964,35 @@ function renderStation5_2() {
 }
 function st5_2Tool(tool) {
     st5_2State.tool = tool;
-    if(tool==='balance') { st5_2State.disp = (st5_2State.trueM + (Math.random()*0.02-0.01)).toFixed(2); st5_2State.unit="g"; }
-    else if(tool==='vernier1') { st5_2State.disp = (st5_2State.trueD1 + (Math.random()*0.04-0.02)).toFixed(2); st5_2State.unit="cm"; }
-    else if(tool==='vernier2') { st5_2State.disp = (st5_2State.trueD2 + (Math.random()*0.04-0.02)).toFixed(2); st5_2State.unit="cm"; }
-    else { st5_2State.disp = "---"; st5_2State.unit=""; }
-    
+    if (tool === 'balance') { st5_2State.disp = (st5_2State.trueM + (Math.random() * 0.02 - 0.01)).toFixed(2); st5_2State.unit = "g"; }
+    else if (tool === 'vernier1') { st5_2State.disp = (st5_2State.trueD1 + (Math.random() * 0.04 - 0.02)).toFixed(2); st5_2State.unit = "cm"; }
+    else if (tool === 'vernier2') { st5_2State.disp = (st5_2State.trueD2 + (Math.random() * 0.04 - 0.02)).toFixed(2); st5_2State.unit = "cm"; }
+    else { st5_2State.disp = "---"; st5_2State.unit = ""; }
+
     document.getElementById('st5-2-lcd').innerText = st5_2State.disp;
     document.getElementById('st5-2-unit').innerText = st5_2State.unit;
-    if(st5_2State.animId) cancelAnimationFrame(st5_2State.animId); st5_2Loop();
+    if (st5_2State.animId) cancelAnimationFrame(st5_2State.animId); st5_2Loop();
 }
 function st5_2Loop() {
-    const canvas = document.getElementById('canvas-st5-2'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st5-2'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
     const cx = 225, cy = 175;
 
-    if(st5_2State.tool === 'idle') {
-        ctx.fillStyle = '#0f172a'; ctx.font = '16px Poppins'; ctx.textAlign='center'; ctx.fillText("Metal Torus (Ring)", cx, cy + 80);
+    if (st5_2State.tool === 'idle') {
+        ctx.fillStyle = '#0f172a'; ctx.font = '16px Poppins'; ctx.textAlign = 'center'; ctx.fillText("Metal Torus (Ring)", cx, cy + 80);
     }
 
     // Draw Tool
-    if(st5_2State.tool === 'balance') {
+    if (st5_2State.tool === 'balance') {
         ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cx - 80, cy + 30, 160, 40); ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 50, cy + 20, 100, 10);
-    } else if(st5_2State.tool.includes('vernier')) {
+    } else if (st5_2State.tool.includes('vernier')) {
         ctx.fillStyle = '#94a3b8'; ctx.fillRect(cx - 100, cy - 80, 250, 20); // Ruler
         let jawW = st5_2State.tool === 'vernier1' ? 40 : 60; // Inner vs Outer jaws
-        ctx.fillRect(cx - jawW/2 - 10, cy - 80, 10, 80); ctx.fillRect(cx + jawW/2, cy - 80, 10, 80);
+        ctx.fillRect(cx - jawW / 2 - 10, cy - 80, 10, 80); ctx.fillRect(cx + jawW / 2, cy - 80, 10, 80);
     }
 
     // Draw Torus
-    ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI*2); ctx.arc(cx, cy, 20, 0, Math.PI*2, true); 
+    ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2); ctx.arc(cx, cy, 20, 0, Math.PI * 2, true);
     ctx.fillStyle = '#facc15'; ctx.fill(); ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.stroke();
 
     st5_2State.animId = requestAnimationFrame(st5_2Loop);
@@ -6007,41 +6029,41 @@ function renderStation5_3() {
     `;
     st5_3Select();
 }
-function st5_3Select() { st5_3State.comp = document.getElementById('st5-3-comp').value; st5_3State.env = 'normal'; if(st5_3State.animId) cancelAnimationFrame(st5_3State.animId); st5_3Loop(); }
+function st5_3Select() { st5_3State.comp = document.getElementById('st5-3-comp').value; st5_3State.env = 'normal'; if (st5_3State.animId) cancelAnimationFrame(st5_3State.animId); st5_3Loop(); }
 function st5_3Env(env) { st5_3State.env = env; }
 function st5_3Loop() {
-    const canvas = document.getElementById('canvas-st5-3'); if(!canvas) return;
-    const ctx = canvas.getContext('2d'); ctx.clearRect(0,0, canvas.width, canvas.height);
+    const canvas = document.getElementById('canvas-st5-3'); if (!canvas) return;
+    const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     let R = Infinity;
     // Comp A = Resistor (100 ohms). Comp B = LDR (1000 dark, 50 light). Comp C = Thermistor (1000 cold, 50 hot).
-    if(st5_3State.comp === 'A') { R = 100; }
-    else if(st5_3State.comp === 'B') { R = st5_3State.env === 'light' ? 50 : 1000; }
-    else if(st5_3State.comp === 'C') { R = st5_3State.env === 'heat' ? 50 : 1000; }
+    if (st5_3State.comp === 'A') { R = 100; }
+    else if (st5_3State.comp === 'B') { R = st5_3State.env === 'light' ? 50 : 1000; }
+    else if (st5_3State.comp === 'C') { R = st5_3State.env === 'heat' ? 50 : 1000; }
 
     let targetI = st5_3State.comp !== 'none' ? (1.5 / R) * 1000 : 0; // mA
     st5_3State.current += (targetI - st5_3State.current) * 0.1;
-    document.getElementById('st5-3-lcd').innerText = (st5_3State.current + (st5_3State.current>1?Math.random()*0.4-0.2:0)).toFixed(2);
+    document.getElementById('st5-3-lcd').innerText = (st5_3State.current + (st5_3State.current > 1 ? Math.random() * 0.4 - 0.2 : 0)).toFixed(2);
 
     // Circuit
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke(); 
-    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle='#000'; ctx.font='12px Arial'; ctx.fillText('1.5 V', 85, 215); // Battery
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.fillText('mA', 215, 105); // Ammeter
+    ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(100, 100); ctx.lineTo(350, 100); ctx.lineTo(350, 250); ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.fillRect(70, 200, 60, 20); ctx.fillStyle = '#000'; ctx.font = '12px Arial'; ctx.fillText('1.5 V', 85, 215); // Battery
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(225, 100, 20, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('mA', 215, 105); // Ammeter
 
     // Component
-    if(st5_3State.comp !== 'none') {
+    if (st5_3State.comp !== 'none') {
         ctx.strokeStyle = '#3b82f6'; ctx.beginPath(); ctx.moveTo(100, 250); ctx.lineTo(180, 250); ctx.moveTo(350, 250); ctx.lineTo(270, 250); ctx.stroke();
-        ctx.fillStyle = '#475569'; ctx.fillRect(180, 230, 90, 40); ctx.fillStyle='#fff'; ctx.font='bold 20px Poppins'; ctx.fillText(st5_3State.comp, 218, 257);
-        
+        ctx.fillStyle = '#475569'; ctx.fillRect(180, 230, 90, 40); ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Poppins'; ctx.fillText(st5_3State.comp, 218, 257);
+
         // Environment visuals
-        if(st5_3State.env === 'light') { ctx.fillStyle='rgba(250, 204, 21, 0.4)'; ctx.beginPath(); ctx.arc(225, 250, 80, 0, Math.PI*2); ctx.fill(); }
-        if(st5_3State.env === 'heat') { ctx.fillStyle='rgba(239, 68, 68, 0.4)'; ctx.beginPath(); ctx.arc(225, 250, 80, 0, Math.PI*2); ctx.fill(); }
+        if (st5_3State.env === 'light') { ctx.fillStyle = 'rgba(250, 204, 21, 0.4)'; ctx.beginPath(); ctx.arc(225, 250, 80, 0, Math.PI * 2); ctx.fill(); }
+        if (st5_3State.env === 'heat') { ctx.fillStyle = 'rgba(239, 68, 68, 0.4)'; ctx.beginPath(); ctx.arc(225, 250, 80, 0, Math.PI * 2); ctx.fill(); }
 
         // Flow
-        if(st5_3State.current > 1) {
-            ctx.fillStyle = '#ef4444'; let pos = (performance.now() * (st5_3State.current/5)) % 250;
-            ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI*2); ctx.fill();
+        if (st5_3State.current > 1) {
+            ctx.fillStyle = '#ef4444'; let pos = (performance.now() * (st5_3State.current / 5)) % 250;
+            ctx.beginPath(); ctx.arc(100 + pos, 100, 4, 0, Math.PI * 2); ctx.fill();
         }
     }
 

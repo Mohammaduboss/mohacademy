@@ -11,10 +11,10 @@ let globalExperimentBlueprint = null;
 // STATE MANAGEMENT MATRIX
 // ==========================================
 let titrationState = {
-    buretVol: 0.00,       
-    flaskVol: 25.0,       
-    flowRate: 0,          
-    endpointVol: 24.50,   
+    buretVol: 0.00,
+    flaskVol: 25.0,
+    flowRate: 0,
+    endpointVol: 24.50,
     isFlowing: false,
     animId: null,
     lastTick: 0,
@@ -99,8 +99,8 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(255, 215, 0, ",  
-                flaskColorEnd: "rgba(255, 69, 0, "      
+                flaskColorStart: "rgba(255, 215, 0, ",
+                flaskColorEnd: "rgba(255, 69, 0, "
             },
             tableStructure: {
                 headers: ["Burette Readings (cm³)", "Approximate", "Accurate I", "Accurate II"],
@@ -134,8 +134,8 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(255, 215, 0, ", 
-                flaskColorEnd: "rgba(255, 69, 0, "     
+                flaskColorStart: "rgba(255, 215, 0, ",
+                flaskColorEnd: "rgba(255, 69, 0, "
             },
             tableStructure: {
                 headers: ["Burette Readings (cm³)", "Approximate", "Accurate I", "Accurate II"],
@@ -159,7 +159,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_3", label: "3) Calculate the concentration of the NaOH solution" }
             ]
         };
-        } else if (code === 'ABT:06') {
+    } else if (code === 'ABT:06') {
         return {
             title: "ABT. 6: Standardization of HCl using Borax & Determination of NaOH/Na₂CO₃ Mixture",
             instructions: [
@@ -204,7 +204,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_c_ii", label: "c) ii) Determine concentration in g dm⁻³ of Na₂CO₃(aq) in solution Y" }
             ]
         };
-        } else if (code === 'ABT:07') {
+    } else if (code === 'ABT:07') {
         return {
             title: "ABT. 7: Determination of the Dissociation Constant of KHSO₄ and Ethanoic Acid",
             instructions: [
@@ -249,7 +249,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_3iii", label: "3) iii) Compare Ka₁ with Ka₂ to determine which is a strong acid." }
             ]
         };
-        } else if (code === 'ABT:08') {
+    } else if (code === 'ABT:08') {
         return {
             title: "ABT. 8: Standardization of NaOH using Oxalic Acid and Determination of Basicity",
             instructions: [
@@ -284,7 +284,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_3", label: "3) The acid B ionizes in water as follows: HₙA ⇌ nH⁺ + Aⁿ⁻. Calculate the basicity (n) of the acid, given its RMM is 126.1." }
             ]
         };
-        } else if (code === 'ABT:09') {
+    } else if (code === 'ABT:09') {
         return {
             title: "ABT. 9: Standardization of Acid & Determination of pH of Mixtures",
             instructions: [
@@ -323,7 +323,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_c_ii", label: "c) ii) Determine volume of solution A required to neutralize 10 cm³ of solution B:" }
             ]
         };
-        } else if (code === 'ABT:10') {
+    } else if (code === 'ABT:10') {
         return {
             title: "ABT. 10: Standardization of NaOH & Determination of RMM of a Dibasic Acid",
             instructions: [
@@ -362,7 +362,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_2b", label: "2b) Hence determine the molecular mass of solid C:" }
             ]
         };
-        } else if (code === 'RT:01') {
+    } else if (code === 'RT:01') {
         return {
             title: "RT. 1: Standardisation of Potassium Permanganate by Sodium Oxalate",
             instructions: [
@@ -372,7 +372,7 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(240, 248, 255, ", 
+                flaskColorStart: "rgba(240, 248, 255, ",
                 flaskColorEnd: "rgba(255, 182, 193, ",
                 preLabBriefing: "Welcome to Redox Titrations! You will be standardizing KMnO₄. The technician has provided the initial weighing data for your standard Sodium Oxalate solution.<br><br><b>Weighing Data:</b><br>&bull; Mass of weighing bottle + Oxalate: <b>12.70 g</b><br>&bull; Mass of weighing bottle alone: <b>11.00 g</b><br><br>Record this in Table 1, calculate the exact mass, and begin your titration."
             },
@@ -405,7 +405,7 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(240, 248, 255, ", 
+                flaskColorStart: "rgba(240, 248, 255, ",
                 flaskColorEnd: "rgba(143, 188, 143, ",
                 preLabBriefing: "Welcome! For this experiment, Potassium Dichromate (K₂Cr₂O₇) acts as your oxidizing agent. Here is the weighing data for your standard solution:<br><br><b>Weighing Data:</b><br>&bull; Mass of weighing bottle + K₂Cr₂O₇: <b>10.80 g</b><br>&bull; Mass of empty bottle: <b>10.00 g</b><br><br>Record this in Table 1 and proceed to find the concentration of the Iron (II) salt."
             },
@@ -507,7 +507,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_d", label: "d) Calculate the percentage of Fe²⁺ in the Iron (II) salt:" }
             ]
         };
-        } else if (code === 'RT:05') {
+    } else if (code === 'RT:05') {
         return {
             title: "RT. 5: Standardisation of Sodium Thiosulphate using Dichromate",
             instructions: [
@@ -519,7 +519,7 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(0, 0, 139, ", 
+                flaskColorStart: "rgba(0, 0, 139, ",
                 flaskColorEnd: "rgba(143, 188, 143, ",
                 preLabBriefing: "Welcome to Iodometric Titrations! The standard K₂CrO₄ and KI solutions are prepped. <br><br><b>Color Guide:</b> The iodine generated will turn the flask dark brown. As you titrate with thiosulphate, it will fade to pale yellow. In a real lab, you add starch here to turn it dark blue-black. <br><br>For this simulation, the flask will start <b>Dark Blue</b> and you must titrate until it perfectly clears to the <b>Pale Green</b> of the Cr³⁺ ions."
             },
@@ -586,7 +586,7 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(0, 0, 139, ", 
+                flaskColorStart: "rgba(0, 0, 139, ",
                 flaskColorEnd: "rgba(255, 245, 238, ",
                 preLabBriefing: "Welcome! Today you will determine the amount of copper in Copper (II) sulphate using iodometry. The standard 0.1M Sodium thiosulphate is already prepared in the burette. <br><br><b>Color Guide:</b> The reaction between Cu²⁺ and I⁻ produces iodine and a milky white precipitate of CuI. The endpoint is reached when the dark blue starch-iodine complex completely disappears, leaving only the milky white precipitate behind."
             },
@@ -688,7 +688,7 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(0, 0, 139, ", 
+                flaskColorStart: "rgba(0, 0, 139, ",
                 flaskColorEnd: "rgba(255, 255, 255, ",
                 preLabBriefing: "Welcome to the final Redox experiment! You are determining the concentration of a sodium sulphite solution using a back-titration method with Potassium Iodate. <br><br><b>Weighing Data:</b><br>&bull; Mass of weighing bottle + KIO₃: <b>11.05 g</b><br>&bull; Mass of weighing bottle alone: <b>10.00 g</b><br><br>Record this in Table I and proceed with the titration in Table II."
             },
@@ -710,7 +710,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_3", label: "3) Calculate the concentration of the thiosulphate solution." }
             ]
         };
-        } else if (code === 'PT:01') {
+    } else if (code === 'PT:01') {
         return {
             title: "PT. 1: Standardization of Silver Nitrate using Potassium Chloride",
             instructions: [
@@ -720,8 +720,8 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(255, 255, 0, ",  
-                flaskColorEnd: "rgba(165, 42, 42, ",     
+                flaskColorStart: "rgba(255, 255, 0, ",
+                flaskColorEnd: "rgba(165, 42, 42, ",
                 preLabBriefing: "Welcome to Precipitation Titrations! For this Mohr's method titration, you will standardize silver nitrate using a known chloride solution.<br><br><b>Weighing Data:</b><br>&bull; Mass of bottle + KCl: <b>11.75 g</b><br>&bull; Mass of bottle alone: <b>10.00 g</b><br><br><b>Color Guide:</b> The chromate indicator starts <b>Yellow</b>. At the endpoint, excess silver ions form a <b>Reddish-Brown</b> precipitate of silver chromate. Watch closely!"
             },
             tableStructure: {
@@ -751,8 +751,8 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(255, 255, 0, ",  
-                flaskColorEnd: "rgba(165, 42, 42, ",     
+                flaskColorStart: "rgba(255, 255, 0, ",
+                flaskColorEnd: "rgba(165, 42, 42, ",
                 preLabBriefing: "Welcome! Today you are determining the concentration of an unknown HCl solution. The standard 0.1 M AgNO₃ is prepared in the burette. <br><br><b>Notice:</b> You must add 1 g of CaCO₃ to the flask. This neutralizes the acid so the chromate indicator isn't destroyed, leaving the chloride ions unaffected.<br><br><b>Color Guide:</b> Watch for the yellow chromate to develop a permanent <b>Reddish Tinge</b>."
             },
             tableStructure: {
@@ -810,8 +810,8 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_titration",
-                flaskColorStart: "rgba(220, 20, 60, ",  
-                flaskColorEnd: "rgba(0, 0, 255, ",       
+                flaskColorStart: "rgba(220, 20, 60, ",
+                flaskColorEnd: "rgba(0, 0, 255, ",
                 preLabBriefing: "Welcome! You are standardizing a Magnesium Sulphate solution using 0.05 M EDTA. <br><br><b>Color Guide:</b> You will use Eriochrome Black-T (EBT) indicator in a pH 10 ammonia buffer. The magnesium-EBT complex starts <b>Wine Red</b>. Titrate with EDTA until the indicator is completely displaced and the solution turns a clear <b>Blue</b>."
             },
             tableStructure: {
@@ -829,7 +829,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_3", label: "3) The EDTA reacting is in the form EDTA⁴⁻. Write down the formula of magnesium-EDTA complex." }
             ]
         };
-        } else if (code === 'EN:01') {
+    } else if (code === 'EN:01') {
         return {
             title: "EN. 1: Determine the Enthalpy Change of Sodium Carbonate & HCl",
             instructions: [
@@ -859,7 +859,7 @@ function getFallbackBlueprint(code) {
                 { id: "delta_h", label: "b) Calculate the enthalpy change (ΔH) using: ΔH = (-13.4 x ΔT) / mass of carbonate:" }
             ]
         };
-        } else if (code === 'EN:02') {
+    } else if (code === 'EN:02') {
         return {
             title: "EN. 2: Enthalpy Change of Neutralization (Continuous Variation)",
             instructions: [
@@ -890,7 +890,7 @@ function getFallbackBlueprint(code) {
                 { id: "enthalpy", label: "c) Calculate the enthalpy change (KJmol⁻¹) of neutralization (Heat capacity = 4.18 J/K, Total Vol = 40 cm³):" }
             ]
         };
-        } else if (code === 'EN:03') {
+    } else if (code === 'EN:03') {
         return {
             title: "EN. 3: Determination of the Enthalpy of Solution of an Organic Compound",
             instructions: [
@@ -923,7 +923,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_dh", label: "c) ii) Calculate the enthalpy of solution (ΔH = -gradient x 2.3R, where R = 8.31 Jmol⁻¹K⁻¹):" }
             ]
         };
-        } else if (code === 'EN:04') {
+    } else if (code === 'EN:04') {
         return {
             title: "EN. 4: Determination of the Enthalpy of Solution of Sodium Thiosulphate Pentahydrate",
             instructions: [
@@ -934,9 +934,9 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_hybrid_en4",
-                isEndothermic: true, 
-                flaskColorStart: "rgba(139, 69, 19, ", 
-                flaskColorEnd: "rgba(0, 128, 128, ",   
+                isEndothermic: true,
+                flaskColorStart: "rgba(139, 69, 19, ",
+                flaskColorEnd: "rgba(0, 128, 128, ",
                 preLabBriefing: "Welcome to the Hybrid Lab! This experiment is broken into two physical stations.<br><br><b>Station 1 (Calorimetry):</b> You will dissolve Solid C in water. This is an endothermic reaction, so the temperature will DROP.<br><br><b>Station 2 (Titration):</b> You will use your dissolved Solid C (Thiosulphate) to titrate Iodine generated by Dichromate. The flask starts dark brown, fades to pale yellow, and upon adding starch, will turn dark blue before ending at a <b>Bluish-Green</b> endpoint.<br><br><b>Weighing Data:</b><br>&bull; Mass of bottle + Solid C: <b>16.15 g</b><br>&bull; Mass of bottle alone: <b>10.00 g</b><br><br><b>Notice:</b> You must fill out both Table 2 (Calorimetry) and Table 3 (Titration) below."
             },
             tableStructure: [
@@ -965,7 +965,7 @@ function getFallbackBlueprint(code) {
                 { id: "molarity_d", label: "2. Calculate the molarity of solution D using your titration data:" }
             ]
         };
-        } else if (code === 'EN:05') {
+    } else if (code === 'EN:05') {
         return {
             title: "EN. 5: Determination of the Enthalpy of Reaction between Zinc Powder and Aqueous Copper (II) Sulphate",
             instructions: [
@@ -995,7 +995,7 @@ function getFallbackBlueprint(code) {
                 { id: "rxn_eq", label: "3. Write the equation of the reaction of the metal with solution M:" }
             ]
         };
-        } else if (code === 'EN:06') {
+    } else if (code === 'EN:06') {
         return {
             title: "EN. 6: Determination of Enthalpy of Hydration of Copper (II) Sulphate (Hess's Law)",
             instructions: [
@@ -1031,7 +1031,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_5", label: "5. State the sources of error in this experiment:" }
             ]
         };
-        } else if (code === 'EN:07') {
+    } else if (code === 'EN:07') {
         return {
             title: "EN. 7: Standardization of NaOH and Enthalpy Change of Neutralization",
             instructions: [
@@ -1042,8 +1042,8 @@ function getFallbackBlueprint(code) {
             ],
             simulationSettings: {
                 engineType: "chem_hybrid_en7",
-                flaskColorStart: "rgba(240, 248, 255, ", 
-                flaskColorEnd: "rgba(255, 20, 147, ",   
+                flaskColorStart: "rgba(240, 248, 255, ",
+                flaskColorEnd: "rgba(255, 20, 147, ",
                 seriesOptions: [
                     { label: "1", volA: "45 cm³ NaOH", volB: "5 cm³ HCl" },
                     { label: "2", volA: "35 cm³ NaOH", volB: "15 cm³ HCl" },
@@ -1074,7 +1074,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_enthalpy", label: "Calculate the enthalpy change of neutralization for hydrochloric acid and sodium hydroxide:" }
             ]
         };
-        } else if (code === 'CK:01') {
+    } else if (code === 'CK:01') {
         return {
             title: "CK. 1: Effect of Temperature on the Rate of Reaction (KMnO₄ & Oxalic Acid)",
             instructions: [
@@ -1107,7 +1107,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_4", label: "4) Estimate the activation energy of the reaction using the following expression: log(t₁/t₂) = Ea/R(1/T₁ - 1/T₂) Considering 40°C and 50°C (R = 8.31 JK⁻¹mol⁻¹):" }
             ]
         };
-        } else if (code === 'CK:02') {
+    } else if (code === 'CK:02') {
         return {
             title: "CK. 2: Kinetics of Reaction Between Dilute HCl and Hydrated Sodium Thiosulphate",
             instructions: [
@@ -1139,7 +1139,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_5", label: "5. Estimate the time the reaction would take for a mixture containing: Sol A 50 cm³, Sol B 40 cm³, and distilled water 10 cm³:" }
             ]
         };
-        } else if (code === 'CK:03') {
+    } else if (code === 'CK:03') {
         return {
             title: "CK. 3: Reaction Between Sulphite Ions, Hydrogen Ions and Iodate Ions",
             instructions: [
@@ -1173,7 +1173,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_4", label: "4. If the rate doubles for every 10°C rise, what would be the reaction time for experiment 4 if carried out at 20°C above the current temperature?" }
             ]
         };
-        } else if (code === 'CK:04') {
+    } else if (code === 'CK:04') {
         return {
             title: "CK. 4: Determination of the Order of Reaction Between Peroxodisulphate and Iodide",
             instructions: [
@@ -1202,7 +1202,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_3", label: "3) If the rate doubles for each 10°C rise, calculate the reaction time for experiment 3 at a temperature 20°C above your reaction temperature:" }
             ]
         };
-        } else if (code === 'CK:05') {
+    } else if (code === 'CK:05') {
         return {
             title: "CK. 5: Determination of the Order of a Reaction Between Iodine and Acetone",
             instructions: [
@@ -1266,7 +1266,7 @@ function getFallbackBlueprint(code) {
                 { id: "calc_3", label: "3) Briefly explain how temperature affects the reaction you have just carried out (in terms of collision theory):" }
             ]
         };
-        } else if (code === 'QA:01') {
+    } else if (code === 'QA:01') {
         return {
             title: "QA. 1: Practical Exercise (Test for Cations) - Salts A, B, C, D",
             instructions: [
@@ -1302,7 +1302,7 @@ function getFallbackBlueprint(code) {
                 { id: "final_d", label: "Final Conclusion: What is the Cation in Salt D?" }
             ]
         };
-        } else if (code === 'QA:02') {
+    } else if (code === 'QA:02') {
         return {
             title: "QA. 2: Identification of Inorganic Salts (Exercise 1) - Salts A, B, C",
             instructions: [
@@ -1357,7 +1357,7 @@ function getFallbackBlueprint(code) {
                 { id: "id_c", label: "Suggest the identity of Salt C:" }
             ]
         };
-        } else if (code === 'QA:03') {
+    } else if (code === 'QA:03') {
         return {
             title: "QA. 3: Identification of Inorganic Salts (Exercise 2) - Salts D, E, F",
             instructions: [
@@ -1416,7 +1416,7 @@ function getFallbackBlueprint(code) {
                 { id: "id_f_final", label: "Final Oxidation State (After Zinc reduces it):" }
             ]
         };
-        } else if (code === 'QA:04') {
+    } else if (code === 'QA:04') {
         return {
             title: "QA. 4: Identification of Inorganic Salts (Exercise 3) - Salts G, H, I, J",
             instructions: [
@@ -1468,7 +1468,7 @@ function getFallbackBlueprint(code) {
                 { id: "id_i_final", label: "Final Oxidation State (in test c(iv)):" }
             ]
         };
-        } else if (code === 'QA:05') {
+    } else if (code === 'QA:05') {
         return {
             title: "QA. 5: Identification of Inorganic Salts (Exercise 4) - Salts K, L, M",
             instructions: [
@@ -1560,7 +1560,7 @@ function getFallbackBlueprint(code) {
                 { id: "id_p", label: "Identify the Salt, Anion, and Cation in P:" }
             ]
         };
-        } else if (code === 'QA:07') {
+    } else if (code === 'QA:07') {
         return {
             title: "QA. 7: Organic Compounds (Exercise 1) - Alcohols Q, R, S",
             instructions: [
@@ -1619,7 +1619,7 @@ function getFallbackBlueprint(code) {
                 { id: "distinguish", label: "2) State a reagent useful in distinguishing chemically between Q, R, and S (Note: Manual typo says P, Q, R):" }
             ]
         };
-        } else if (code === 'QA:08') {
+    } else if (code === 'QA:08') {
         return {
             title: "QA. 8: Organic Compounds (Exercise 2) - Aldehydes & Ketones T, U, V",
             instructions: [
@@ -1677,7 +1677,7 @@ function getFallbackBlueprint(code) {
                 { id: "feat_v", label: "3. Comment on the features of V:" }
             ]
         };
-        } else if (code === 'QA:08_EX3') {
+    } else if (code === 'QA:08_EX3') {
         return {
             title: "QA. 9: Organic Compounds (Exercise 3) - Solids W, X, Y",
             instructions: [
@@ -1732,7 +1732,7 @@ function getFallbackBlueprint(code) {
                 { id: "id_aliph", label: "Identify the salt of carboxylic acid which is (ii) Aliphatic:" }
             ]
         };
-        } else if (code === 'QA:09') {
+    } else if (code === 'QA:09') {
         return {
             title: "QA. 9: Organic Compounds (Exercise 4) - Compounds AA, BB, CC",
             instructions: [
@@ -1832,9 +1832,9 @@ function getFallbackBlueprint(code) {
                 { id: "id_kk_ll", label: "2) Suggest an identity for KK and LL." }
             ]
         };
-    
+
     }
-    
+
     // Default fallback is ABT:01
     return {
         title: "ABT. 1: Standardisation of dilute HCl acid using 0.1M NaOH solution",
@@ -1847,15 +1847,15 @@ function getFallbackBlueprint(code) {
         ],
         simulationSettings: {
             engineType: "chem_titration",
-            flaskColorStart: "rgba(255, 20, 147, ", 
-            flaskColorEnd: "rgba(200, 215, 230, "   
+            flaskColorStart: "rgba(255, 20, 147, ",
+            flaskColorEnd: "rgba(200, 215, 230, "
         },
         tableStructure: {
             headers: ["Burette readings/cm³", "Approximate", "Accurate I", "Accurate II"],
             rows: [
-              { label: "2nd burette reading", keys: ["rough_f", "acc1_f", "acc2_f"] },
-              { label: "1st burette reading", keys: ["rough_i", "acc1_i", "acc2_i"] },
-              { label: "Titre/cm³", keys: ["rough_t", "acc1_t", "acc2_t"] }
+                { label: "2nd burette reading", keys: ["rough_f", "acc1_f", "acc2_f"] },
+                { label: "1st burette reading", keys: ["rough_i", "acc1_i", "acc2_i"] },
+                { label: "Titre/cm³", keys: ["rough_t", "acc1_t", "acc2_t"] }
             ]
         },
         calculationsBlock: [
@@ -1865,31 +1865,31 @@ function getFallbackBlueprint(code) {
             { id: "calc_c", label: "c) Calculate the concentration of the dilute HCl acid in gdm⁻³." }
         ]
     };
-    
+
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const id = urlParams.get('id');
-    
+
     if (id) {
         loadLabBlueprint(id);
     } else {
         console.warn("No ID provided. Loading default ABT:01 blueprint.");
         globalExperimentBlueprint = getFallbackBlueprint('ABT:01');
-        setTimeout(setupLabWorkspace, 100); 
+        setTimeout(setupLabWorkspace, 100);
     }
 });
 
 async function loadLabBlueprint(code) {
     try {
         const res = await fetch(`/api/labs/${code}`);
-        
+
         if (!res.ok) throw new Error("Experiment not found in database.");
-        
+
         let data = await res.json();
         const fallback = getFallbackBlueprint(code);
-        
+
         // Check if database data is incomplete. If it is, patch it with the local router.
         if (!data.tableStructure || Object.keys(data.tableStructure).length === 0) {
             data.tableStructure = fallback.tableStructure;
@@ -1900,7 +1900,7 @@ async function loadLabBlueprint(code) {
         if (!data.simulationSettings || !data.simulationSettings.flaskColorStart) {
             data.simulationSettings = { ...fallback.simulationSettings, ...data.simulationSettings };
         }
-        
+
         globalExperimentBlueprint = data;
         setupLabWorkspace();
 
@@ -1914,11 +1914,11 @@ async function loadLabBlueprint(code) {
 function setupLabWorkspace() {
     const manualBox = document.getElementById('dynamic-instructions-container');
     manualBox.innerHTML = `<h3>${globalExperimentBlueprint.title}</h3>`;
-    
+
     globalExperimentBlueprint.instructions.forEach((step, idx) => {
         manualBox.innerHTML += `
             <div style="display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;">
-                <span style="background:#2ecc71; color:#0f172a; font-weight:800; padding:2px 8px; border-radius:4px; font-size:0.85rem; flex-shrink:0;">${idx+1}</span>
+                <span style="background:#2ecc71; color:#0f172a; font-weight:800; padding:2px 8px; border-radius:4px; font-size:0.85rem; flex-shrink:0;">${idx + 1}</span>
                 <p style="margin:0; color:#cbd5e1; font-size:0.9rem; line-height:1.5;">${step}</p>
             </div>
         `;
@@ -1929,36 +1929,36 @@ function setupLabWorkspace() {
     // 1. TITRATION ROUTE
     if (engine && engine.startsWith('chem_titration')) {
         buildDynamicReportUI(globalExperimentBlueprint);
-        titrationState.endpointVol = 23.50 + (Math.random() * 2.00); 
+        titrationState.endpointVol = 23.50 + (Math.random() * 2.00);
         renderTitrationWorkspace();
-        
+
         if (globalExperimentBlueprint.simulationSettings.preLabBriefing) {
             showPreLabBriefing('#2ecc71');
         }
-    } 
+    }
     // 2. THERMOCHEMISTRY ROUTE
     else if (engine && engine.startsWith('chem_thermo')) {
         buildDynamicReportUI(globalExperimentBlueprint);
-        
+
         if (engine === 'chem_thermo_series') {
             renderThermoSeriesWorkspace();
         } else if (engine === 'chem_thermo_crystallization') {
-            renderThermoCrystWorkspace(); 
+            renderThermoCrystWorkspace();
         } else if (engine === 'chem_thermo_hess') {
             renderThermoHessWorkspace(); // NEW ROUTE FOR EN. 6
         } else {
             renderThermoWorkspace();
         }
-        
+
         if (globalExperimentBlueprint.simulationSettings.preLabBriefing) {
             showPreLabBriefing('#e28743');
         }
-    } 
+    }
     // 3. HYBRID ROUTE (EN. 4)
     else if (engine === 'chem_hybrid_en4') {
         buildDynamicReportUI(globalExperimentBlueprint);
-        renderHybridEN4Workspace(); 
-        
+        renderHybridEN4Workspace();
+
         if (globalExperimentBlueprint.simulationSettings.preLabBriefing) {
             showPreLabBriefing('#8e44ad');
         }
@@ -1966,7 +1966,7 @@ function setupLabWorkspace() {
     else if (engine && engine.startsWith('chem_hybrid_en7')) {
         buildDynamicReportUI(globalExperimentBlueprint);
         renderHybridEN7Workspace(); // Custom toggle UI
-        
+
         if (globalExperimentBlueprint.simulationSettings.preLabBriefing) {
             const overlay = document.createElement('div');
             overlay.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.9); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(5px);";
@@ -1981,11 +1981,11 @@ function setupLabWorkspace() {
             `;
             document.body.appendChild(overlay);
         }
-    }   
+    }
     // 4. KINETICS ROUTE (Rates of Reaction)
     else if (engine && engine.startsWith('chem_kinetics')) {
         buildDynamicReportUI(globalExperimentBlueprint);
-        
+
         if (engine === 'chem_kinetics_ck1') {
             renderKineticsCK1Workspace();
         } else if (engine === 'chem_kinetics_ck2') {
@@ -1999,7 +1999,7 @@ function setupLabWorkspace() {
         } else if (engine === 'chem_kinetics_ck6') {
             renderKineticsCK6Workspace(); // NEW ROUTE: Dissolving Magnesium
         }
-        
+
         if (globalExperimentBlueprint.simulationSettings.preLabBriefing) {
             const overlay = document.createElement('div');
             overlay.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.9); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(5px);";
@@ -2014,17 +2014,17 @@ function setupLabWorkspace() {
             `;
             document.body.appendChild(overlay);
         }
-    }     
+    }
     // 5. QUALITATIVE ANALYSIS ROUTE (Test Tubes & Reagents)
     else if (engine && engine.startsWith('chem_qualitative')) {
         buildDynamicReportUI(globalExperimentBlueprint);
-        
+
         if (engine === 'chem_qualitative_advanced') {
             renderQualitativeAdvancedWorkspace(); // NEW ROUTE
         } else {
             renderQualitativeWorkspace();
         }
-        
+
         if (globalExperimentBlueprint.simulationSettings.preLabBriefing) {
             const overlay = document.createElement('div');
             overlay.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.9); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(5px);";
@@ -2086,7 +2086,7 @@ function buildDynamicReportUI(blueprint) {
         if (table && table.rows) {
             html += `<div style="width: 100%; overflow-x: auto; background: #0f172a; border-radius: 8px; border: 1px solid #334155; margin-bottom: 20px;">
                         <table style="width: 100%; min-width: 600px; border-collapse: collapse; font-family: 'Lato', sans-serif;">`;
-            
+
             if (table.title) {
                 html += `<thead><tr><th colspan="100%" style="background: #1e293b; color: #eebf4d; padding: 10px; text-align: center; border-bottom: 2px solid #334155; font-family: 'Poppins'; font-size: 0.95rem;">${table.title}</th></tr></thead>`;
             }
@@ -2146,7 +2146,7 @@ function buildDynamicReportUI(blueprint) {
 function renderTitrationWorkspace() {
     let phaseSelectorHTML = '';
     const settings = globalExperimentBlueprint.simulationSettings;
-    
+
     // Check if this experiment has multiple phases
     if (settings && settings.phases) {
         let options = settings.phases.map((p, i) => `<option value="${i}">${p.name}</option>`).join('');
@@ -2185,25 +2185,25 @@ function renderTitrationWorkspace() {
             </div>
         </div>
     `;
-    
+
     titrationLoop();
 }
 
-window.changeIndicatorPhase = function() {
+window.changeIndicatorPhase = function () {
     let el = document.getElementById('indicator-selector');
-    if(el) {
+    if (el) {
         titrationState.currentPhaseIndex = parseInt(el.value);
-        window.resetTitrationFlask(); 
+        window.resetTitrationFlask();
     }
 };
 
-window.setTitrationSpeed = function(speed) {
+window.setTitrationSpeed = function (speed) {
     if (speed === 'fast') {
-        titrationState.isFlowing = true; titrationState.flowRate = 1.5; 
+        titrationState.isFlowing = true; titrationState.flowRate = 1.5;
         document.getElementById('btn-flow-fast').style.background = '#3b82f6';
         document.getElementById('btn-flow-slow').style.background = '#475569';
     } else if (speed === 'drop') {
-        titrationState.isFlowing = true; titrationState.flowRate = 0.15; 
+        titrationState.isFlowing = true; titrationState.flowRate = 0.15;
         document.getElementById('btn-flow-fast').style.background = '#475569';
         document.getElementById('btn-flow-slow').style.background = '#3b82f6';
     } else {
@@ -2214,17 +2214,17 @@ window.setTitrationSpeed = function(speed) {
     titrationState.lastTick = performance.now();
 };
 
-window.resetTitrationFlask = function() {
+window.resetTitrationFlask = function () {
     window.setTitrationSpeed('stop');
     titrationState.buretVol = 0.00;
     titrationState.flaskVol = 25.0;
-    titrationState.endpointVol = 23.50 + (Math.random() * 2.00); 
+    titrationState.endpointVol = 23.50 + (Math.random() * 2.00);
 };
 
 function getFlaskColor(addedVolume) {
     const settings = globalExperimentBlueprint.simulationSettings;
-    let startRGB = "rgba(255, 20, 147, "; 
-    let endRGB = "rgba(200, 215, 230, ";    
+    let startRGB = "rgba(255, 20, 147, ";
+    let endRGB = "rgba(200, 215, 230, ";
 
     // Read colors dynamically based on current phase
     if (settings && settings.phases && settings.phases.length > titrationState.currentPhaseIndex) {
@@ -2238,12 +2238,12 @@ function getFlaskColor(addedVolume) {
     let diff = titrationState.endpointVol - addedVolume;
 
     if (diff > 0.5) {
-        return startRGB + "0.4)"; 
+        return startRGB + "0.4)";
     } else if (diff > 0 && diff <= 0.5) {
-        let alpha = 0.4 * (diff / 0.5); 
+        let alpha = 0.4 * (diff / 0.5);
         return startRGB + alpha + ")";
     } else {
-        return endRGB + "0.15)"; 
+        return endRGB + "0.15)";
     }
 }
 
@@ -2251,7 +2251,7 @@ function titrationLoop() {
     const canvas = document.getElementById('canvas-titration');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (titrationState.isFlowing && titrationState.buretVol < 50.0) {
         const now = performance.now();
@@ -2259,7 +2259,7 @@ function titrationLoop() {
         titrationState.buretVol += (titrationState.flowRate * dt);
         titrationState.flaskVol += (titrationState.flowRate * dt);
         titrationState.lastTick = now;
-        
+
         if (titrationState.buretVol >= 50.0) {
             titrationState.buretVol = 50.0;
             window.setTitrationSpeed('stop');
@@ -2268,19 +2268,19 @@ function titrationLoop() {
 
     document.getElementById('buret-lcd').innerText = titrationState.buretVol.toFixed(2);
 
-    const cx = 150; 
+    const cx = 150;
 
     // --- 1. DRAW STAND & CLAMP ---
-    let standGrad = ctx.createLinearGradient(cx-80, 0, cx-60, 0);
+    let standGrad = ctx.createLinearGradient(cx - 80, 0, cx - 60, 0);
     standGrad.addColorStop(0, '#334155'); standGrad.addColorStop(0.5, '#94a3b8'); standGrad.addColorStop(1, '#1e293b');
-    ctx.fillStyle = standGrad; ctx.fillRect(cx-75, 20, 12, 380); 
+    ctx.fillStyle = standGrad; ctx.fillRect(cx - 75, 20, 12, 380);
 
     let baseGrad = ctx.createLinearGradient(0, 390, 0, 410);
     baseGrad.addColorStop(0, '#475569'); baseGrad.addColorStop(1, '#0f172a');
-    ctx.fillStyle = baseGrad; ctx.fillRect(cx-100, 390, 160, 15);  
+    ctx.fillStyle = baseGrad; ctx.fillRect(cx - 100, 390, 160, 15);
 
-    ctx.fillStyle = '#64748b'; ctx.fillRect(cx-65, 140, 50, 12);  
-    ctx.beginPath(); ctx.arc(cx-15, 146, 8, 0, Math.PI*2); ctx.fillStyle='#1e293b'; ctx.fill(); 
+    ctx.fillStyle = '#64748b'; ctx.fillRect(cx - 65, 140, 50, 12);
+    ctx.beginPath(); ctx.arc(cx - 15, 146, 8, 0, Math.PI * 2); ctx.fillStyle = '#1e293b'; ctx.fill();
 
     // --- DETERMINE DYNAMIC BURETTE COLOR ---
     let bColor = "186, 230, 253"; // Default pale blue for clear liquids
@@ -2300,55 +2300,55 @@ function titrationLoop() {
     const buretFluidY = buretTop + (titrationState.buretVol * pxPerCm3);
 
     ctx.fillStyle = 'rgba(241, 245, 249, 0.5)';
-    ctx.fillRect(cx-12, buretTop, 24, 240);
+    ctx.fillRect(cx - 12, buretTop, 24, 240);
 
     ctx.fillStyle = `rgba(${bColor}, 0.7)`; // Dynamic burette fluid color
-    ctx.fillRect(cx-11, buretFluidY, 22, buretBottom - buretFluidY);
-    
-    ctx.beginPath(); ctx.ellipse(cx, buretFluidY, 11, 3, 0, 0, Math.PI*2);
-    ctx.fillStyle = `rgba(${bColor}, 0.9)`; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillRect(cx - 11, buretFluidY, 22, buretBottom - buretFluidY);
+
+    ctx.beginPath(); ctx.ellipse(cx, buretFluidY, 11, 3, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${bColor}, 0.9)`; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 1; ctx.stroke();
 
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cx-12, buretTop); ctx.lineTo(cx-12, buretBottom); ctx.lineTo(cx-3, buretBottom+20); ctx.lineTo(cx-3, buretBottom+40); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx+12, buretTop); ctx.lineTo(cx+12, buretBottom); ctx.lineTo(cx+3, buretBottom+20); ctx.lineTo(cx+3, buretBottom+40); ctx.stroke();
-    
-    ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillRect(cx-8, buretTop, 4, 240);
+    ctx.beginPath(); ctx.moveTo(cx - 12, buretTop); ctx.lineTo(cx - 12, buretBottom); ctx.lineTo(cx - 3, buretBottom + 20); ctx.lineTo(cx - 3, buretBottom + 40); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 12, buretTop); ctx.lineTo(cx + 12, buretBottom); ctx.lineTo(cx + 3, buretBottom + 20); ctx.lineTo(cx + 3, buretBottom + 40); ctx.stroke();
 
-    ctx.fillStyle = '#334155'; ctx.fillRect(cx-15, buretBottom+25, 30, 10); 
-    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(cx-25, buretBottom+23, 10, 14, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fillRect(cx - 8, buretTop, 4, 240);
 
-    ctx.fillStyle = '#0f172a'; ctx.font = '10px Arial'; ctx.textAlign='right';
-    for(let i=0; i<=50; i++) {
+    ctx.fillStyle = '#334155'; ctx.fillRect(cx - 15, buretBottom + 25, 30, 10);
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(cx - 25, buretBottom + 23, 10, 14, 3); ctx.fill();
+
+    ctx.fillStyle = '#0f172a'; ctx.font = '10px Arial'; ctx.textAlign = 'right';
+    for (let i = 0; i <= 50; i++) {
         let ty = buretTop + (i * pxPerCm3);
-        ctx.beginPath(); ctx.moveTo(cx-12, ty);
-        if (i%5===0) { ctx.lineTo(cx-4, ty); ctx.lineWidth=1.5; ctx.stroke(); ctx.fillText(i, cx-16, ty+4); } 
-        else { ctx.lineTo(cx-8, ty); ctx.lineWidth=0.5; ctx.stroke(); }
+        ctx.beginPath(); ctx.moveTo(cx - 12, ty);
+        if (i % 5 === 0) { ctx.lineTo(cx - 4, ty); ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillText(i, cx - 16, ty + 4); }
+        else { ctx.lineTo(cx - 8, ty); ctx.lineWidth = 0.5; ctx.stroke(); }
     }
 
     // --- 3. DRAW ANIMATED DRIPS ---
     if (titrationState.isFlowing) {
         ctx.fillStyle = `rgba(${bColor}, 0.9)`; // Dynamic drip color
         if (titrationState.flowRate > 0.5) {
-            ctx.fillRect(cx-1.5, buretBottom+40, 3, 50); 
+            ctx.fillRect(cx - 1.5, buretBottom + 40, 3, 50);
         } else {
-            let dropY = buretBottom+40 + ((performance.now() * 0.3) % 50);
-            ctx.beginPath(); ctx.ellipse(cx, dropY, 2, 4, 0, 0, Math.PI*2); ctx.fill(); 
+            let dropY = buretBottom + 40 + ((performance.now() * 0.3) % 50);
+            ctx.beginPath(); ctx.ellipse(cx, dropY, 2, 4, 0, 0, Math.PI * 2); ctx.fill();
         }
     }
 
     // --- 4. DRAW PHOTOREALISTIC CONICAL FLASK ---
-    let flaskY = 385; 
+    let flaskY = 385;
     let neckY = 320;
-    
+
     let maxFlaskVol = 100.0;
     let fillRatio = Math.min(titrationState.flaskVol / maxFlaskVol, 1.0);
-    let fluidH = fillRatio * 65; 
+    let fluidH = fillRatio * 65;
     let fluidTopY = flaskY - fluidH;
-    
+
     let fluidRadius = 45 - (fillRatio * (45 - 15));
     let flaskColor = getFlaskColor(titrationState.buretVol);
 
-    ctx.beginPath(); ctx.ellipse(cx, flaskY, 45, 10, 0, 0, Math.PI*2);
+    ctx.beginPath(); ctx.ellipse(cx, flaskY, 45, 10, 0, 0, Math.PI * 2);
     ctx.fillStyle = flaskColor; ctx.fill();
 
     ctx.beginPath();
@@ -2358,12 +2358,12 @@ function titrationLoop() {
     ctx.lineTo(cx + 45, flaskY);
     ctx.fill();
 
-    ctx.beginPath(); ctx.ellipse(cx, fluidTopY, fluidRadius, fluidRadius*0.2, 0, 0, Math.PI*2);
+    ctx.beginPath(); ctx.ellipse(cx, fluidTopY, fluidRadius, fluidRadius * 0.2, 0, 0, Math.PI * 2);
     ctx.fillStyle = flaskColor; ctx.fill();
-    
+
     ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1;
-    let swirl = Math.sin(performance.now() / 150) * (fluidRadius/3);
-    ctx.beginPath(); ctx.ellipse(cx + swirl, fluidTopY, fluidRadius*0.4, fluidRadius*0.1, 0, 0, Math.PI*2); ctx.stroke();
+    let swirl = Math.sin(performance.now() / 150) * (fluidRadius / 3);
+    ctx.beginPath(); ctx.ellipse(cx + swirl, fluidTopY, fluidRadius * 0.4, fluidRadius * 0.1, 0, 0, Math.PI * 2); ctx.stroke();
 
     ctx.strokeStyle = 'rgba(203, 213, 225, 0.8)'; ctx.lineWidth = 3;
     ctx.beginPath();
@@ -2393,11 +2393,11 @@ function titrationLoop() {
     const zoomRadius = 75;
     const zoomFactor = 2.8;
 
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.5)'; ctx.lineWidth = 2; ctx.setLineDash([4,4]);
-    ctx.beginPath(); ctx.moveTo(cx+12, buretFluidY); ctx.lineTo(zoomCx - zoomRadius, zoomCy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.5)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(cx + 12, buretFluidY); ctx.lineTo(zoomCx - zoomRadius, zoomCy); ctx.stroke(); ctx.setLineDash([]);
 
     ctx.save();
-    ctx.beginPath(); ctx.arc(zoomCx, zoomCy, zoomRadius, 0, Math.PI*2);
+    ctx.beginPath(); ctx.arc(zoomCx, zoomCy, zoomRadius, 0, Math.PI * 2);
     ctx.clip();
     ctx.fillStyle = '#f8fafc'; ctx.fill();
 
@@ -2405,12 +2405,12 @@ function titrationLoop() {
     let endV = Math.min(50, startV + 4);
 
     ctx.textAlign = 'right';
-    for(let v = startV; v <= endV; v += 0.1) {
+    for (let v = startV; v <= endV; v += 0.1) {
         let diffCm3 = v - titrationState.buretVol;
         let yPosZoomed = zoomCy + (diffCm3 * pxPerCm3 * zoomFactor);
 
         ctx.beginPath(); ctx.moveTo(zoomCx - 40, yPosZoomed);
-        
+
         if (Math.abs(Math.round(v * 10) % 10) === 0) {
             ctx.lineTo(zoomCx - 10, yPosZoomed); ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; ctx.stroke();
             ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px Arial'; ctx.fillText(v.toFixed(0), zoomCx - 45, yPosZoomed + 6);
@@ -2422,22 +2422,22 @@ function titrationLoop() {
     }
 
     ctx.fillStyle = `rgba(${bColor}, 0.6)`; // Dynamic zoom liquid color
-    ctx.fillRect(zoomCx - 40, zoomCy, 80, zoomRadius); 
-    
-    ctx.beginPath(); ctx.ellipse(zoomCx, zoomCy, 40, 12, 0, 0, Math.PI*2);
-    ctx.fillStyle = `rgba(${bColor}, 0.9)`; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillRect(zoomCx - 40, zoomCy, 80, zoomRadius);
+
+    ctx.beginPath(); ctx.ellipse(zoomCx, zoomCy, 40, 12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${bColor}, 0.9)`; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 2; ctx.stroke();
 
     ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.moveTo(zoomCx - 40, zoomCy - zoomRadius); ctx.lineTo(zoomCx - 40, zoomCy + zoomRadius); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(zoomCx + 40, zoomCy - zoomRadius); ctx.lineTo(zoomCx + 40, zoomCy + zoomRadius); ctx.stroke();
 
-    ctx.restore(); 
+    ctx.restore();
 
-    ctx.beginPath(); ctx.arc(zoomCx, zoomCy, zoomRadius, 0, Math.PI*2);
+    ctx.beginPath(); ctx.arc(zoomCx, zoomCy, zoomRadius, 0, Math.PI * 2);
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6; ctx.stroke();
-    
+
     let lensGlare = ctx.createLinearGradient(zoomCx - zoomRadius, zoomCy - zoomRadius, zoomCx + zoomRadius, zoomCy + zoomRadius);
-    lensGlare.addColorStop(0, 'rgba(255,255,255,0.6)'); 
+    lensGlare.addColorStop(0, 'rgba(255,255,255,0.6)');
     lensGlare.addColorStop(0.5, 'rgba(255,255,255,0)');
     ctx.fillStyle = lensGlare; ctx.fill();
 
@@ -2445,7 +2445,7 @@ function titrationLoop() {
 }
 
 // Override AI Submit to read dynamic inputs
-window.submitLabForGrading = async function() {
+window.submitLabForGrading = async function () {
     // 1. Scrape the dynamic table
     let tableData = {};
     document.querySelectorAll('#titration-table .sim-input').forEach(input => {
@@ -2483,17 +2483,29 @@ window.submitLabForGrading = async function() {
     try {
         const token = localStorage.getItem('token');
         const response = await fetch(`/api/labs/${experimentCode}/submit`, {
-            method: 'POST', 
-            headers: { 
+            method: 'POST',
+            headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`,
                 'x-auth-token': token
-            }, 
+            },
             body: JSON.stringify(payload)
         });
 
-        if (!response.ok) throw new Error("Evaluation Failed");
-        const gradingReport = await response.json();
+        const gradingReport = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            if (window.renderLabGradingError) {
+                window.renderLabGradingError(
+                    content,
+                    gradingReport.message || `AI grading request failed (${response.status}).`,
+                    gradingReport.requiresUpgrade === true
+                );
+            } else {
+                content.textContent = gradingReport.message || 'Unable to complete AI grading.';
+            }
+            return;
+        }
 
         content.innerHTML = `
             <div style="font-size: 3rem; font-weight: 800; color: ${gradingReport.score >= 15 ? '#2ecc71' : '#e74c3c'}; margin-bottom: 10px;">
@@ -2505,7 +2517,15 @@ window.submitLabForGrading = async function() {
         `;
     } catch (error) {
         console.error(error);
-        content.innerHTML = `<p style="color: #ef4444;"><i class="fas fa-exclamation-triangle"></i> Network error. The AI Examiner could not be reached.</p>`;
+
+        if (window.renderLabGradingError) {
+            window.renderLabGradingError(
+                content,
+                'Connection problem: the AI grading service could not be reached. Check your internet connection and try again.'
+            );
+        } else {
+            content.textContent = 'Connection problem: the AI grading service could not be reached.';
+        }
     }
 };
 
@@ -2555,11 +2575,11 @@ function renderThermoWorkspace() {
             </div>
         </div>
     `;
-    
+
     thermoLoop();
 }
 
-window.startThermo = function() {
+window.startThermo = function () {
     if (!thermoState.isRunning) {
         thermoState.isRunning = true;
         thermoState.lastTick = performance.now();
@@ -2572,7 +2592,7 @@ window.startThermo = function() {
     }
 };
 
-window.reactThermo = function() {
+window.reactThermo = function () {
     thermoState.hasReacted = true;
     document.getElementById('btn-thermo-react').disabled = true;
     document.getElementById('btn-thermo-react').style.background = '#475569';
@@ -2584,12 +2604,12 @@ function thermoLoop() {
     const canvas = document.getElementById('canvas-thermo');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (thermoState.isRunning) {
         const now = performance.now();
         let dt = (now - thermoState.lastTick) / 1000;
-        thermoState.timeSeconds += (dt * 4); 
+        thermoState.timeSeconds += (dt * 4);
         thermoState.lastTick = now;
 
         let currentMin = thermoState.timeSeconds / 60;
@@ -2599,8 +2619,8 @@ function thermoLoop() {
             reactBtn.disabled = false;
             reactBtn.style.background = '#e74c3c';
             reactBtn.style.cursor = 'pointer';
-            thermoState.isRunning = false; 
-            window.startThermo(); 
+            thermoState.isRunning = false;
+            window.startThermo();
         }
 
         // Calculate Temperature Curve (Endothermic vs Exothermic)
@@ -2618,7 +2638,7 @@ function thermoLoop() {
                 let peakTemp = thermoState.tempBase + magnitude;
                 let recoveryTime = timeSinceReaction - 0.5;
                 let recoveryRate = isEndo ? 0.4 : -0.8; // Cold fluids warm back up, hot fluids cool down
-                thermoState.tempCurrent = peakTemp + (recoveryTime * recoveryRate); 
+                thermoState.tempCurrent = peakTemp + (recoveryTime * recoveryRate);
             }
         }
     }
@@ -2635,9 +2655,9 @@ function thermoLoop() {
     ctx.fillStyle = '#f1f2f6';
     ctx.beginPath(); ctx.roundRect(cx - 10, 50, 20, 250, 10); ctx.fill();
     ctx.strokeStyle = '#a4b0be'; ctx.lineWidth = 2; ctx.stroke();
-    
+
     // Thermometer Bulb
-    ctx.beginPath(); ctx.arc(cx, 310, 20, 0, Math.PI*2); 
+    ctx.beginPath(); ctx.arc(cx, 310, 20, 0, Math.PI * 2);
     ctx.fillStyle = '#ff4757'; ctx.fill(); ctx.stroke();
 
     // Thermometer Fluid (Map 15C-40C to pixel heights)
@@ -2678,10 +2698,10 @@ let thermoSeriesState = {
 };
 
 // Scientifically simulated temperature peaks for the 6 experiments
-const seriesTempSpikes = [1.6, 4.0, 6.4, 7.2, 4.8, 2.4]; 
+const seriesTempSpikes = [1.6, 4.0, 6.4, 7.2, 4.8, 2.4];
 
 function renderThermoSeriesWorkspace() {
-    thermoSeriesState = { selectedExpt: 0, tempBase: 24.0 + (Math.random()*1.5), tempCurrent: 0, targetTemp: 0, isMixed: false, mixTime: 0 };
+    thermoSeriesState = { selectedExpt: 0, tempBase: 24.0 + (Math.random() * 1.5), tempCurrent: 0, targetTemp: 0, isMixed: false, mixTime: 0 };
     thermoSeriesState.tempCurrent = thermoSeriesState.tempBase;
     thermoSeriesState.targetTemp = thermoSeriesState.tempBase;
 
@@ -2696,18 +2716,18 @@ function renderThermoSeriesWorkspace() {
                 <div style="margin-bottom: 15px; background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid #e28743;">
                     <label style="color:#fff; font-size:0.8rem; font-weight:bold; display:block; margin-bottom:8px; text-align:center;"><i class="fas fa-vials"></i> Select Experiment</label>
                     <select id="expt-selector" onchange="window.resetThermoSeries()" style="width:100%; padding:8px; background:#1e293b; color:#e28743; border:1px solid #475569; border-radius:4px; font-family:'Poppins'; font-weight:bold; outline:none; cursor:pointer;">
-                        ${globalExperimentBlueprint.simulationSettings.seriesOptions ? 
-                            globalExperimentBlueprint.simulationSettings.seriesOptions.map((opt, i) => 
-                                `<option value="${i}">Expt ${opt.label}: ${opt.volA} + ${opt.volB}</option>`
-                            ).join('') 
-                            : 
-                            `<option value="0">Expt 1: 4 cm³ A + 36 cm³ B</option>
+                        ${globalExperimentBlueprint.simulationSettings.seriesOptions ?
+            globalExperimentBlueprint.simulationSettings.seriesOptions.map((opt, i) =>
+                `<option value="${i}">Expt ${opt.label}: ${opt.volA} + ${opt.volB}</option>`
+            ).join('')
+            :
+            `<option value="0">Expt 1: 4 cm³ A + 36 cm³ B</option>
                              <option value="1">Expt 2: 10 cm³ A + 30 cm³ B</option>
                              <option value="2">Expt 3: 16 cm³ A + 24 cm³ B</option>
                              <option value="3">Expt 4: 22 cm³ A + 18 cm³ B</option>
                              <option value="4">Expt 5: 28 cm³ A + 12 cm³ B</option>
                              <option value="5">Expt 6: 34 cm³ A + 6 cm³ B</option>`
-                        }
+        }
                     </select>
                 </div>
 
@@ -2721,19 +2741,19 @@ function renderThermoSeriesWorkspace() {
             </div>
         </div>
     `;
-    
+
     thermoSeriesLoop();
 }
 
-window.resetThermoSeries = function() {
+window.resetThermoSeries = function () {
     let el = document.getElementById('expt-selector');
     thermoSeriesState.selectedExpt = parseInt(el.value);
     thermoSeriesState.isMixed = false;
     // Generate a slightly new baseline temp for realism on each wash
-    thermoSeriesState.tempBase = 24.0 + (Math.random()*1.5); 
+    thermoSeriesState.tempBase = 24.0 + (Math.random() * 1.5);
     thermoSeriesState.tempCurrent = thermoSeriesState.tempBase;
     thermoSeriesState.targetTemp = thermoSeriesState.tempBase;
-    
+
     let btn = document.getElementById('btn-mix-stir');
     btn.disabled = false;
     btn.style.background = '#e74c3c';
@@ -2741,11 +2761,11 @@ window.resetThermoSeries = function() {
     btn.innerHTML = `<i class="fas fa-bolt"></i> Mix & Stir Solutions`;
 };
 
-window.mixAndStir = function() {
+window.mixAndStir = function () {
     thermoSeriesState.isMixed = true;
     thermoSeriesState.mixTime = performance.now();
     thermoSeriesState.targetTemp = thermoSeriesState.tempBase + seriesTempSpikes[thermoSeriesState.selectedExpt];
-    
+
     let btn = document.getElementById('btn-mix-stir');
     btn.disabled = true;
     btn.style.background = '#475569';
@@ -2757,13 +2777,13 @@ function thermoSeriesLoop() {
     const canvas = document.getElementById('canvas-thermo-series');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     let stirOffset = 0;
-    
+
     if (thermoSeriesState.isMixed) {
         let elapsed = (performance.now() - thermoSeriesState.mixTime) / 1000;
-        
+
         // Easing function to make temperature shoot up smoothly, then slowly cool
         if (elapsed < 3.0) {
             // Rising temp
@@ -2777,7 +2797,7 @@ function thermoSeriesLoop() {
         }
     } else {
         // Natural baseline fluctuation
-        thermoSeriesState.tempCurrent = thermoSeriesState.tempBase + (Math.sin(performance.now()/500) * 0.03);
+        thermoSeriesState.tempCurrent = thermoSeriesState.tempBase + (Math.sin(performance.now() / 500) * 0.03);
     }
 
     // Update LCD
@@ -2797,9 +2817,9 @@ function thermoSeriesLoop() {
     ctx.fillStyle = '#f1f2f6';
     ctx.beginPath(); ctx.roundRect(cx - 10, 30, 20, 270, 10); ctx.fill();
     ctx.strokeStyle = '#a4b0be'; ctx.lineWidth = 2; ctx.stroke();
-    
+
     // Thermometer Bulb
-    ctx.beginPath(); ctx.arc(cx, 310, 20, 0, Math.PI*2); 
+    ctx.beginPath(); ctx.arc(cx, 310, 20, 0, Math.PI * 2);
     ctx.fillStyle = '#ff4757'; ctx.fill(); ctx.stroke();
 
     // Thermometer Fluid (Dynamic mapped height)
@@ -2815,9 +2835,9 @@ function thermoSeriesLoop() {
     ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#ced6e0'; ctx.lineWidth = 3; ctx.stroke();
 
     // Draw Fluid in Cup (Level jumps when mixed)
-    let fluidTop = thermoSeriesState.isMixed ? 200 : 280; 
+    let fluidTop = thermoSeriesState.isMixed ? 200 : 280;
     let fluidWidthTop = thermoSeriesState.isMixed ? 66 : 56;
-    
+
     // Smoothly animate fluid level rising
     if (thermoSeriesState.isMixed) {
         let elapsed = (performance.now() - thermoSeriesState.mixTime) / 1000;
@@ -2832,9 +2852,9 @@ function thermoSeriesLoop() {
     ctx.moveTo(cx - fluidWidthTop, fluidTop); ctx.lineTo(cx + fluidWidthTop, fluidTop);
     ctx.lineTo(cx + 48, 368); ctx.lineTo(cx - 48, 368);
     ctx.closePath(); ctx.fill();
-    
+
     // Fluid Surface Oval
-    ctx.beginPath(); ctx.ellipse(cx, fluidTop, fluidWidthTop, 8, 0, 0, Math.PI*2);
+    ctx.beginPath(); ctx.ellipse(cx, fluidTop, fluidWidthTop, 8, 0, 0, Math.PI * 2);
     ctx.fillStyle = thermoSeriesState.isMixed ? 'rgba(164, 176, 190, 0.8)' : 'rgba(112, 161, 255, 0.6)';
     ctx.fill();
 
@@ -2885,14 +2905,14 @@ function renderThermoCrystWorkspace() {
             </div>
         </div>
     `;
-    
+
     crystLoop();
 }
 
 function initCrystals(isVisible) {
     crystState.crystals = [];
     if (!isVisible) return;
-    for(let i=0; i<40; i++) {
+    for (let i = 0; i < 40; i++) {
         crystState.crystals.push({
             x: 225 + (Math.random() * 30 - 15),
             y: 340 + (Math.random() * 20),
@@ -2902,7 +2922,7 @@ function initCrystals(isVisible) {
     }
 }
 
-window.heatCrystTube = function() {
+window.heatCrystTube = function () {
     crystState.mode = 'heating';
     document.getElementById('btn-cryst-heat').disabled = true;
     document.getElementById('btn-cryst-heat').style.background = '#475569';
@@ -2910,7 +2930,7 @@ window.heatCrystTube = function() {
     document.getElementById('btn-cryst-heat').innerHTML = `<i class="fas fa-fire"></i> Heating...`;
 };
 
-window.coolCrystTube = function() {
+window.coolCrystTube = function () {
     crystState.mode = 'cooling';
     document.getElementById('btn-cryst-cool').disabled = true;
     document.getElementById('btn-cryst-cool').style.background = '#475569';
@@ -2918,19 +2938,19 @@ window.coolCrystTube = function() {
     document.getElementById('btn-cryst-cool').innerHTML = `<i class="fas fa-snowflake"></i> Cooling in Bath...`;
 };
 
-window.addCrystWater = function() {
+window.addCrystWater = function () {
     if (crystState.stepIndex < 3) {
         crystState.stepIndex++;
         crystState.mode = 'idle';
         document.getElementById('cryst-vol-lcd').innerText = `${crystState.volumes[crystState.stepIndex].toFixed(1)} cm³`;
-        
+
         // Reset Buttons
         let heatBtn = document.getElementById('btn-cryst-heat');
         heatBtn.disabled = false;
         heatBtn.style.background = '#e74c3c';
         heatBtn.style.cursor = 'pointer';
         heatBtn.innerHTML = `<i class="fas fa-fire"></i> Heat Tube (Dissolve)`;
-        
+
         let addBtn = document.getElementById('btn-cryst-add');
         addBtn.disabled = true;
         addBtn.style.background = '#475569';
@@ -2942,7 +2962,7 @@ function crystLoop() {
     const canvas = document.getElementById('canvas-thermo-cryst');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Thermodynamics Engine
     if (crystState.mode === 'heating') {
@@ -2960,15 +2980,15 @@ function crystLoop() {
         // Fade out crystals as it heats
         crystState.crystals.forEach(c => c.opacity -= 0.05);
         crystState.crystals = crystState.crystals.filter(c => c.opacity > 0);
-    } 
+    }
     else if (crystState.mode === 'cooling') {
         crystState.tempCurrent -= 0.1; // Cool down slowly
-        
+
         // Check for crystallization trigger
         let target = crystState.targetTemps[crystState.stepIndex];
         if (crystState.tempCurrent <= target && crystState.crystals.length === 0) {
             initCrystals(true); // BAM! Crystals appear.
-            
+
             // Unlock "Add Water" if not the last step
             if (crystState.stepIndex < 3) {
                 let addBtn = document.getElementById('btn-cryst-add');
@@ -2977,7 +2997,7 @@ function crystLoop() {
                 addBtn.style.cursor = 'pointer';
             }
         }
-        
+
         // Stop cooling at room temp
         if (crystState.tempCurrent <= 25.0) {
             crystState.tempCurrent = 25.0;
@@ -3009,7 +3029,7 @@ function crystLoop() {
     ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#ced6e0'; ctx.lineWidth = 3; ctx.stroke();
 
     // Draw Fluid in Boiling Tube (Level changes based on step)
-    let fluidLevel = 320 - (crystState.stepIndex * 20); 
+    let fluidLevel = 320 - (crystState.stepIndex * 20);
     ctx.fillStyle = 'rgba(200, 214, 229, 0.6)';
     ctx.beginPath();
     ctx.moveTo(cx - 23, fluidLevel); ctx.lineTo(cx + 23, fluidLevel);
@@ -3021,7 +3041,7 @@ function crystLoop() {
     ctx.fillStyle = '#f1f2f6';
     ctx.beginPath(); ctx.roundRect(cx - 6, 40, 12, 300, 6); ctx.fill();
     ctx.strokeStyle = '#a4b0be'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, 335, 12, 0, Math.PI*2); 
+    ctx.beginPath(); ctx.arc(cx, 335, 12, 0, Math.PI * 2);
     ctx.fillStyle = '#ff4757'; ctx.fill(); ctx.stroke();
     // Thermometer Fluid
     let tempHeight = Math.max(5, Math.min(270, (crystState.tempCurrent / 100) * 270));
@@ -3048,8 +3068,8 @@ function crystLoop() {
  */
 function renderHybridEN4Workspace() {
     // Generate the exact endpoint volume for the titration phase behind the scenes
-    titrationState.endpointVol = 24.00 + (Math.random() * 1.50); 
-    
+    titrationState.endpointVol = 24.00 + (Math.random() * 1.50);
+
     document.getElementById('simulation-render-target').innerHTML = `
         <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 20px;">
             <button id="btn-tab-thermo" onclick="window.switchHybridTab('thermo')" style="background:#e28743; color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:bold; cursor:pointer; font-size: 1rem; flex: 1;"><i class="fas fa-fire-alt"></i> Station 1: Calorimeter</button>
@@ -3067,12 +3087,12 @@ function renderHybridEN4Workspace() {
 
     // Initialize both workspaces in their respective containers
     const originalRenderTarget = document.getElementById('simulation-render-target');
-    
+
     // 1. Mount Thermo
     const thermoTarget = document.getElementById('hybrid-thermo-container');
     document.getElementById('simulation-render-target') = thermoTarget; // Temp override for rendering
-    renderThermoWorkspace(); 
-    
+    renderThermoWorkspace();
+
     // 2. Mount Titration
     const titrationTarget = document.getElementById('hybrid-titration-container');
     document.getElementById('simulation-render-target') = titrationTarget; // Temp override
@@ -3082,7 +3102,7 @@ function renderHybridEN4Workspace() {
     document.getElementById('simulation-render-target') = originalRenderTarget;
 }
 
-window.switchHybridTab = function(tab) {
+window.switchHybridTab = function (tab) {
     if (tab === 'thermo') {
         document.getElementById('hybrid-thermo-container').style.display = 'block';
         document.getElementById('hybrid-titration-container').style.display = 'none';
@@ -3102,7 +3122,7 @@ window.switchHybridTab = function(tab) {
  */
 function renderHybridEN4Workspace() {
     const target = document.getElementById('simulation-render-target');
-    
+
     // Inject the Tab UI and two hidden containers
     target.innerHTML = `
         <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 20px;">
@@ -3115,27 +3135,27 @@ function renderHybridEN4Workspace() {
 
     // Temporarily rename the main target so our render functions target the tabs
     target.id = "simulation-render-target-temp";
-    
+
     // Render Thermo into Station 1
     const thermoContainer = document.getElementById("hybrid-thermo-container");
     thermoContainer.id = "simulation-render-target";
     renderThermoWorkspace();
     document.getElementById("simulation-render-target").id = "hybrid-thermo-container";
-    
+
     // Render Titration into Station 2
     const titrContainer = document.getElementById("hybrid-titration-container");
     titrContainer.id = "simulation-render-target";
     renderTitrationWorkspace();
     document.getElementById("simulation-render-target").id = "hybrid-titration-container";
-    
+
     // Restore the main target ID
     target.id = "simulation-render-target";
 
     // Set Titration state specific for EN4
-    titrationState.endpointVol = 24.00 + (Math.random() * 1.50); 
+    titrationState.endpointVol = 24.00 + (Math.random() * 1.50);
 }
 
-window.switchHybridTab = function(tab) {
+window.switchHybridTab = function (tab) {
     if (tab === 'thermo') {
         document.getElementById('hybrid-thermo-container').style.display = 'block';
         document.getElementById('hybrid-titration-container').style.display = 'none';
@@ -3198,24 +3218,24 @@ function renderThermoHessWorkspace() {
             </div>
         </div>
     `;
-    
+
     hessLoop();
 }
 
-window.setHessPhase = function(phase) {
+window.setHessPhase = function (phase) {
     hessState.activePhase = phase;
     hessState.timeSeconds = 0;
     hessState.tempBase = 24.5 + Math.random();
     hessState.tempCurrent = hessState.tempBase;
     hessState.isRunning = false;
     hessState.hasReacted = false;
-    
+
     document.getElementById('btn-hess-hydrated').style.background = phase === 'hydrated' ? '#3498db' : '#475569';
     document.getElementById('btn-hess-anhydrous').style.background = phase === 'anhydrous' ? '#e74c3c' : '#475569';
-    
+
     document.getElementById('btn-hess-start').innerHTML = `<i class="fas fa-play"></i> Start Timer`;
     document.getElementById('btn-hess-start').style.background = '#2ecc71';
-    
+
     let reactBtn = document.getElementById('btn-hess-react');
     reactBtn.disabled = true;
     reactBtn.style.background = '#475569';
@@ -3223,9 +3243,9 @@ window.setHessPhase = function(phase) {
     reactBtn.innerHTML = `<i class="fas fa-flask"></i> Add Solid (At 120s)`;
 };
 
-window.startHess = function() {
+window.startHess = function () {
     if (hessState.timeSeconds >= 360) return; // End of experiment
-    
+
     if (!hessState.isRunning) {
         hessState.isRunning = true;
         hessState.lastTick = performance.now();
@@ -3238,7 +3258,7 @@ window.startHess = function() {
     }
 };
 
-window.reactHess = function() {
+window.reactHess = function () {
     hessState.hasReacted = true;
     document.getElementById('btn-hess-react').disabled = true;
     document.getElementById('btn-hess-react').style.background = '#475569';
@@ -3250,14 +3270,14 @@ function hessLoop() {
     const canvas = document.getElementById('canvas-thermo-hess');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (hessState.isRunning) {
         const now = performance.now();
         let dt = (now - hessState.lastTick) / 1000;
         hessState.timeSeconds += (dt * 5); // 1 real sec = 5 sim secs
         hessState.lastTick = now;
-        
+
         if (hessState.timeSeconds >= 360) {
             hessState.timeSeconds = 360;
             hessState.isRunning = false;
@@ -3283,7 +3303,7 @@ function hessLoop() {
             if (hessState.activePhase === 'hydrated') {
                 // Endothermic Drop (Hydrated)
                 if (timeSince < 60) {
-                    hessState.tempCurrent = hessState.tempBase - (1.2 * Math.sin((timeSince/60) * Math.PI / 2));
+                    hessState.tempCurrent = hessState.tempBase - (1.2 * Math.sin((timeSince / 60) * Math.PI / 2));
                 } else {
                     let minTemp = hessState.tempBase - 1.2;
                     hessState.tempCurrent = minTemp + ((timeSince - 60) * 0.003); // Slow warm up
@@ -3291,7 +3311,7 @@ function hessLoop() {
             } else {
                 // Exothermic Spike (Anhydrous)
                 if (timeSince < 45) {
-                    hessState.tempCurrent = hessState.tempBase + (8.5 * Math.sin((timeSince/45) * Math.PI / 2));
+                    hessState.tempCurrent = hessState.tempBase + (8.5 * Math.sin((timeSince / 45) * Math.PI / 2));
                 } else {
                     let peakTemp = hessState.tempBase + 8.5;
                     hessState.tempCurrent = peakTemp - ((timeSince - 45) * 0.015); // Newtonian cool down
@@ -3309,8 +3329,8 @@ function hessLoop() {
     ctx.fillStyle = '#f1f2f6';
     ctx.beginPath(); ctx.roundRect(cx - 10, 50, 20, 250, 10); ctx.fill();
     ctx.strokeStyle = '#a4b0be'; ctx.lineWidth = 2; ctx.stroke();
-    
-    ctx.beginPath(); ctx.arc(cx, 310, 20, 0, Math.PI*2); 
+
+    ctx.beginPath(); ctx.arc(cx, 310, 20, 0, Math.PI * 2);
     ctx.fillStyle = '#ff4757'; ctx.fill(); ctx.stroke();
 
     let tempHeight = Math.max(10, Math.min(230, (hessState.tempCurrent - 20) * 11.5));
@@ -3350,8 +3370,8 @@ function hessLoop() {
  */
 function renderHybridEN7Workspace() {
     const target = document.getElementById('simulation-render-target');
-    titrationState.endpointVol = 24.50 + (Math.random() * 1.50); 
-    
+    titrationState.endpointVol = 24.50 + (Math.random() * 1.50);
+
     // Inject the Tab UI and two hidden containers
     target.innerHTML = `
         <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 20px;">
@@ -3365,11 +3385,11 @@ function renderHybridEN7Workspace() {
 
     // Temporarily rename the main target so our render functions target the tabs
     target.id = "simulation-render-target-temp";
-    
+
     // 1. Render Titration into Station 1
     const titrContainer = document.getElementById("hybrid-titration-container");
     titrContainer.id = "simulation-render-target";
-    renderTitrationWorkspace(); 
+    renderTitrationWorkspace();
     document.getElementById("simulation-render-target").id = "hybrid-titration-container";
 
     // 2. Render Thermo Series into Station 2
@@ -3382,7 +3402,7 @@ function renderHybridEN7Workspace() {
     target.id = "simulation-render-target";
 }
 
-window.switchHybridEN7Tab = function(tab) {
+window.switchHybridEN7Tab = function (tab) {
     if (tab === 'titration') {
         document.getElementById('hybrid-titration-container').style.display = 'block';
         document.getElementById('hybrid-thermo-series-container').style.display = 'none';
@@ -3396,7 +3416,7 @@ window.switchHybridEN7Tab = function(tab) {
     }
 };
 
-window.switchHybridEN7Tab = function(tab) {
+window.switchHybridEN7Tab = function (tab) {
     if (tab === 'titration') {
         document.getElementById('hybrid-titration-container').style.display = 'block';
         document.getElementById('hybrid-thermo-series-container').style.display = 'none';
@@ -3473,11 +3493,11 @@ function renderKineticsCK1Workspace() {
             </div>
         </div>
     `;
-    
+
     ck1Loop();
 }
 
-window.resetCK1 = function() {
+window.resetCK1 = function () {
     let el = document.getElementById('ck1-temp-selector');
     ck1State.selectedTemp = parseInt(el.value);
     ck1State.currentTemp = 25.0; // Reset to room temp
@@ -3486,20 +3506,20 @@ window.resetCK1 = function() {
     ck1State.isHeating = false;
     ck1State.isMixed = false;
     ck1State.isRunning = false;
-    
+
     let heatBtn = document.getElementById('btn-ck1-heat');
     heatBtn.disabled = false;
     heatBtn.style.background = '#e74c3c';
     heatBtn.style.cursor = 'pointer';
     heatBtn.innerHTML = `<i class="fas fa-fire"></i> Heat Water Bath`;
-    
+
     let mixBtn = document.getElementById('btn-ck1-mix');
     mixBtn.disabled = true;
     mixBtn.style.background = '#475569';
     mixBtn.style.cursor = 'not-allowed';
 };
 
-window.heatCK1Bath = function() {
+window.heatCK1Bath = function () {
     ck1State.isHeating = true;
     let heatBtn = document.getElementById('btn-ck1-heat');
     heatBtn.disabled = true;
@@ -3508,11 +3528,11 @@ window.heatCK1Bath = function() {
     heatBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Heating to ${ck1State.selectedTemp}°C...`;
 };
 
-window.mixCK1 = function() {
+window.mixCK1 = function () {
     ck1State.isMixed = true;
     ck1State.isRunning = true;
     ck1State.lastTick = performance.now();
-    
+
     let mixBtn = document.getElementById('btn-ck1-mix');
     mixBtn.disabled = true;
     mixBtn.style.background = '#475569';
@@ -3524,14 +3544,14 @@ function ck1Loop() {
     const canvas = document.getElementById('canvas-ck1');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const now = performance.now();
 
     // 1. Heating Logic
     if (ck1State.isHeating) {
         ck1State.currentTemp += 0.2; // Heat up rapidly for UX
-        
+
         // Add random fluctuation for realism
         let displayTemp = ck1State.currentTemp + (Math.random() * 0.4 - 0.2);
         document.getElementById('ck1-temp-lcd').innerText = displayTemp.toFixed(1);
@@ -3540,13 +3560,13 @@ function ck1Loop() {
             ck1State.currentTemp = ck1State.selectedTemp;
             ck1State.isHeating = false;
             document.getElementById('ck1-temp-lcd').innerText = ck1State.currentTemp.toFixed(1);
-            
+
             // Unlock mixing
             let mixBtn = document.getElementById('btn-ck1-mix');
             mixBtn.disabled = false;
             mixBtn.style.background = '#9b59b6';
             mixBtn.style.cursor = 'pointer';
-            
+
             document.getElementById('btn-ck1-heat').innerHTML = `<i class="fas fa-check"></i> Target Temp Reached`;
         }
     }
@@ -3555,15 +3575,15 @@ function ck1Loop() {
     if (ck1State.isRunning) {
         let dt = (now - ck1State.lastTick) / 1000;
         ck1State.lastTick = now;
-        
+
         // Speed up simulation time for UX (1 real sec = 2 sim secs)
-        let simDt = dt * 2; 
+        let simDt = dt * 2;
         ck1State.timeSeconds += simDt;
-        
+
         // Fading logic based on Target Time
         let targetTime = ck1TargetTimes[ck1State.selectedTemp];
         let fadeRate = 1.0 / targetTime; // How much alpha to lose per second
-        
+
         ck1State.colorAlpha -= (fadeRate * simDt);
 
         if (ck1State.colorAlpha <= 0.05) {
@@ -3572,7 +3592,7 @@ function ck1Loop() {
             document.getElementById('btn-ck1-mix').innerHTML = `<i class="fas fa-flag-checkered"></i> Reaction Complete!`;
             document.getElementById('btn-ck1-mix').style.background = '#2ecc71';
         }
-        
+
         document.getElementById('ck1-timer-lcd').innerText = ck1State.timeSeconds.toFixed(1);
     }
 
@@ -3583,11 +3603,11 @@ function ck1Loop() {
     ctx.fillStyle = 'rgba(112, 161, 255, 0.15)';
     ctx.beginPath(); ctx.roundRect(cx - 100, 150, 200, 240, 10); ctx.fill();
     ctx.strokeStyle = '#a4b0be'; ctx.lineWidth = 2; ctx.stroke();
-    
+
     // Draw Bath Water Level (Bubbling if heating)
     ctx.fillStyle = 'rgba(112, 161, 255, 0.3)';
     let bathY = 190;
-    if(ck1State.isHeating) { bathY += Math.sin(now/50)*2; }
+    if (ck1State.isHeating) { bathY += Math.sin(now / 50) * 2; }
     ctx.fillRect(cx - 98, bathY, 196, 390 - bathY);
 
     // Draw Boiling Tube
@@ -3601,14 +3621,14 @@ function ck1Loop() {
 
     // Draw Reaction Fluid in Tube
     let tubeFluidY = ck1State.isMixed ? 240 : 280; // Level rises when mixed
-    
+
     // Determine color: starts purple, fades to colorless water
     let r = Math.floor(142 + ((200 - 142) * (1 - ck1State.colorAlpha)));
-    let g = Math.floor(68  + ((214 - 68)  * (1 - ck1State.colorAlpha)));
+    let g = Math.floor(68 + ((214 - 68) * (1 - ck1State.colorAlpha)));
     let b = Math.floor(173 + ((229 - 173) * (1 - ck1State.colorAlpha)));
-    
+
     ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${ck1State.isMixed ? 0.9 : 0.4})`; // Oxalic is colorless initially
-    
+
     ctx.beginPath();
     ctx.moveTo(cx - 23, tubeFluidY); ctx.lineTo(cx + 23, tubeFluidY);
     ctx.lineTo(cx + 23, 370);
@@ -3646,7 +3666,7 @@ let ck2State = {
 
 // Target times based on 1st Order Kinetics relative to concentration of Thiosulphate
 // [B] values: 0.5, 0.4, 0.3, 0.2, 0.1
-const ck2TargetTimes = [20.0, 25.0, 33.3, 50.0, 100.0]; 
+const ck2TargetTimes = [20.0, 25.0, 33.3, 50.0, 100.0];
 
 function renderKineticsCK2Workspace() {
     ck2State = { selectedExpt: 0, timeSeconds: 0, cloudOpacity: 0.0, isRunning: false, isComplete: false, lastTick: 0 };
@@ -3680,32 +3700,32 @@ function renderKineticsCK2Workspace() {
             </div>
         </div>
     `;
-    
+
     ck2Loop();
 }
 
-window.resetCK2 = function() {
+window.resetCK2 = function () {
     let el = document.getElementById('ck2-expt-selector');
     ck2State.selectedExpt = parseInt(el.value);
     ck2State.timeSeconds = 0;
     ck2State.cloudOpacity = 0.0;
     ck2State.isRunning = false;
     ck2State.isComplete = false;
-    
+
     let mixBtn = document.getElementById('btn-ck2-mix');
     mixBtn.disabled = false;
     mixBtn.style.background = '#e74c3c';
     mixBtn.style.cursor = 'pointer';
     mixBtn.innerHTML = `<i class="fas fa-bolt"></i> Mix Solutions & Start Timer`;
-    
+
     document.getElementById('ck2-timer-lcd').innerText = "0.0";
 };
 
-window.startCK2 = function() {
+window.startCK2 = function () {
     ck2State.isRunning = true;
     ck2State.isComplete = false;
     ck2State.lastTick = performance.now();
-    
+
     let mixBtn = document.getElementById('btn-ck2-mix');
     mixBtn.disabled = true;
     mixBtn.style.background = '#475569';
@@ -3717,7 +3737,7 @@ function ck2Loop() {
     const canvas = document.getElementById('canvas-ck2');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    
+
     // Background is white paper
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -3733,10 +3753,10 @@ function ck2Loop() {
         const now = performance.now();
         let dt = (now - ck2State.lastTick) / 1000;
         ck2State.lastTick = now;
-        
+
         // Use real time
         ck2State.timeSeconds += dt;
-        
+
         // Calculate precipitation opacity based on specific experiment target time
         let targetTime = ck2TargetTimes[ck2State.selectedExpt];
         ck2State.cloudOpacity = Math.min(1.0, ck2State.timeSeconds / targetTime);
@@ -3746,34 +3766,34 @@ function ck2Loop() {
             ck2State.cloudOpacity = 1.0;
             ck2State.isRunning = false;
             ck2State.isComplete = true;
-            
+
             let mixBtn = document.getElementById('btn-ck2-mix');
             mixBtn.style.background = '#2ecc71';
             mixBtn.innerHTML = `<i class="fas fa-eye-slash"></i> Cross Disappeared!`;
         }
-        
+
         document.getElementById('ck2-timer-lcd').innerText = ck2State.timeSeconds.toFixed(1);
     }
 
     // Draw Flask Top-Down View
     // Outer rim of flask
-    ctx.beginPath(); ctx.arc(cx, cy, 140, 0, Math.PI*2);
+    ctx.beginPath(); ctx.arc(cx, cy, 140, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(200, 210, 220, 0.8)'; ctx.lineWidth = 6; ctx.stroke();
     // Inner rim of neck
-    ctx.beginPath(); ctx.arc(cx, cy, 50, 0, Math.PI*2);
+    ctx.beginPath(); ctx.arc(cx, cy, 50, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)'; ctx.lineWidth = 4; ctx.stroke();
-    
+
     // Draw the Sulphur precipitate (milky yellow-white)
-    ctx.beginPath(); ctx.arc(cx, cy, 137, 0, Math.PI*2);
-    ctx.fillStyle = `rgba(250, 250, 210, ${ck2State.cloudOpacity})`; 
+    ctx.beginPath(); ctx.arc(cx, cy, 137, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(250, 250, 210, ${ck2State.cloudOpacity})`;
     ctx.fill();
-    
+
     // Add subtle swirling animation if running
     if (ck2State.isRunning) {
-        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.sin(performance.now()/200)*0.2 + 0.2})`;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${Math.sin(performance.now() / 200) * 0.2 + 0.2})`;
         ctx.lineWidth = 15;
         ctx.beginPath();
-        ctx.arc(cx, cy, 80 + Math.sin(performance.now()/300)*10, 0, Math.PI*2);
+        ctx.arc(cx, cy, 80 + Math.sin(performance.now() / 300) * 10, 0, Math.PI * 2);
         ctx.stroke();
     }
 
@@ -3798,7 +3818,7 @@ let ck3State = {
 // Target times based on 1st Order Kinetics relative to concentration of Iodate (Solution I)
 // Volumes of I: 30, 26, 22, 18, 14, 10
 // We set realistic base times proportional to 1/Volume
-const ck3TargetTimes = [15.0, 17.3, 20.4, 25.0, 32.1, 45.0]; 
+const ck3TargetTimes = [15.0, 17.3, 20.4, 25.0, 32.1, 45.0];
 
 function renderKineticsCK3Workspace() {
     ck3State = { selectedExpt: 0, timeSeconds: 0, isBlue: false, isRunning: false, isComplete: false, lastTick: 0 };
@@ -3839,32 +3859,32 @@ function renderKineticsCK3Workspace() {
             </div>
         </div>
     `;
-    
+
     ck3Loop();
 }
 
-window.resetCK3 = function() {
+window.resetCK3 = function () {
     let el = document.getElementById('ck3-expt-selector');
     ck3State.selectedExpt = parseInt(el.value);
     ck3State.timeSeconds = 0;
     ck3State.isBlue = false;
     ck3State.isRunning = false;
     ck3State.isComplete = false;
-    
+
     let mixBtn = document.getElementById('btn-ck3-mix');
     mixBtn.disabled = false;
     mixBtn.style.background = '#e74c3c';
     mixBtn.style.cursor = 'pointer';
     mixBtn.innerHTML = `<i class="fas fa-eye-dropper"></i> Inject Sol J & Start Timer`;
-    
+
     document.getElementById('ck3-timer-lcd').innerText = "0.0";
 };
 
-window.startCK3 = function() {
+window.startCK3 = function () {
     ck3State.isRunning = true;
     ck3State.isComplete = false;
     ck3State.lastTick = performance.now();
-    
+
     let mixBtn = document.getElementById('btn-ck3-mix');
     mixBtn.disabled = true;
     mixBtn.style.background = '#475569';
@@ -3876,16 +3896,16 @@ function ck3Loop() {
     const canvas = document.getElementById('canvas-ck3');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (ck3State.isRunning) {
         const now = performance.now();
         let dt = (now - ck3State.lastTick) / 1000;
         ck3State.lastTick = now;
-        
+
         // Use real time
         ck3State.timeSeconds += dt;
-        
+
         // Check if we hit the flash point
         let targetTime = ck3TargetTimes[ck3State.selectedExpt];
 
@@ -3894,26 +3914,26 @@ function ck3Loop() {
             ck3State.isBlue = true; // INSTANT FLASH
             ck3State.isRunning = false;
             ck3State.isComplete = true;
-            
+
             let mixBtn = document.getElementById('btn-ck3-mix');
             mixBtn.style.background = '#3498db';
             mixBtn.innerHTML = `<i class="fas fa-check-circle"></i> Reaction Complete!`;
         }
-        
+
         document.getElementById('ck3-timer-lcd').innerText = ck3State.timeSeconds.toFixed(1);
     }
 
     const cx = canvas.width / 2;
-    let flaskY = 385; 
+    let flaskY = 385;
     let neckY = 220;
 
     // Draw Flask Fluid
     let fluidTopY = 300;
     let fluidRadius = 40;
 
-    ctx.beginPath(); ctx.ellipse(cx, flaskY, 65, 15, 0, 0, Math.PI*2);
+    ctx.beginPath(); ctx.ellipse(cx, flaskY, 65, 15, 0, 0, Math.PI * 2);
     // THE MAGIC FLASH: Clear water turns instantly deep blue-black
-    ctx.fillStyle = ck3State.isBlue ? 'rgba(5, 5, 30, 0.95)' : 'rgba(230, 240, 255, 0.3)'; 
+    ctx.fillStyle = ck3State.isBlue ? 'rgba(5, 5, 30, 0.95)' : 'rgba(230, 240, 255, 0.3)';
     ctx.fill();
 
     ctx.beginPath();
@@ -3923,14 +3943,14 @@ function ck3Loop() {
     ctx.lineTo(cx + 65, flaskY);
     ctx.fill();
 
-    ctx.beginPath(); ctx.ellipse(cx, fluidTopY, fluidRadius, 8, 0, 0, Math.PI*2);
+    ctx.beginPath(); ctx.ellipse(cx, fluidTopY, fluidRadius, 8, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Subtle swirl animation while running
     if (ck3State.isRunning) {
         ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1;
-        let swirl = Math.sin(performance.now() / 150) * (fluidRadius/3);
-        ctx.beginPath(); ctx.ellipse(cx + swirl, fluidTopY, fluidRadius*0.4, fluidRadius*0.1, 0, 0, Math.PI*2); ctx.stroke();
+        let swirl = Math.sin(performance.now() / 150) * (fluidRadius / 3);
+        ctx.beginPath(); ctx.ellipse(cx + swirl, fluidTopY, fluidRadius * 0.4, fluidRadius * 0.1, 0, 0, Math.PI * 2); ctx.stroke();
     }
 
     // Draw Photorealistic Conical Flask Glass
@@ -3964,7 +3984,7 @@ function ck3Loop() {
         ctx.fillStyle = '#3498db';
         let dropY = neckY - 40 + (ck3State.timeSeconds * 100);
         if (dropY < fluidTopY) {
-            ctx.beginPath(); ctx.ellipse(cx, dropY, 3, 5, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(cx, dropY, 3, 5, 0, 0, Math.PI * 2); ctx.fill();
         }
     }
 
@@ -3988,7 +4008,7 @@ let ck4State = {
 };
 
 // Target times based on 1st Order Kinetics relative to Vol of Sol G (15, 11, 7, 3)
-const ck4TargetTimes = [20.0, 27.2, 42.8, 100.0]; 
+const ck4TargetTimes = [20.0, 27.2, 42.8, 100.0];
 
 function renderKineticsCK4Workspace() {
     ck4State = { selectedExpt: 0, timeSeconds: 0, isBlue: false, isRunning: false, isComplete: false, stirAngle: 0, lastTick: 0 };
@@ -4027,11 +4047,11 @@ function renderKineticsCK4Workspace() {
             </div>
         </div>
     `;
-    
+
     ck4Loop();
 }
 
-window.resetCK4 = function() {
+window.resetCK4 = function () {
     let el = document.getElementById('ck4-expt-selector');
     ck4State.selectedExpt = parseInt(el.value);
     ck4State.timeSeconds = 0;
@@ -4039,21 +4059,21 @@ window.resetCK4 = function() {
     ck4State.isRunning = false;
     ck4State.isComplete = false;
     ck4State.stirAngle = 0;
-    
+
     let mixBtn = document.getElementById('btn-ck4-mix');
     mixBtn.disabled = false;
     mixBtn.style.background = '#1abc9c';
     mixBtn.style.cursor = 'pointer';
     mixBtn.innerHTML = `<i class="fas fa-sync fa-spin"></i> Add Sol G & Start Stirrer`;
-    
+
     document.getElementById('ck4-timer-lcd').innerText = "0.0";
 };
 
-window.startCK4 = function() {
+window.startCK4 = function () {
     ck4State.isRunning = true;
     ck4State.isComplete = false;
     ck4State.lastTick = performance.now();
-    
+
     let mixBtn = document.getElementById('btn-ck4-mix');
     mixBtn.disabled = true;
     mixBtn.style.background = '#475569';
@@ -4065,17 +4085,17 @@ function ck4Loop() {
     const canvas = document.getElementById('canvas-ck4');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const now = performance.now();
 
     if (ck4State.isRunning) {
         let dt = (now - ck4State.lastTick) / 1000;
         ck4State.lastTick = now;
-        
+
         ck4State.timeSeconds += dt;
         ck4State.stirAngle += 0.8; // Spin the magnetic bar rapidly
-        
+
         let targetTime = ck4TargetTimes[ck4State.selectedExpt];
 
         if (ck4State.timeSeconds >= targetTime && !ck4State.isComplete) {
@@ -4083,25 +4103,25 @@ function ck4Loop() {
             ck4State.isBlue = true; // INSTANT FLASH
             ck4State.isRunning = false; // Stops the stirrer
             ck4State.isComplete = true;
-            
+
             let mixBtn = document.getElementById('btn-ck4-mix');
             mixBtn.style.background = '#2c3e50';
             mixBtn.innerHTML = `<i class="fas fa-check-circle"></i> Reaction Complete!`;
         }
-        
+
         document.getElementById('ck4-timer-lcd').innerText = ck4State.timeSeconds.toFixed(1);
     }
 
     const cx = canvas.width / 2;
-    let flaskY = 320; 
+    let flaskY = 320;
     let neckY = 150;
 
     // --- 1. DRAW MAGNETIC STIRRER PLATE ---
     ctx.fillStyle = '#2c3e50';
     ctx.beginPath(); ctx.roundRect(cx - 100, flaskY + 10, 200, 60, 10); ctx.fill();
     ctx.fillStyle = '#bdc3c7';
-    ctx.beginPath(); ctx.ellipse(cx, flaskY + 10, 90, 20, 0, 0, Math.PI*2); ctx.fill();
-    
+    ctx.beginPath(); ctx.ellipse(cx, flaskY + 10, 90, 20, 0, 0, Math.PI * 2); ctx.fill();
+
     // Digital Stirrer Display
     ctx.fillStyle = '#000';
     ctx.fillRect(cx - 30, flaskY + 40, 60, 20);
@@ -4114,8 +4134,8 @@ function ck4Loop() {
     let fluidTopY = 240;
     let fluidRadius = 45;
 
-    ctx.beginPath(); ctx.ellipse(cx, flaskY, 65, 15, 0, 0, Math.PI*2);
-    ctx.fillStyle = ck4State.isBlue ? 'rgba(5, 5, 30, 0.95)' : 'rgba(230, 240, 255, 0.3)'; 
+    ctx.beginPath(); ctx.ellipse(cx, flaskY, 65, 15, 0, 0, Math.PI * 2);
+    ctx.fillStyle = ck4State.isBlue ? 'rgba(5, 5, 30, 0.95)' : 'rgba(230, 240, 255, 0.3)';
     ctx.fill();
 
     ctx.beginPath();
@@ -4134,7 +4154,7 @@ function ck4Loop() {
         ctx.quadraticCurveTo(cx, fluidTopY - 10, cx - fluidRadius, fluidTopY);
     } else {
         // Flat surface when stopped
-        ctx.ellipse(cx, fluidTopY, fluidRadius, 8, 0, 0, Math.PI*2);
+        ctx.ellipse(cx, fluidTopY, fluidRadius, 8, 0, 0, Math.PI * 2);
     }
     ctx.fill();
 
@@ -4194,7 +4214,7 @@ let ck5State = {
 // Expt 2: Acetone halved (5, 5, 5) -> Rate halved -> ~40s
 // Expt 3: HCl doubled (5, 10, 5) -> Rate doubles back -> ~20s
 // Expt 4: Iodine doubled (5, 5, 10) -> Rate same, but double iodine to consume -> ~80s
-const ck5TargetTimes = [20.0, 40.0, 20.0, 80.0]; 
+const ck5TargetTimes = [20.0, 40.0, 20.0, 80.0];
 
 function renderKineticsCK5Workspace() {
     ck5State = { selectedExpt: 0, timeSeconds: 0, colorAlpha: 1.0, isRunning: false, isComplete: false, lastTick: 0 };
@@ -4229,7 +4249,7 @@ function renderKineticsCK5Workspace() {
     ck5Loop();
 }
 
-window.resetCK5 = function() {
+window.resetCK5 = function () {
     ck5State.selectedExpt = parseInt(document.getElementById('ck5-expt-selector').value);
     ck5State.timeSeconds = 0; ck5State.colorAlpha = 1.0; ck5State.isRunning = false; ck5State.isComplete = false;
     let mixBtn = document.getElementById('btn-ck5-mix');
@@ -4238,7 +4258,7 @@ window.resetCK5 = function() {
     document.getElementById('ck5-timer-lcd').innerText = "0.0";
 };
 
-window.startCK5 = function() {
+window.startCK5 = function () {
     ck5State.isRunning = true; ck5State.lastTick = performance.now();
     let mixBtn = document.getElementById('btn-ck5-mix');
     mixBtn.disabled = true; mixBtn.style.background = '#475569'; mixBtn.style.cursor = 'not-allowed';
@@ -4249,15 +4269,15 @@ function ck5Loop() {
     const canvas = document.getElementById('canvas-ck5');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (ck5State.isRunning) {
         let dt = (performance.now() - ck5State.lastTick) / 1000;
         ck5State.lastTick = performance.now();
-        
+
         let simDt = dt * 1.5; // Slightly fast forward for UX
         ck5State.timeSeconds += simDt;
-        
+
         let targetTime = ck5TargetTimes[ck5State.selectedExpt];
         let fadeRate = 1.0 / targetTime;
         ck5State.colorAlpha -= (fadeRate * simDt);
@@ -4281,21 +4301,21 @@ function ck5Loop() {
     let alpha = 0.3 + (ck5State.colorAlpha * 0.65);
     ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
 
-    ctx.beginPath(); ctx.ellipse(cx, flaskY, 65, 15, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx, flaskY, 65, 15, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.moveTo(cx - 65, flaskY); ctx.lineTo(cx - fluidRadius, fluidTopY); ctx.lineTo(cx + fluidRadius, fluidTopY); ctx.lineTo(cx + 65, flaskY); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(cx, fluidTopY, fluidRadius, 8, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx, fluidTopY, fluidRadius, 8, 0, 0, Math.PI * 2); ctx.fill();
 
     // Swirl
     if (ck5State.isRunning) {
         ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1;
-        let swirl = Math.sin(performance.now() / 150) * (fluidRadius/3);
-        ctx.beginPath(); ctx.ellipse(cx + swirl, fluidTopY, fluidRadius*0.4, fluidRadius*0.1, 0, 0, Math.PI*2); ctx.stroke();
+        let swirl = Math.sin(performance.now() / 150) * (fluidRadius / 3);
+        ctx.beginPath(); ctx.ellipse(cx + swirl, fluidTopY, fluidRadius * 0.4, fluidRadius * 0.1, 0, 0, Math.PI * 2); ctx.stroke();
     }
 
     // Flask Glass
     ctx.strokeStyle = 'rgba(203, 213, 225, 0.8)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(cx - 20, neckY - 30); ctx.lineTo(cx - 20, neckY); ctx.quadraticCurveTo(cx - 20, neckY + 10, cx - 65, flaskY - 10); ctx.quadraticCurveTo(cx - 70, flaskY, cx - 60, flaskY + 5); ctx.quadraticCurveTo(cx, flaskY + 15, cx + 60, flaskY + 5); ctx.quadraticCurveTo(cx + 70, flaskY, cx + 65, flaskY - 10); ctx.quadraticCurveTo(cx + 20, neckY + 10, cx + 20, neckY); ctx.lineTo(cx + 20, neckY - 30); ctx.stroke();
-    
+
     ck5State.animId = requestAnimationFrame(ck5Loop);
 }
 
@@ -4354,28 +4374,28 @@ function renderKineticsCK6Workspace() {
     ck6Loop();
 }
 
-window.resetCK6 = function() {
+window.resetCK6 = function () {
     ck6State.selectedTemp = parseInt(document.getElementById('ck6-temp-selector').value);
     ck6State.currentTemp = 25.0; ck6State.timeSeconds = 0; ck6State.mgWidth = 40; ck6State.mgHeight = 12;
     ck6State.isHeating = false; ck6State.isRunning = false; ck6State.isComplete = false; ck6State.bubbles = [];
-    
+
     document.getElementById('btn-ck6-heat').disabled = false;
     document.getElementById('btn-ck6-heat').style.background = '#e74c3c';
     document.getElementById('btn-ck6-heat').innerHTML = `<i class="fas fa-fire"></i> Heat Water Bath`;
-    
+
     document.getElementById('btn-ck6-drop').disabled = true;
     document.getElementById('btn-ck6-drop').style.background = '#475569';
     document.getElementById('ck6-timer-lcd').innerText = "0.0";
 };
 
-window.heatCK6Bath = function() {
+window.heatCK6Bath = function () {
     ck6State.isHeating = true;
     let heatBtn = document.getElementById('btn-ck6-heat');
     heatBtn.disabled = true; heatBtn.style.background = '#475569';
     heatBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Heating...`;
 };
 
-window.dropMg = function() {
+window.dropMg = function () {
     ck6State.isRunning = true; ck6State.lastTick = performance.now();
     let dropBtn = document.getElementById('btn-ck6-drop');
     dropBtn.disabled = true; dropBtn.style.background = '#475569';
@@ -4386,13 +4406,13 @@ function ck6Loop() {
     const canvas = document.getElementById('canvas-ck6');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     const now = performance.now();
 
     // Heating
     if (ck6State.isHeating) {
-        ck6State.currentTemp += 0.25; 
-        document.getElementById('ck6-temp-lcd').innerText = (ck6State.currentTemp + (Math.random()*0.2-0.1)).toFixed(1);
+        ck6State.currentTemp += 0.25;
+        document.getElementById('ck6-temp-lcd').innerText = (ck6State.currentTemp + (Math.random() * 0.2 - 0.1)).toFixed(1);
         if (ck6State.currentTemp >= ck6State.selectedTemp) {
             ck6State.currentTemp = ck6State.selectedTemp; ck6State.isHeating = false;
             document.getElementById('ck6-temp-lcd').innerText = ck6State.currentTemp.toFixed(1);
@@ -4407,17 +4427,17 @@ function ck6Loop() {
         let dt = (now - ck6State.lastTick) / 1000; ck6State.lastTick = now;
         let simDt = dt * 2.0; // Fast forward
         ck6State.timeSeconds += simDt;
-        
+
         let targetTime = ck6TargetTimes[ck6State.selectedTemp];
         let decayRate = 1.0 / targetTime;
-        
+
         ck6State.mgWidth -= (40 * decayRate * simDt);
         ck6State.mgHeight -= (12 * decayRate * simDt);
 
         // Spawn Bubbles (Effervescence)
         if (ck6State.mgWidth > 0 && Math.random() < 0.6) {
             ck6State.bubbles.push({
-                x: (canvas.width/2) + (Math.random() * ck6State.mgWidth) - (ck6State.mgWidth/2),
+                x: (canvas.width / 2) + (Math.random() * ck6State.mgWidth) - (ck6State.mgWidth / 2),
                 y: 360, size: Math.random() * 3 + 1, speed: Math.random() * 2 + 1
             });
         }
@@ -4436,24 +4456,24 @@ function ck6Loop() {
     // Draw Water Bath
     ctx.fillStyle = 'rgba(112, 161, 255, 0.15)'; ctx.beginPath(); ctx.roundRect(cx - 100, 150, 200, 240, 10); ctx.fill();
     ctx.strokeStyle = '#a4b0be'; ctx.lineWidth = 2; ctx.stroke();
-    let bathY = 190; if(ck6State.isHeating) bathY += Math.sin(now/50)*2; // Boil
+    let bathY = 190; if (ck6State.isHeating) bathY += Math.sin(now / 50) * 2; // Boil
     ctx.fillStyle = 'rgba(112, 161, 255, 0.3)'; ctx.fillRect(cx - 98, bathY, 196, 390 - bathY);
 
     // Draw Boiling Tube
     ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-    ctx.beginPath(); ctx.moveTo(cx-25, 50); ctx.lineTo(cx+25, 50); ctx.lineTo(cx+25, 370); ctx.arc(cx, 370, 25, 0, Math.PI); ctx.lineTo(cx-25, 370); ctx.fill(); ctx.strokeStyle = '#ced6e0'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - 25, 50); ctx.lineTo(cx + 25, 50); ctx.lineTo(cx + 25, 370); ctx.arc(cx, 370, 25, 0, Math.PI); ctx.lineTo(cx - 25, 370); ctx.fill(); ctx.strokeStyle = '#ced6e0'; ctx.lineWidth = 3; ctx.stroke();
 
     // Draw Acid Fluid
-    ctx.fillStyle = `rgba(200, 214, 229, 0.4)`; 
-    ctx.beginPath(); ctx.moveTo(cx-23, 260); ctx.lineTo(cx+23, 260); ctx.lineTo(cx+23, 370); ctx.arc(cx, 370, 23, 0, Math.PI); ctx.fill();
+    ctx.fillStyle = `rgba(200, 214, 229, 0.4)`;
+    ctx.beginPath(); ctx.moveTo(cx - 23, 260); ctx.lineTo(cx + 23, 260); ctx.lineTo(cx + 23, 370); ctx.arc(cx, 370, 23, 0, Math.PI); ctx.fill();
 
     // Draw Magnesium Ribbon
     if (ck6State.isRunning || (!ck6State.isComplete && !ck6State.isRunning && ck6State.timeSeconds === 0 && !document.getElementById('btn-ck6-drop').disabled)) {
         let drawW = ck6State.mgWidth; let drawH = ck6State.mgHeight;
         if (drawW > 0) {
             ctx.fillStyle = '#95a5a6'; // Silver/grey metal
-            ctx.beginPath(); ctx.roundRect(cx - (drawW/2), 365 - drawH, drawW, drawH, 2); ctx.fill();
-            ctx.strokeStyle = '#7f8c8d'; ctx.lineWidth=1; ctx.stroke();
+            ctx.beginPath(); ctx.roundRect(cx - (drawW / 2), 365 - drawH, drawW, drawH, 2); ctx.fill();
+            ctx.strokeStyle = '#7f8c8d'; ctx.lineWidth = 1; ctx.stroke();
         }
     }
 
@@ -4461,8 +4481,8 @@ function ck6Loop() {
     ck6State.bubbles.forEach((b, i) => {
         b.y -= b.speed;
         b.x += Math.sin(b.y / 10) * 1.5; // Wiggle
-        ctx.beginPath(); ctx.arc(b.x, b.y, b.size, 0, Math.PI*2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)'; ctx.fill(); ctx.strokeStyle = 'rgba(200,200,200,0.9)'; ctx.lineWidth=0.5; ctx.stroke();
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)'; ctx.fill(); ctx.strokeStyle = 'rgba(200,200,200,0.9)'; ctx.lineWidth = 0.5; ctx.stroke();
         if (b.y < 260) { ck6State.bubbles.splice(i, 1); } // Pop at surface
     });
 
@@ -4475,13 +4495,13 @@ function ck6Loop() {
  * ==========================================================================
  */
 let qaState = {
-    selectedTube: 'A', 
+    selectedTube: 'A',
     selectedReagent: 'NaOH',
     activeReagents: [], // Tracks sequence: e.g., ['K2CrO4', 'NaOH']
     tubeLevel: 30, // Percentage full
-    solColor: 'rgba(230, 240, 255, 0.1)', 
-    pptColor: null, 
-    pptAmount: 0, 
+    solColor: 'rgba(230, 240, 255, 0.1)',
+    pptColor: null,
+    pptAmount: 0,
     litmusRedColor: '#e74c3c',   // Starts red
     litmusBlueColor: '#3498db',  // Starts blue
     litmusDipped: false,
@@ -4493,9 +4513,9 @@ let qaState = {
 const reactionMatrix = {
     'A': { // COPPER (II)
         baseColor: 'rgba(173, 216, 230, 0.5)', // Pale blue solution
-        'NaOH': { dropPpt: '#3498db', dropSol: null, excessPpt: '#3498db', excessSol: null, gas: null }, 
-        'NH3': { dropPpt: '#3498db', dropSol: null, excessPpt: null, excessSol: 'rgba(0, 0, 139, 0.9)', gas: null }, 
-        'Na2CO3': { dropPpt: '#1abc9c', dropSol: null, excessPpt: '#1abc9c', excessSol: null, gas: null }, 
+        'NaOH': { dropPpt: '#3498db', dropSol: null, excessPpt: '#3498db', excessSol: null, gas: null },
+        'NH3': { dropPpt: '#3498db', dropSol: null, excessPpt: null, excessSol: 'rgba(0, 0, 139, 0.9)', gas: null },
+        'Na2CO3': { dropPpt: '#1abc9c', dropSol: null, excessPpt: '#1abc9c', excessSol: null, gas: null },
         'K2CrO4': { dropPpt: '#a0522d', dropSol: 'rgba(241, 196, 15, 0.4)', excessPpt: '#a0522d', excessSol: 'rgba(241, 196, 15, 0.4)', gas: null }, // Brown ppt
         'K2CrO4+NaOH': { dropPpt: '#3498db', dropSol: 'rgba(241, 196, 15, 0.4)', excessPpt: '#3498db', excessSol: 'rgba(241, 196, 15, 0.4)', gas: null }, // SEQUENTIAL: NaOH displaces chromate, turns blue!
         'H2SO4': { dropPpt: null, dropSol: 'rgba(173, 216, 230, 0.5)', excessPpt: null, excessSol: null, gas: null },
@@ -4512,7 +4532,7 @@ const reactionMatrix = {
         'KSCN': { dropPpt: null, dropSol: 'rgba(139, 0, 0, 0.98)', excessPpt: null, excessSol: 'rgba(139, 0, 0, 0.98)', gas: null } // Blood red
     },
     'C': { // AMMONIUM
-        baseColor: 'rgba(230, 240, 255, 0.1)', 
+        baseColor: 'rgba(230, 240, 255, 0.1)',
         'NaOH': { dropPpt: null, dropSol: null, excessPpt: null, excessSol: null, gas: 'NH3' },
         'NH3': { dropPpt: null, dropSol: null, excessPpt: null, excessSol: null, gas: null },
         'Na2CO3': { dropPpt: null, dropSol: null, excessPpt: null, excessSol: null, gas: 'NH3' },
@@ -4575,7 +4595,7 @@ function renderQualitativeWorkspace() {
             </div>
         </div>
     `;
-    
+
     qaLoop();
 }
 
@@ -4597,30 +4617,30 @@ function initQAState() {
     };
 }
 
-window.changeQATube = function() { 
-    window.washQATube(); 
+window.changeQATube = function () {
+    window.washQATube();
 };
 
-window.changeQAReagent = function() { 
-    qaState.selectedReagent = document.getElementById('qa-reagent-selector').value; 
+window.changeQAReagent = function () {
+    qaState.selectedReagent = document.getElementById('qa-reagent-selector').value;
     // Re-enable dropwise button so students can add sequentially WITHOUT washing!
     document.getElementById('btn-qa-drop').disabled = false;
     document.getElementById('btn-qa-drop').style.background = '#2ecc71';
     document.getElementById('btn-qa-drop').style.cursor = 'pointer';
 };
 
-window.washQATube = function() {
+window.washQATube = function () {
     initQAState();
     document.getElementById('btn-qa-drop').disabled = false;
     document.getElementById('btn-qa-drop').style.background = '#2ecc71';
     document.getElementById('btn-qa-drop').style.cursor = 'pointer';
-    
+
     document.getElementById('btn-qa-excess').disabled = true;
     document.getElementById('btn-qa-excess').style.background = '#475569';
     document.getElementById('btn-qa-excess').style.cursor = 'not-allowed';
 };
 
-window.applyQAReagent = function(amount) {
+window.applyQAReagent = function (amount) {
     if (amount === 'drop') {
         if (!qaState.activeReagents.includes(qaState.selectedReagent)) {
             qaState.activeReagents.push(qaState.selectedReagent);
@@ -4630,61 +4650,61 @@ window.applyQAReagent = function(amount) {
     // Determine the reaction key (supports single or sequential like 'K2CrO4+NaOH')
     let reactionKey = qaState.activeReagents.join('+');
     let rxn = reactionMatrix[qaState.selectedTube][reactionKey];
-    
+
     // Fallback if combination doesn't exist, just use the latest reagent
     if (!rxn) {
         reactionKey = qaState.selectedReagent;
         rxn = reactionMatrix[qaState.selectedTube][reactionKey];
     }
-    
+
     if (amount === 'drop') {
         qaState.tubeLevel = Math.min(80, qaState.tubeLevel + 15);
         if (rxn && rxn.dropPpt) { qaState.pptColor = rxn.dropPpt; qaState.pptAmount = 25; }
         if (rxn && rxn.dropSol) { qaState.solColor = rxn.dropSol; }
-        
+
         document.getElementById('btn-qa-drop').disabled = true;
         document.getElementById('btn-qa-drop').style.background = '#475569';
         document.getElementById('btn-qa-drop').style.cursor = 'not-allowed';
-        
+
         document.getElementById('btn-qa-excess').disabled = false;
         document.getElementById('btn-qa-excess').style.background = '#3498db';
         document.getElementById('btn-qa-excess').style.cursor = 'pointer';
-    } 
+    }
     else if (amount === 'excess') {
         qaState.tubeLevel = Math.min(95, qaState.tubeLevel + 25);
-        if (rxn && rxn.excessPpt) { 
+        if (rxn && rxn.excessPpt) {
             qaState.pptColor = rxn.excessPpt; qaState.pptAmount = 45; // Precipitate grows
         } else {
             qaState.pptColor = null; qaState.pptAmount = 0; // Precipitate dissolves!
         }
         if (rxn && rxn.excessSol) { qaState.solColor = rxn.excessSol; }
-        
+
         document.getElementById('btn-qa-excess').disabled = true;
         document.getElementById('btn-qa-excess').style.background = '#475569';
         document.getElementById('btn-qa-excess').style.cursor = 'not-allowed';
     }
 };
 
-window.warmQATube = function() {
+window.warmQATube = function () {
     qaState.isWarming = true;
     qaState.litmusDipped = true;
-    
+
     // Reset colors to default before testing
     qaState.litmusRedColor = '#e74c3c';
     qaState.litmusBlueColor = '#3498db';
-    
+
     let reactionKey = qaState.activeReagents.join('+');
     let rxn = reactionMatrix[qaState.selectedTube][reactionKey] || reactionMatrix[qaState.selectedTube][qaState.selectedReagent];
-    
+
     // Evaluate Gas Evolution for both papers
     if (rxn && rxn.gas === 'NH3') {
         // Alkaline gas: Red turns Blue, Blue stays Blue
-        setTimeout(() => { qaState.litmusRedColor = '#3498db'; }, 1500); 
+        setTimeout(() => { qaState.litmusRedColor = '#3498db'; }, 1500);
     } else if (rxn && rxn.gas === 'effervescence') {
         // CO2 gas (weakly acidic): Blue turns pale red/orange, Red stays Red
-        setTimeout(() => { qaState.litmusBlueColor = '#e67e22'; }, 1500); 
+        setTimeout(() => { qaState.litmusBlueColor = '#e67e22'; }, 1500);
     }
-    
+
     setTimeout(() => { qaState.isWarming = false; qaState.litmusDipped = false; }, 4000);
 };
 
@@ -4692,7 +4712,7 @@ function qaLoop() {
     const canvas = document.getElementById('canvas-qa');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const cx = canvas.width / 2;
     const bottomY = 380;
@@ -4703,21 +4723,21 @@ function qaLoop() {
     // --- 1. DRAW FLUID ---
     let fluidH = (qaState.tubeLevel / 100) * tubeHeight;
     let fluidTop = bottomY - fluidH;
-    
+
     let solGrad = ctx.createLinearGradient(cx - radius, 0, cx + radius, 0);
-    let cRgb = qaState.solColor.match(/\d+(\.\d+)?/g) || [255,255,255,0.1];
-    solGrad.addColorStop(0, `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3])+0.2)})`);
+    let cRgb = qaState.solColor.match(/\d+(\.\d+)?/g) || [255, 255, 255, 0.1];
+    solGrad.addColorStop(0, `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3]) + 0.2)})`);
     solGrad.addColorStop(0.5, qaState.solColor);
-    solGrad.addColorStop(1, `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3])+0.2)})`);
+    solGrad.addColorStop(1, `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3]) + 0.2)})`);
 
     ctx.fillStyle = solGrad;
     ctx.beginPath();
     ctx.moveTo(cx - radius + 4, topY);
     ctx.lineTo(cx - radius + 4, bottomY - radius);
-    ctx.arc(cx, bottomY - radius, radius - 4, Math.PI, 0, true); 
+    ctx.arc(cx, bottomY - radius, radius - 4, Math.PI, 0, true);
     ctx.arc(cx, bottomY - radius, radius - 4, Math.PI, 0, false);
     ctx.lineTo(cx + radius - 4, topY);
-    
+
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(cx - radius + 4, fluidTop);
@@ -4726,10 +4746,10 @@ function qaLoop() {
     ctx.lineTo(cx + radius - 4, fluidTop);
     ctx.closePath();
     ctx.clip();
-    ctx.fillRect(cx - radius, fluidTop, radius*2, fluidH);
-    
-    ctx.beginPath(); ctx.ellipse(cx, fluidTop, radius - 4, 6, 0, 0, Math.PI*2);
-    ctx.fillStyle = `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3])+0.4)})`;
+    ctx.fillRect(cx - radius, fluidTop, radius * 2, fluidH);
+
+    ctx.beginPath(); ctx.ellipse(cx, fluidTop, radius - 4, 6, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3]) + 0.4)})`;
     ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1; ctx.stroke();
 
     // --- 2. DRAW PRECIPITATE ---
@@ -4737,55 +4757,55 @@ function qaLoop() {
         let pptH = (qaState.pptAmount / 100) * tubeHeight;
         let pptTop = bottomY - pptH;
         ctx.fillStyle = qaState.pptColor;
-        
+
         ctx.beginPath();
         ctx.moveTo(cx - radius + 5, bottomY - radius);
-        for(let px = cx - radius + 5; px <= cx + radius - 5; px += 5) {
-            ctx.lineTo(px, pptTop + Math.sin(px/5)*5 + Math.random()*3);
+        for (let px = cx - radius + 5; px <= cx + radius - 5; px += 5) {
+            ctx.lineTo(px, pptTop + Math.sin(px / 5) * 5 + Math.random() * 3);
         }
         ctx.lineTo(cx + radius - 5, bottomY - radius);
         ctx.arc(cx, bottomY - radius, radius - 5, 0, Math.PI, false);
         ctx.fill();
 
-        for(let i=0; i<40; i++) {
-            let px = cx - radius + 10 + Math.random()*(radius*2 - 20);
-            let py = pptTop - Math.random()*(fluidH - pptH);
-            py += (performance.now()/50) % (fluidH - pptH);
+        for (let i = 0; i < 40; i++) {
+            let px = cx - radius + 10 + Math.random() * (radius * 2 - 20);
+            let py = pptTop - Math.random() * (fluidH - pptH);
+            py += (performance.now() / 50) % (fluidH - pptH);
             if (py > pptTop) py -= (fluidH - pptH);
-            ctx.beginPath(); ctx.arc(px, py, Math.random()*2.5+1, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(px, py, Math.random() * 2.5 + 1, 0, Math.PI * 2); ctx.fill();
         }
     }
 
     // --- 3. DRAW BUBBLES ---
     let rxnKey = qaState.activeReagents.join('+');
     let rxn = reactionMatrix[qaState.selectedTube][rxnKey] || reactionMatrix[qaState.selectedTube][qaState.selectedReagent];
-    
+
     if (qaState.isWarming || (rxn && rxn.gas === 'effervescence')) {
         ctx.fillStyle = 'rgba(255,255,255,0.7)';
         ctx.strokeStyle = 'rgba(150,150,150,0.5)';
-        for(let i=0; i<25; i++) {
-            let bx = cx - 25 + Math.random()*50;
-            let by = bottomY - Math.random()*fluidH;
-            by -= (performance.now()/15) % fluidH; 
-            if (by < fluidTop) by = bottomY; 
-            ctx.beginPath(); ctx.arc(bx, by, Math.random()*3+1, 0, Math.PI*2); 
+        for (let i = 0; i < 25; i++) {
+            let bx = cx - 25 + Math.random() * 50;
+            let by = bottomY - Math.random() * fluidH;
+            by -= (performance.now() / 15) % fluidH;
+            if (by < fluidTop) by = bottomY;
+            ctx.beginPath(); ctx.arc(bx, by, Math.random() * 3 + 1, 0, Math.PI * 2);
             ctx.fill(); ctx.stroke();
         }
     }
-    ctx.restore(); 
+    ctx.restore();
 
     // --- 4. DRAW DUAL LITMUS PAPERS ---
     if (qaState.litmusDipped) {
         // Red Litmus Paper (Left Side)
         ctx.fillStyle = qaState.litmusRedColor;
-        ctx.fillRect(cx - 15, fluidTop - 80, 12, 70); 
-        ctx.fillStyle = 'rgba(0,0,0,0.15)'; 
+        ctx.fillRect(cx - 15, fluidTop - 80, 12, 70);
+        ctx.fillStyle = 'rgba(0,0,0,0.15)';
         ctx.fillRect(cx - 15, fluidTop - 30, 12, 20); // Wet mark
-        
+
         // Blue Litmus Paper (Right Side)
         ctx.fillStyle = qaState.litmusBlueColor;
-        ctx.fillRect(cx + 3, fluidTop - 80, 12, 70); 
-        ctx.fillStyle = 'rgba(0,0,0,0.15)'; 
+        ctx.fillRect(cx + 3, fluidTop - 80, 12, 70);
+        ctx.fillStyle = 'rgba(0,0,0,0.15)';
         ctx.fillRect(cx + 3, fluidTop - 30, 12, 20); // Wet mark
     }
 
@@ -4800,7 +4820,7 @@ function qaLoop() {
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.6)';
     ctx.lineWidth = 2;
     ctx.fillStyle = glassGrad;
-    
+
     ctx.beginPath();
     ctx.moveTo(cx - radius, topY);
     ctx.lineTo(cx - radius, bottomY - radius);
@@ -4808,25 +4828,25 @@ function qaLoop() {
     ctx.lineTo(cx + radius, topY);
     ctx.fill(); ctx.stroke();
 
-    ctx.beginPath(); ctx.ellipse(cx, topY, radius+4, 8, 0, 0, Math.PI*2); 
-    ctx.strokeStyle = 'rgba(203, 213, 225, 0.9)'; ctx.lineWidth=3; ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(cx, topY, radius+2, 6, 0, 0, Math.PI*2); 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth=1; ctx.stroke();
-    
+    ctx.beginPath(); ctx.ellipse(cx, topY, radius + 4, 8, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(203, 213, 225, 0.9)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, topY, radius + 2, 6, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth = 1; ctx.stroke();
+
     ctx.fillStyle = 'rgba(255,255,255,0.4)';
     ctx.beginPath();
     ctx.moveTo(cx - radius + 8, topY + 12);
     ctx.lineTo(cx - radius + 8, bottomY - radius);
-    ctx.arc(cx, bottomY - radius, radius - 8, Math.PI, Math.PI*0.75, false);
+    ctx.arc(cx, bottomY - radius, radius - 8, Math.PI, Math.PI * 0.75, false);
     ctx.lineTo(cx - radius + 14, topY + 12);
     ctx.fill();
 
     // --- 6. DRAW FLAME ---
     if (qaState.isWarming) {
-        ctx.fillStyle = 'rgba(231, 76, 60, 0.8)'; 
-        ctx.beginPath(); ctx.moveTo(cx-20, bottomY+15); ctx.quadraticCurveTo(cx, bottomY-25, cx+20, bottomY+15); ctx.quadraticCurveTo(cx, bottomY+30, cx-20, bottomY+15); ctx.fill();
-        ctx.fillStyle = 'rgba(241, 196, 15, 0.9)'; 
-        ctx.beginPath(); ctx.moveTo(cx-10, bottomY+15); ctx.quadraticCurveTo(cx, bottomY-5, cx+10, bottomY+15); ctx.quadraticCurveTo(cx, bottomY+25, cx-10, bottomY+15); ctx.fill();
+        ctx.fillStyle = 'rgba(231, 76, 60, 0.8)';
+        ctx.beginPath(); ctx.moveTo(cx - 20, bottomY + 15); ctx.quadraticCurveTo(cx, bottomY - 25, cx + 20, bottomY + 15); ctx.quadraticCurveTo(cx, bottomY + 30, cx - 20, bottomY + 15); ctx.fill();
+        ctx.fillStyle = 'rgba(241, 196, 15, 0.9)';
+        ctx.beginPath(); ctx.moveTo(cx - 10, bottomY + 15); ctx.quadraticCurveTo(cx, bottomY - 5, cx + 10, bottomY + 15); ctx.quadraticCurveTo(cx, bottomY + 25, cx - 10, bottomY + 15); ctx.fill();
     }
 
     qaState.animId = requestAnimationFrame(qaLoop);
@@ -4842,11 +4862,11 @@ let qaAdvState = {
     testId: 'A_i',
     stepIndex: 0,
     tubeLevel: 30,
-    solColor: 'rgba(230, 240, 255, 0.1)', 
-    pptColor: null, 
+    solColor: 'rgba(230, 240, 255, 0.1)',
+    pptColor: null,
     pptAmount: 0,
     mode: 'tube', // 'tube', 'flame', 'filter', 'pencil_flame', 'limewater', 'strong_heat', 'brown_ring'
-    flameColor: '#3498db', 
+    flameColor: '#3498db',
     animId: null
 };
 
@@ -4928,148 +4948,176 @@ const testProtocols = {
     },
 
     // === SALT D (Sodium Sulphite) ===
-    'D_a_i': { 
-        steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#f1c40f' }] 
+    'D_a_i': {
+        steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#f1c40f' }]
     },
-    'D_b_ii': { 
+    'D_b_ii': {
         steps: [
             { text: "Add dil H₂SO₄", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 },
-            { text: "Add K₂Cr₂O₇", sol: 'rgba(46, 204, 113, 0.6)', ppt: null, amt: 0 } 
+            { text: "Add K₂Cr₂O₇", sol: 'rgba(46, 204, 113, 0.6)', ppt: null, amt: 0 }
         ]
     },
-    'D_iii': { 
-        steps: [{ text: "Add conc HNO₃ & warm", mode: 'strong_heat', sol: 'rgba(230, 240, 255, 0.1)', gasColor: 'rgba(139, 69, 19, 0.6)' }] 
-    }, 
-    'D_iv': { 
-        steps: [{ text: "Add dil HCl (Route to Limewater)", mode: 'limewater', sol: 'rgba(230, 240, 255, 0.1)' }] 
+    'D_iii': {
+        steps: [{ text: "Add conc HNO₃ & warm", mode: 'strong_heat', sol: 'rgba(230, 240, 255, 0.1)', gasColor: 'rgba(139, 69, 19, 0.6)' }]
     },
-    'D_v': { 
+    'D_iv': {
+        steps: [{ text: "Add dil HCl (Route to Limewater)", mode: 'limewater', sol: 'rgba(230, 240, 255, 0.1)' }]
+    },
+    'D_v': {
         steps: [
-            { text: "Load Iodine Solution", sol: 'rgba(160, 82, 45, 0.6)', ppt: null, amt: 0 }, 
-            { text: "Add Salt D", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } 
+            { text: "Load Iodine Solution", sol: 'rgba(160, 82, 45, 0.6)', ppt: null, amt: 0 },
+            { text: "Add Salt D", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 }
         ]
     },
 
     // === SALT E (Calcium Nitrate) ===
     'E_i': { steps: [{ text: "Add NaOH", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 }] },
-    'E_ii': { steps: [{ text: "Add Na₂CO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 35 }] }, 
+    'E_ii': { steps: [{ text: "Add Na₂CO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 35 }] },
     'E_iii': { steps: [{ text: "Add Na₂SO₄", sol: 'rgba(230, 240, 255, 0.1)', ppt: 'rgba(255,255,255,0.4)', amt: 10 }] },
-    'E_iv': { steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#e74c3c' }] }, 
-    'E_v': { steps: [{ text: "Heat Strongly (Pyrex)", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#ffffff', amt: 5, gasColor: 'rgba(139, 69, 19, 0.8)' }] }, 
-    'E_vi': { 
+    'E_iv': { steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#e74c3c' }] },
+    'E_v': { steps: [{ text: "Heat Strongly (Pyrex)", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#ffffff', amt: 5, gasColor: 'rgba(139, 69, 19, 0.8)' }] },
+    'E_vi': {
         steps: [
-            { text: "Add Fresh FeSO₄", sol: 'rgba(173, 255, 173, 0.3)', ppt: null, amt: 0 }, 
-            { text: "Add conc H₂SO₄ down side", mode: 'brown_ring', sol: 'rgba(173, 255, 173, 0.3)' } 
+            { text: "Add Fresh FeSO₄", sol: 'rgba(173, 255, 173, 0.3)', ppt: null, amt: 0 },
+            { text: "Add conc H₂SO₄ down side", mode: 'brown_ring', sol: 'rgba(173, 255, 173, 0.3)' }
         ]
     },
 
     // === SALT F (Ammonium Iron(III) Sulphate) ===
-    'F_ci': { steps: [{ text: "Add NaOH & Warm", mode: 'tube', sol: 'rgba(245, 222, 179, 0.3)', ppt: '#8b4513', amt: 25 }] }, 
-    'F_cii': { 
+    'F_ci': { steps: [{ text: "Add NaOH & Warm", mode: 'tube', sol: 'rgba(245, 222, 179, 0.3)', ppt: '#8b4513', amt: 25 }] },
+    'F_cii': {
         steps: [
             { text: "Add NaOH", sol: 'rgba(245, 222, 179, 0.3)', ppt: '#8b4513', amt: 30 },
-            { text: "Add dil HCl", sol: 'rgba(245, 222, 179, 0.6)', ppt: null, amt: 0 } 
+            { text: "Add dil HCl", sol: 'rgba(245, 222, 179, 0.6)', ppt: null, amt: 0 }
         ]
     },
-    'F_ciii': { 
+    'F_ciii': {
         steps: [
             { text: "Add NaOH", sol: 'rgba(245, 222, 179, 0.3)', ppt: '#8b4513', amt: 20 },
-            { text: "Add BaCl₂", sol: 'rgba(245, 222, 179, 0.3)', ppt: '#e0cda7', amt: 40 } 
+            { text: "Add BaCl₂", sol: 'rgba(245, 222, 179, 0.3)', ppt: '#e0cda7', amt: 40 }
         ]
     },
-    'F_civ': { 
+    'F_civ': {
         steps: [
             { text: "Add HCl", sol: 'rgba(245, 222, 179, 0.5)', ppt: null, amt: 0 },
-            { text: "Add Zinc & Warm", mode: 'tube', sol: 'rgba(173, 255, 173, 0.4)', ppt: null, amt: 0 } 
+            { text: "Add Zinc & Warm", mode: 'tube', sol: 'rgba(173, 255, 173, 0.4)', ppt: null, amt: 0 }
         ]
     },
     // === SALT G (Iron II Sulphate) ===
     'G_a_i': { steps: [{ text: "Add NaOH", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#556b2f', amt: 30 }] }, // Dirty green ppt Fe(OH)2
-    'G_a_ii': { steps: [
-        { text: "Add dil H₂SO₄", sol: 'rgba(173, 255, 173, 0.3)', ppt: null, amt: 0 },
-        { text: "Add KMnO₄ dropwise", sol: 'rgba(148, 0, 211, 0.8)', ppt: null, amt: 0 }, // Purple temporarily
-        { text: "Wait for Reduction", sol: 'rgba(245, 222, 179, 0.4)', ppt: null, amt: 0 } // Fe2+ oxidizes to Fe3+ (yellow/brown), KMnO4 decolorizes!
-    ]},
+    'G_a_ii': {
+        steps: [
+            { text: "Add dil H₂SO₄", sol: 'rgba(173, 255, 173, 0.3)', ppt: null, amt: 0 },
+            { text: "Add KMnO₄ dropwise", sol: 'rgba(148, 0, 211, 0.8)', ppt: null, amt: 0 }, // Purple temporarily
+            { text: "Wait for Reduction", sol: 'rgba(245, 222, 179, 0.4)', ppt: null, amt: 0 } // Fe2+ oxidizes to Fe3+ (yellow/brown), KMnO4 decolorizes!
+        ]
+    },
 
     // === SALT H (Lead II Carbonate) ===
     'H_b_i': { steps: [{ text: "Add dil HNO₃", mode: 'effervescence', sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 }] }, // Effervescence (CO2), dissolves
-    'H_b_ii': { steps: [
-        { text: "Add NaOH dropwise", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 }, // White ppt Pb(OH)2
-        { text: "Add excess NaOH", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Dissolves
-    ]},
+    'H_b_ii': {
+        steps: [
+            { text: "Add NaOH dropwise", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 }, // White ppt Pb(OH)2
+            { text: "Add excess NaOH", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Dissolves
+        ]
+    },
     'H_b_iii': { steps: [{ text: "Add dil H₂SO₄", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 40 }] }, // Heavy white ppt PbSO4
-    'H_b_iv': { steps: [
-        { text: "Add aq NH₃ dropwise", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 },
-        { text: "Add excess NH₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 } // Insoluble in excess NH3
-    ]},
-    'H_b_v': { steps: [
-        { text: "Heat Strongly (Solid)", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#a0522d', amt: 5, gasColor: 'rgba(0,0,0,0)' }, // PbO is brown/orange when HOT
-        { text: "Allow to Cool", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#f1c40f', amt: 5, gasColor: 'rgba(0,0,0,0)' }, // PbO turns yellow when COLD
-        { text: "Add dil HCl", mode: 'tube', sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Dissolves
-    ]},
+    'H_b_iv': {
+        steps: [
+            { text: "Add aq NH₃ dropwise", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 },
+            { text: "Add excess NH₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 } // Insoluble in excess NH3
+        ]
+    },
+    'H_b_v': {
+        steps: [
+            { text: "Heat Strongly (Solid)", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#a0522d', amt: 5, gasColor: 'rgba(0,0,0,0)' }, // PbO is brown/orange when HOT
+            { text: "Allow to Cool", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#f1c40f', amt: 5, gasColor: 'rgba(0,0,0,0)' }, // PbO turns yellow when COLD
+            { text: "Add dil HCl", mode: 'tube', sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Dissolves
+        ]
+    },
 
     // === SALT I (Potassium Dichromate) ===
     'I_c_i': { steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#9b59b6' }] }, // Lilac (K)
     'I_c_ii': { steps: [{ text: "Add dil HCl", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 }] }, // Remains orange
     'I_c_iii': { steps: [{ text: "Add aq AgNO₃", sol: 'rgba(230, 126, 34, 0.5)', ppt: '#8b0000', amt: 30 }] }, // Dark red ppt Ag2CrO4
-    'I_c_iv': { steps: [
-        { text: "Add dil H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
-        { text: "Add aq Na₂SO₃", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Dichromate reduced to Green Cr3+
-    ]},
-    'I_c_v': { steps: [
-        { text: "Add NaOH dropwise", sol: 'rgba(46, 204, 113, 0.4)', ppt: '#2ecc71', amt: 25 }, // Green ppt Cr(OH)3
-        { text: "Add excess NaOH", sol: 'rgba(46, 204, 113, 0.8)', ppt: null, amt: 0 } // Dissolves to green solution
-    ]},
+    'I_c_iv': {
+        steps: [
+            { text: "Add dil H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
+            { text: "Add aq Na₂SO₃", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Dichromate reduced to Green Cr3+
+        ]
+    },
+    'I_c_v': {
+        steps: [
+            { text: "Add NaOH dropwise", sol: 'rgba(46, 204, 113, 0.4)', ppt: '#2ecc71', amt: 25 }, // Green ppt Cr(OH)3
+            { text: "Add excess NaOH", sol: 'rgba(46, 204, 113, 0.8)', ppt: null, amt: 0 } // Dissolves to green solution
+        ]
+    },
 
     // === SALT J (Copper II Nitrate) ===
     'J_d_i': { steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#1abc9c' }] }, // Blue-Green (Cu)
-    'J_d_ii_iii': { steps: [
-        { text: "Add dil H₂SO₄ & KI", sol: 'rgba(160, 82, 45, 0.8)', ppt: '#f8fafc', amt: 25 }, // Brown Iodine + White CuI ppt
-        { text: "Add Starch", sol: 'rgba(5, 5, 30, 0.95)', ppt: '#f8fafc', amt: 25 }, // Blue-black complex + White ppt hidden inside
-        { text: "Add excess Na₂S₂O₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#f8fafc', amt: 25 } // Iodine reduced to colorless, revealing the white CuI ppt!
-    ]},
+    'J_d_ii_iii': {
+        steps: [
+            { text: "Add dil H₂SO₄ & KI", sol: 'rgba(160, 82, 45, 0.8)', ppt: '#f8fafc', amt: 25 }, // Brown Iodine + White CuI ppt
+            { text: "Add Starch", sol: 'rgba(5, 5, 30, 0.95)', ppt: '#f8fafc', amt: 25 }, // Blue-black complex + White ppt hidden inside
+            { text: "Add excess Na₂S₂O₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#f8fafc', amt: 25 } // Iodine reduced to colorless, revealing the white CuI ppt!
+        ]
+    },
 
     // === SALT K (Zinc Carbonate) ===
-    'K_a_i': { steps: [
-        { text: "Heat Strongly (Solid)", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#f1c40f', amt: 5, gasColor: 'rgba(0,0,0,0)' }, // ZnO is yellow hot
-        { text: "Allow to Cool", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#ffffff', amt: 5, gasColor: 'rgba(0,0,0,0)' } // ZnO is white cold
-    ]},
+    'K_a_i': {
+        steps: [
+            { text: "Heat Strongly (Solid)", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#f1c40f', amt: 5, gasColor: 'rgba(0,0,0,0)' }, // ZnO is yellow hot
+            { text: "Allow to Cool", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#ffffff', amt: 5, gasColor: 'rgba(0,0,0,0)' } // ZnO is white cold
+        ]
+    },
     'K_a_ii': { steps: [{ text: "Add dil HCl", mode: 'effervescence', sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 }] }, // Effervescence, dissolves
-    'K_a_iii': { steps: [
-        { text: "Add NaOH dropwise", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 30 }, // White ppt Zn(OH)2
-        { text: "Add excess NaOH", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Dissolves (Amphoteric)
-    ]},
-    'K_a_iv': { steps: [
-        { text: "Add NH₃ dropwise", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 30 }, // White ppt Zn(OH)2
-        { text: "Add excess NH₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Dissolves (Amphoteric)
-    ]},
+    'K_a_iii': {
+        steps: [
+            { text: "Add NaOH dropwise", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 30 }, // White ppt Zn(OH)2
+            { text: "Add excess NaOH", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Dissolves (Amphoteric)
+        ]
+    },
+    'K_a_iv': {
+        steps: [
+            { text: "Add NH₃ dropwise", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 30 }, // White ppt Zn(OH)2
+            { text: "Add excess NH₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Dissolves (Amphoteric)
+        ]
+    },
 
     // === SALT L (Calcium Chloride) ===
     'L_b_i': { steps: [{ text: "Heat Strongly", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#ffffff', amt: 5 }] }, // White residue
     'L_b_ii': { steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#e74c3c' }] }, // Brick red (Ca)
     'L_b_iii': { steps: [{ text: "Add Conc H₂SO₄", mode: 'effervescence', sol: 'rgba(230, 240, 255, 0.1)', gasColor: 'rgba(255,255,255,0.4)' }] }, // White HCl fumes
-    'L_b_iv': { steps: [
-        { text: "Add AgNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 30 }, // White ppt AgCl
-        { text: "Add dil HNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 30 }, // Insoluble
-        { text: "Add Conc NH₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Soluble!
-    ]},
+    'L_b_iv': {
+        steps: [
+            { text: "Add AgNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 30 }, // White ppt AgCl
+            { text: "Add dil HNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 30 }, // Insoluble
+            { text: "Add Conc NH₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Soluble!
+        ]
+    },
 
     // === SALT M (Ammonium Iron II Sulphate) ===
     'M_c_i': { steps: [{ text: "Add NaOH & Warm", mode: 'dual_litmus', sol: 'rgba(173, 255, 173, 0.3)', ppt: '#556b2f', amt: 25 }] }, // NH3 gas, green ppt
-    'M_c_ii': { steps: [
-        { text: "Add BaCl₂", sol: 'rgba(173, 255, 173, 0.3)', ppt: '#ffffff', amt: 30 }, // White ppt BaSO4
-        { text: "Add dil HCl", sol: 'rgba(173, 255, 173, 0.3)', ppt: '#ffffff', amt: 30 } // Insoluble
-    ]},
-    'M_c_iii': { steps: [
-        { text: "Add NH₃ dropwise", sol: 'rgba(173, 255, 173, 0.3)', ppt: '#556b2f', amt: 20 },
-        { text: "Add excess NH₃", sol: 'rgba(173, 255, 173, 0.3)', ppt: '#556b2f', amt: 30 } // Insoluble green ppt
-    ]},
-    'M_c_iv': { steps: [
-        { text: "Add dil H₂SO₄", sol: 'rgba(173, 255, 173, 0.1)', ppt: null, amt: 0 },
-        { text: "Add KMnO₄", sol: 'rgba(245, 222, 179, 0.4)', ppt: null, amt: 0 }, // Fe2+ oxidized to Fe3+ (yellow), KMnO4 decolorized
-        { text: "Test d(i): Add NaOH to excess", sol: 'rgba(245, 222, 179, 0.2)', ppt: '#8b4513', amt: 30 }, // Now gives BROWN Fe(OH)3 ppt instead of green!
-        { text: "Test d(ii): Add KSCN", sol: 'rgba(139, 0, 0, 0.98)', ppt: null, amt: 0 } // Blood red Fe(SCN)3 complex!
-    ]},
+    'M_c_ii': {
+        steps: [
+            { text: "Add BaCl₂", sol: 'rgba(173, 255, 173, 0.3)', ppt: '#ffffff', amt: 30 }, // White ppt BaSO4
+            { text: "Add dil HCl", sol: 'rgba(173, 255, 173, 0.3)', ppt: '#ffffff', amt: 30 } // Insoluble
+        ]
+    },
+    'M_c_iii': {
+        steps: [
+            { text: "Add NH₃ dropwise", sol: 'rgba(173, 255, 173, 0.3)', ppt: '#556b2f', amt: 20 },
+            { text: "Add excess NH₃", sol: 'rgba(173, 255, 173, 0.3)', ppt: '#556b2f', amt: 30 } // Insoluble green ppt
+        ]
+    },
+    'M_c_iv': {
+        steps: [
+            { text: "Add dil H₂SO₄", sol: 'rgba(173, 255, 173, 0.1)', ppt: null, amt: 0 },
+            { text: "Add KMnO₄", sol: 'rgba(245, 222, 179, 0.4)', ppt: null, amt: 0 }, // Fe2+ oxidized to Fe3+ (yellow), KMnO4 decolorized
+            { text: "Test d(i): Add NaOH to excess", sol: 'rgba(245, 222, 179, 0.2)', ppt: '#8b4513', amt: 30 }, // Now gives BROWN Fe(OH)3 ppt instead of green!
+            { text: "Test d(ii): Add KSCN", sol: 'rgba(139, 0, 0, 0.98)', ppt: null, amt: 0 } // Blood red Fe(SCN)3 complex!
+        ]
+    },
 
     // === SALT N (Sodium Carbonate) ===
     'N_a': { steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#f1c40f' }] }, // Yellow (Na)
@@ -5081,97 +5129,123 @@ const testProtocols = {
     'O_c': { steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#e74c3c' }] }, // Red (Ca) dominates
     'O_d_i': { steps: [{ text: "Boil & Filter Mixture", mode: 'filter', sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 }] }, // White residue (CaCO3), clear filtrate (NaCl)
     'O_d_ii': { steps: [{ text: "Test Residue + dil HCl", mode: 'effervescence', sol: 'rgba(230, 240, 255, 0.1)' }] }, // Effervescence from Carbonate
-    'O_d_iii': { steps: [
-        { text: "Test Filtrate + AgNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 }, // White ppt AgCl
-        { text: "Add dil HNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 } // Insoluble
-    ]},
+    'O_d_iii': {
+        steps: [
+            { text: "Test Filtrate + AgNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 }, // White ppt AgCl
+            { text: "Add dil HNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#ffffff', amt: 25 } // Insoluble
+        ]
+    },
 
     // === SALT P (Potassium Bromide) ===
     'P_e_i': { steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#9b59b6' }] }, // Lilac (K)
     'P_e_ii': { steps: [{ text: "Add Conc H₂SO₄", mode: 'effervescence', sol: 'rgba(230, 240, 255, 0.1)', gasColor: 'rgba(160, 82, 45, 0.5)' }] }, // Brown fumes (Br2)
-    'P_e_iii': { steps: [
-        { text: "Add AgNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#f5f5dc', amt: 25 }, // Cream ppt AgBr
-        { text: "Add dil HNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#f5f5dc', amt: 25 }, // Insoluble
-        { text: "Add Conc NH₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Soluble!
-    ]},
+    'P_e_iii': {
+        steps: [
+            { text: "Add AgNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#f5f5dc', amt: 25 }, // Cream ppt AgBr
+            { text: "Add dil HNO₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: '#f5f5dc', amt: 25 }, // Insoluble
+            { text: "Add Conc NH₃", sol: 'rgba(230, 240, 255, 0.1)', ppt: null, amt: 0 } // Soluble!
+        ]
+    },
     // === LIQUID Q (Primary Alcohol / Propan-1-ol) ===
     'Q_i': { steps: [{ text: "Add PCl₅ in Fume Cupboard", mode: 'fume_cupboard', sol: 'rgba(255,255,255,0.1)', gasColor: 'rgba(255,255,255,0.8)' }] }, // Steamy white fumes
     'Q_ii': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#3498db' }] }, // Clean blue flame
     'Q_iii': { steps: [{ text: "Esterification & Pour into Water", mode: 'esterification', sol: 'rgba(255,255,255,0.2)', smell: true }] }, // Sweet fruity smell
-    'Q_iv': { steps: [
-        { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
-        { text: "Warm Gently", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Primary oxidizes: Orange to Green
-    ]},
+    'Q_iv': {
+        steps: [
+            { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
+            { text: "Warm Gently", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Primary oxidizes: Orange to Green
+        ]
+    },
     'Q_v': { steps: [{ text: "Iodoform Test (KI + NaClO)", mode: 'iodoform', sol: 'rgba(241, 196, 15, 0.3)', ppt: null, amt: 0 }] }, // Negative (No yellow ppt)
 
     // === LIQUID R (Secondary Alcohol / Propan-2-ol) ===
-    'R_i': { steps: [{ text: "Add PCl₅ in Fume Cupboard", mode: 'fume_cupboard', sol: 'rgba(255,255,255,0.1)', gasColor: 'rgba(255,255,255,0.8)' }] }, 
-    'R_ii': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#3498db' }] }, 
-    'R_iii': { steps: [{ text: "Esterification & Pour into Water", mode: 'esterification', sol: 'rgba(255,255,255,0.2)', smell: true }] }, 
-    'R_iv': { steps: [
-        { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
-        { text: "Warm Gently", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Secondary oxidizes: Orange to Green
-    ]},
+    'R_i': { steps: [{ text: "Add PCl₅ in Fume Cupboard", mode: 'fume_cupboard', sol: 'rgba(255,255,255,0.1)', gasColor: 'rgba(255,255,255,0.8)' }] },
+    'R_ii': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#3498db' }] },
+    'R_iii': { steps: [{ text: "Esterification & Pour into Water", mode: 'esterification', sol: 'rgba(255,255,255,0.2)', smell: true }] },
+    'R_iv': {
+        steps: [
+            { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
+            { text: "Warm Gently", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Secondary oxidizes: Orange to Green
+        ]
+    },
     'R_v': { steps: [{ text: "Iodoform Test (KI + NaClO)", mode: 'iodoform', sol: 'rgba(241, 196, 15, 0.3)', ppt: '#f1c40f', amt: 25 }] }, // Positive (Yellow CHI3 ppt)
 
     // === LIQUID S (Tertiary Alcohol / tert-Butanol) ===
-    'S_i': { steps: [{ text: "Add PCl₅ in Fume Cupboard", mode: 'fume_cupboard', sol: 'rgba(255,255,255,0.1)', gasColor: 'rgba(255,255,255,0.8)' }] }, 
+    'S_i': { steps: [{ text: "Add PCl₅ in Fume Cupboard", mode: 'fume_cupboard', sol: 'rgba(255,255,255,0.1)', gasColor: 'rgba(255,255,255,0.8)' }] },
     'S_ii': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#f1c40f' }] }, // Slightly yellower flame
     'S_iii': { steps: [{ text: "Esterification & Pour into Water", mode: 'esterification', sol: 'rgba(255,255,255,0.2)', smell: false }] }, // No smell (too slow)
-    'S_iv': { steps: [
-        { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
-        { text: "Warm Gently", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 } // Tertiary does NOT oxidize: Stays Orange
-    ]},
+    'S_iv': {
+        steps: [
+            { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
+            { text: "Warm Gently", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 } // Tertiary does NOT oxidize: Stays Orange
+        ]
+    },
     'S_v': { steps: [{ text: "Iodoform Test (KI + NaClO)", mode: 'iodoform', sol: 'rgba(241, 196, 15, 0.3)', ppt: null, amt: 0 }] }, // Negative
-    
+
     // === COMPOUND T (Ethanal) ===
     'T_i': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#3498db' }] }, // Clean flame
     'T_ii': { steps: [{ text: "Water + Litmus", mode: 'dual_litmus', sol: 'rgba(255,255,255,0.1)' }] }, // Soluble, neutral
-    'T_iii': { steps: [
-        { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
-        { text: "Warm Mixture", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Oxidizes to acetic acid: Orange to Green
-    ]},
+    'T_iii': {
+        steps: [
+            { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
+            { text: "Warm Mixture", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Oxidizes to acetic acid: Orange to Green
+        ]
+    },
     'T_iv': { steps: [{ text: "Iodoform Test (I₂ + NaOH)", mode: 'iodoform', sol: 'rgba(241, 196, 15, 0.3)', ppt: '#f1c40f', amt: 25 }] }, // Positive (Yellow CHI3 ppt)
-    'T_v': { steps: [
-        { text: "Prepare Tollen's Reagent", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 }, 
-        { text: "Add T & Heat in Bath", mode: 'silver_mirror', sol: 'rgba(255,255,255,0.1)' } // Silver Mirror!
-    ]},
+    'T_v': {
+        steps: [
+            { text: "Prepare Tollen's Reagent", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 },
+            { text: "Add T & Heat in Bath", mode: 'silver_mirror', sol: 'rgba(255,255,255,0.1)' } // Silver Mirror!
+        ]
+    },
 
     // === COMPOUND U (Propanone/Acetone) ===
-    'U_i': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#3498db' }] }, 
+    'U_i': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#3498db' }] },
     'U_ii': { steps: [{ text: "Add 2,4-DNPH", sol: 'rgba(230, 126, 34, 0.4)', ppt: '#e67e22', amt: 30 }] }, // Orange ppt (Carbonyl)
-    'U_iii': { steps: [
-        { text: "Add Fehling's Solution", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 }, // Deep blue
-        { text: "Heat", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 } // Negative! Stays blue (ketone)
-    ]},
+    'U_iii': {
+        steps: [
+            { text: "Add Fehling's Solution", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 }, // Deep blue
+            { text: "Heat", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 } // Negative! Stays blue (ketone)
+        ]
+    },
     'U_iv': { steps: [{ text: "Iodoform Test (KI + NaClO)", mode: 'iodoform', sol: 'rgba(241, 196, 15, 0.3)', ppt: '#f1c40f', amt: 25 }] }, // Positive (Yellow CHI3 ppt)
-    'U_v': { steps: [
-        { text: "Filter (iv)", mode: 'filter', sol: 'rgba(255,255,255,0.1)', ppt: '#f1c40f', amt: 25 }, // Clear filtrate (contains acetate)
-        { text: "Add neutral FeCl₃ to Filtrate", mode: 'tube', sol: 'rgba(139, 69, 19, 0.8)', ppt: null, amt: 0 } // Red-brown solution (Acetate test)
-    ]},
+    'U_v': {
+        steps: [
+            { text: "Filter (iv)", mode: 'filter', sol: 'rgba(255,255,255,0.1)', ppt: '#f1c40f', amt: 25 }, // Clear filtrate (contains acetate)
+            { text: "Add neutral FeCl₃ to Filtrate", mode: 'tube', sol: 'rgba(139, 69, 19, 0.8)', ppt: null, amt: 0 } // Red-brown solution (Acetate test)
+        ]
+    },
 
     // === COMPOUND V (Benzaldehyde) ===
     'V_i': { steps: [{ text: "Add 2,4-DNPH", sol: 'rgba(230, 126, 34, 0.4)', ppt: '#e67e22', amt: 30 }] }, // Orange ppt (Carbonyl)
-    'V_ii': { steps: [
-        { text: "Add KMnO₄ & H₂SO₄", sol: 'rgba(148, 0, 211, 0.8)', ppt: null, amt: 0 },
-        { text: "Warm Mixture", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 } // Decolorizes (Oxidizes to benzoic acid)
-    ]},
+    'V_ii': {
+        steps: [
+            { text: "Add KMnO₄ & H₂SO₄", sol: 'rgba(148, 0, 211, 0.8)', ppt: null, amt: 0 },
+            { text: "Warm Mixture", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 } // Decolorizes (Oxidizes to benzoic acid)
+        ]
+    },
     'V_iii': { steps: [{ text: "Iodoform Test (I₂ + NaOH)", mode: 'iodoform', sol: 'rgba(241, 196, 15, 0.3)', ppt: null, amt: 0 }] }, // Negative
-    'V_iv': { steps: [
-        { text: "Prepare Tollen's Reagent", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 }, 
-        { text: "Add V & Heat in Bath", mode: 'silver_mirror', sol: 'rgba(255,255,255,0.1)' } // Silver Mirror!
-    ]},
-    'V_v': { steps: [
-        { text: "Add Fehling's Solution", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 }, 
-        { text: "Heat", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 } // Negative! Aromatic aldehydes do not reduce Fehling's easily.
-    ]},
+    'V_iv': {
+        steps: [
+            { text: "Prepare Tollen's Reagent", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 },
+            { text: "Add V & Heat in Bath", mode: 'silver_mirror', sol: 'rgba(255,255,255,0.1)' } // Silver Mirror!
+        ]
+    },
+    'V_v': {
+        steps: [
+            { text: "Add Fehling's Solution", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 },
+            { text: "Heat", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 } // Negative! Aromatic aldehydes do not reduce Fehling's easily.
+        ]
+    },
     'V_vi': { steps: [{ text: "Stand on Watch Glass", mode: 'watch_glass', smell: true }] }, // Evaporates to white benzoic acid crystals, smells of almonds
     // === SOLID W (Phenol) ===
-    'W_i': { steps: [{ text: "Stand & Smell", mode: 'watch_glass', smell: true, smellText: "♨️ Distinct 'Carbolic' Odour" }] }, 
-    'W_ii': { steps: [
-        { text: "Add neutral FeCl₃", sol: 'rgba(75, 0, 130, 0.95)', ppt: null, amt: 0 }, // DEEP VIOLET COMPLEX!
-        { text: "Heat", sol: 'rgba(75, 0, 130, 0.95)', ppt: null, amt: 0 } // Remains violet
-    ]},
+    'W_i': { steps: [{ text: "Stand & Smell", mode: 'watch_glass', smell: true, smellText: "♨️ Distinct 'Carbolic' Odour" }] },
+    'W_ii': {
+        steps: [
+            { text: "Add neutral FeCl₃", sol: 'rgba(75, 0, 130, 0.95)', ppt: null, amt: 0 }, // DEEP VIOLET COMPLEX!
+            { text: "Heat", sol: 'rgba(75, 0, 130, 0.95)', ppt: null, amt: 0 } // Remains violet
+        ]
+    },
     'W_iii': { steps: [{ text: "Water + Litmus", mode: 'dual_litmus', sol: 'rgba(255,255,255,0.1)' }] }, // Blue turns Red (Weak acid)
     'W_iv': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#e67e22', sooty: true }] }, // Aromatic = Sooty, smoky flame
 
@@ -5180,20 +5254,24 @@ const testProtocols = {
     'X_ii': { steps: [{ text: "Heat Strongly (Ignite Gas)", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#ffffff', amt: 5, gasFlame: '#3498db' }] }, // Evolves CO which burns with a pale blue flame at the mouth
     'X_iii': { steps: [{ text: "Add Conc H₂SO₄", mode: 'effervescence', sol: 'rgba(255,255,255,0.1)', gasColor: 'rgba(255,255,255,0)' }] }, // Evolves CO and CO2 (colorless)
     'X_iv': { steps: [{ text: "Water + Litmus", mode: 'dual_litmus', sol: 'rgba(255,255,255,0.1)' }] }, // Neutral/slightly alkaline
-    'X_v': { steps: [
-        { text: "Add neutral FeCl₃", sol: 'rgba(245, 222, 179, 0.3)', ppt: null, amt: 0 }, // Pale yellow (iron color)
-        { text: "Heat", sol: 'rgba(245, 222, 179, 0.3)', ppt: null, amt: 0 } // Negative for violet complex
-    ]},
+    'X_v': {
+        steps: [
+            { text: "Add neutral FeCl₃", sol: 'rgba(245, 222, 179, 0.3)', ppt: null, amt: 0 }, // Pale yellow (iron color)
+            { text: "Heat", sol: 'rgba(245, 222, 179, 0.3)', ppt: null, amt: 0 } // Negative for violet complex
+        ]
+    },
 
     // === SOLID Y (Sodium Benzoate) ===
     'Y_i': { steps: [{ text: "Pencil Flame Test", mode: 'pencil_flame', flame: '#f1c40f', sooty: true }] }, // Yellow (Na) BUT sooty due to aromatic ring
     'Y_ii': { steps: [{ text: "Add Conc H₂SO₄", mode: 'tube', sol: 'rgba(255,255,255,0.1)', ppt: '#ffffff', amt: 30 }] }, // White ppt of benzoic acid forms
     'Y_iii': { steps: [{ text: "Heat with Soda Lime", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#ffffff', amt: 15, gasFlame: '#e67e22', sooty: true }] }, // Decarboxylates to Benzene, which burns very sooty at the mouth
     'Y_iv': { steps: [{ text: "Water + Litmus", mode: 'dual_litmus', sol: 'rgba(255,255,255,0.1)' }] }, // Alkaline (salt of strong base/weak acid) turns red litmus blue
-    'Y_v': { steps: [
-        { text: "Add neutral FeCl₃", sol: 'rgba(245, 222, 179, 0.3)', ppt: '#d2b48c', amt: 30 }, // Buff/flesh-colored precipitate of basic iron(III) benzoate
-        { text: "Heat", sol: 'rgba(245, 222, 179, 0.3)', ppt: '#d2b48c', amt: 30 } 
-    ]},
+    'Y_v': {
+        steps: [
+            { text: "Add neutral FeCl₃", sol: 'rgba(245, 222, 179, 0.3)', ppt: '#d2b48c', amt: 30 }, // Buff/flesh-colored precipitate of basic iron(III) benzoate
+            { text: "Heat", sol: 'rgba(245, 222, 179, 0.3)', ppt: '#d2b48c', amt: 30 }
+        ]
+    },
     // === COMPOUND AA (Ethanoic Acid) ===
     'AA_i': { steps: [{ text: "Esterification & Smell", mode: 'esterification', sol: 'rgba(255,255,255,0.1)', smell: true }] },
     'AA_ii': { steps: [{ text: "Water + Litmus", mode: 'dual_litmus', sol: 'rgba(255,255,255,0.1)' }] }, // Blue turns red (acid)
@@ -5202,29 +5280,37 @@ const testProtocols = {
     // === COMPOUND BB (Benzaldehyde) ===
     'BB_i': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#e67e22', sooty: true }] }, // Aromatic sooty flame
     'BB_ii': { steps: [{ text: "Add 2,4-DNPH", sol: 'rgba(230, 126, 34, 0.4)', ppt: '#e67e22', amt: 30 }] }, // Orange ppt
-    'BB_iii': { steps: [
-        { text: "Prepare Tollen's Reagent", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 }, 
-        { text: "Add BB & Heat", mode: 'silver_mirror', sol: 'rgba(255,255,255,0.1)' } // Silver Mirror
-    ]},
-    'BB_iv': { steps: [
-        { text: "Add Conc NaOH & Warm", sol: 'rgba(245, 222, 179, 0.2)', ppt: null, amt: 0 }, // Cannizzaro (dissolves)
-        { text: "Add Conc HCl", sol: 'rgba(245, 222, 179, 0.2)', ppt: '#ffffff', amt: 35 } // Heavy white ppt of Benzoic Acid!
-    ]},
+    'BB_iii': {
+        steps: [
+            { text: "Prepare Tollen's Reagent", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 },
+            { text: "Add BB & Heat", mode: 'silver_mirror', sol: 'rgba(255,255,255,0.1)' } // Silver Mirror
+        ]
+    },
+    'BB_iv': {
+        steps: [
+            { text: "Add Conc NaOH & Warm", sol: 'rgba(245, 222, 179, 0.2)', ppt: null, amt: 0 }, // Cannizzaro (dissolves)
+            { text: "Add Conc HCl", sol: 'rgba(245, 222, 179, 0.2)', ppt: '#ffffff', amt: 35 } // Heavy white ppt of Benzoic Acid!
+        ]
+    },
 
     // === COMPOUND CC (Benzyl Alcohol) ===
     'CC_i': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#e67e22', sooty: true }] }, // Aromatic sooty
     'CC_ii': { steps: [{ text: "Add PCl₅ in Fume Cupboard", mode: 'fume_cupboard', sol: 'rgba(255,255,255,0.1)', gasColor: 'rgba(255,255,255,0.8)' }] }, // White fumes
-    'CC_iii': { steps: [
-        { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
-        { text: "Warm Mixture", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Oxidizes to Benzoic Acid: Orange to Green
-    ]},
+    'CC_iii': {
+        steps: [
+            { text: "Add K₂Cr₂O₇ & H₂SO₄", sol: 'rgba(230, 126, 34, 0.7)', ppt: null, amt: 0 },
+            { text: "Warm Mixture", sol: 'rgba(46, 204, 113, 0.7)', ppt: null, amt: 0 } // Oxidizes to Benzoic Acid: Orange to Green
+        ]
+    },
 
     // === COMPOUND DD (Phenylamine/Aniline) ===
-    'DD_i': { steps: [
-        { text: "Add Water", sol: 'rgba(255,255,255,0.1)', ppt: 'rgba(200,200,200,0.5)', amt: 10 }, // Insoluble drops
-        { text: "Add HCl", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 }, // Dissolves to salt
-        { text: "Add excess NaOH", sol: 'rgba(255,255,255,0.1)', ppt: 'rgba(200,200,200,0.5)', amt: 15 } // Amine reprecipitates
-    ]},
+    'DD_i': {
+        steps: [
+            { text: "Add Water", sol: 'rgba(255,255,255,0.1)', ppt: 'rgba(200,200,200,0.5)', amt: 10 }, // Insoluble drops
+            { text: "Add HCl", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 }, // Dissolves to salt
+            { text: "Add excess NaOH", sol: 'rgba(255,255,255,0.1)', ppt: 'rgba(200,200,200,0.5)', amt: 15 } // Amine reprecipitates
+        ]
+    },
     'DD_ii': { steps: [{ text: "Add HCl & NaNO₂", mode: 'effervescence', sol: 'rgba(255,255,255,0.1)' }] }, // Diazotization/N2 gas
     'DD_iii': { steps: [{ text: "Add Bromine Water", sol: 'rgba(255,255,255,0.1)', ppt: '#ffffff', amt: 40 }] }, // Heavy white ppt (Tribromoaniline)
 
@@ -5236,77 +5322,89 @@ const testProtocols = {
     'FF_i': { steps: [{ text: "Water + Litmus", mode: 'dual_litmus', sol: 'rgba(255,255,255,0.1)' }] }, // Neutral/Amphoteric
     'FF_ii': { steps: [{ text: "Add Na₂CO₃ (Limewater)", mode: 'limewater', sol: 'rgba(255,255,255,0.1)' }] }, // CO2 evolved (acts as acid)
     'FF_iii': { steps: [{ text: "Add HCl & NaNO₂", mode: 'effervescence', sol: 'rgba(255,255,255,0.1)' }] }, // N2 gas (primary amine group)
-    'FF_iv': { steps: [
-        { text: "Add CuSO₄", sol: 'rgba(173, 216, 230, 0.4)', ppt: '#3498db', amt: 20 }, // Pale blue ppt initially
-        { text: "Add NaOH", sol: 'rgba(0, 0, 139, 0.95)', ppt: null, amt: 0 } // Deep blue chelate complex!
-    ]},
+    'FF_iv': {
+        steps: [
+            { text: "Add CuSO₄", sol: 'rgba(173, 216, 230, 0.4)', ppt: '#3498db', amt: 20 }, // Pale blue ppt initially
+            { text: "Add NaOH", sol: 'rgba(0, 0, 139, 0.95)', ppt: null, amt: 0 } // Deep blue chelate complex!
+        ]
+    },
 
     // === COMPOUND JJ (Glucose) ===
-    'JJ_i': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#e67e22', smell: true, smellText: "♨️ Smell of Burnt Sugar" }] }, 
-    'JJ_ii': { steps: [
-        { text: "Add Fehling's Solution", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 }, 
-        { text: "Heat", sol: 'rgba(255, 255, 255, 0.1)', ppt: '#c0392b', amt: 40 } // Brick Red ppt!
-    ]},
-    'JJ_iii': { steps: [
-        { text: "Prepare Tollen's Reagent", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 }, 
-        { text: "Add JJ & Heat", mode: 'silver_mirror', sol: 'rgba(255,255,255,0.1)' } // Silver Mirror!
-    ]},
+    'JJ_i': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#e67e22', smell: true, smellText: "♨️ Smell of Burnt Sugar" }] },
+    'JJ_ii': {
+        steps: [
+            { text: "Add Fehling's Solution", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 },
+            { text: "Heat", sol: 'rgba(255, 255, 255, 0.1)', ppt: '#c0392b', amt: 40 } // Brick Red ppt!
+        ]
+    },
+    'JJ_iii': {
+        steps: [
+            { text: "Prepare Tollen's Reagent", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 },
+            { text: "Add JJ & Heat", mode: 'silver_mirror', sol: 'rgba(255,255,255,0.1)' } // Silver Mirror!
+        ]
+    },
 
     // === COMPOUND KK (Sucrose) ===
-    'KK_i': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#e67e22', smell: true, smellText: "♨️ Smell of Burnt Sugar" }] }, 
+    'KK_i': { steps: [{ text: "Ignite in Crucible", mode: 'crucible_ignition', flame: '#e67e22', smell: true, smellText: "♨️ Smell of Burnt Sugar" }] },
     'KK_ii': { steps: [{ text: "Add Conc H₂SO₄ & Warm", mode: 'charring', sol: 'rgba(0,0,0,0.8)' }] }, // CHARRING ANIMATION
-    'KK_iii': { steps: [
-        { text: "Add Fehling's Solution", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 }, 
-        { text: "Boil", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 } // Negative! (Non-reducing)
-    ]},
-    'KK_iv': { steps: [
-        { text: "Boil with HCl & Neutralize", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 }, // Hydrolysis
-        { text: "Add Fehling's & Heat", sol: 'rgba(255,255,255,0.1)', ppt: '#c0392b', amt: 40 } // Now Positive! Brick Red ppt!
-    ]},
+    'KK_iii': {
+        steps: [
+            { text: "Add Fehling's Solution", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 },
+            { text: "Boil", sol: 'rgba(52, 152, 219, 0.8)', ppt: null, amt: 0 } // Negative! (Non-reducing)
+        ]
+    },
+    'KK_iv': {
+        steps: [
+            { text: "Boil with HCl & Neutralize", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 }, // Hydrolysis
+            { text: "Add Fehling's & Heat", sol: 'rgba(255,255,255,0.1)', ppt: '#c0392b', amt: 40 } // Now Positive! Brick Red ppt!
+        ]
+    },
 
     // === COMPOUND LL (Starch) ===
     'LL_i': { steps: [{ text: "Heat Strongly", mode: 'strong_heat', sol: 'rgba(0,0,0,0)', ppt: '#333333', amt: 10, gasColor: 'rgba(255,255,255,0.5)' }] }, // Chars
-    'LL_ii': { steps: [
-        { text: "Add KIO₃, KI, H₂SO₄", sol: 'rgba(160, 82, 45, 0.7)', ppt: null, amt: 0 }, // Brown Iodine forms
-        { text: "Add LL (Starch)", sol: 'rgba(5, 5, 30, 0.98)', ppt: null, amt: 0 } // Deep Blue-Black!
-    ]},
+    'LL_ii': {
+        steps: [
+            { text: "Add KIO₃, KI, H₂SO₄", sol: 'rgba(160, 82, 45, 0.7)', ppt: null, amt: 0 }, // Brown Iodine forms
+            { text: "Add LL (Starch)", sol: 'rgba(5, 5, 30, 0.98)', ppt: null, amt: 0 } // Deep Blue-Black!
+        ]
+    },
     'LL_iii': { steps: [{ text: "Add Na₂S₂O₃", sol: 'rgba(255,255,255,0.1)', ppt: null, amt: 0 }] } // Decolorizes back to clear
 };
 
 const baseColors = {
-    'A': 'rgba(230, 240, 255, 0.1)', 
-    'B': 'rgba(245, 222, 179, 0.5)', 
+    'A': 'rgba(230, 240, 255, 0.1)',
+    'B': 'rgba(245, 222, 179, 0.5)',
     'C': 'rgba(173, 216, 230, 0.5)',
-    'D': 'rgba(230, 240, 255, 0.1)', 
-    'E': 'rgba(230, 240, 255, 0.1)', 
+    'D': 'rgba(230, 240, 255, 0.1)',
+    'E': 'rgba(230, 240, 255, 0.1)',
     'F': 'rgba(245, 222, 179, 0.5)',
     'G': 'rgba(173, 255, 173, 0.3)', // Fe2+ pale green
     'H': 'rgba(255, 255, 255, 0.0)', // Solid (insoluble initially)
     'I': 'rgba(230, 126, 34, 0.7)',  // Cr2O7 2- bright orange
     'J': 'rgba(173, 216, 230, 0.5)',  // Cu2+ pale blue
     'K': 'rgba(255, 255, 255, 0.0)', // Solid initially
-    'L': 'rgba(255, 255, 255, 0.0)', 
+    'L': 'rgba(255, 255, 255, 0.0)',
     'M': 'rgba(173, 255, 173, 0.3)', // Pale green Fe2+
     'N': 'rgba(230, 240, 255, 0.1)', // Colorless
     'O': 'rgba(255, 255, 255, 0.3)', // Milky suspension before filtering
     'P': 'rgba(230, 240, 255, 0.1)',  // Colorless
-    'Q': 'rgba(255, 255, 255, 0.1)', 
-    'R': 'rgba(255, 255, 255, 0.1)', 
+    'Q': 'rgba(255, 255, 255, 0.1)',
+    'R': 'rgba(255, 255, 255, 0.1)',
     'S': 'rgba(255, 255, 255, 0.1)',
-    'T': 'rgba(255, 255, 255, 0.1)', 
-    'U': 'rgba(255, 255, 255, 0.1)', 
+    'T': 'rgba(255, 255, 255, 0.1)',
+    'U': 'rgba(255, 255, 255, 0.1)',
     'V': 'rgba(255, 255, 255, 0.1)',
-    'W': 'rgba(255, 255, 255, 0.1)', 
-    'X': 'rgba(255, 255, 255, 0.1)', 
+    'W': 'rgba(255, 255, 255, 0.1)',
+    'X': 'rgba(255, 255, 255, 0.1)',
     'Y': 'rgba(255, 255, 255, 0.1)',
-    'AA': 'rgba(255, 255, 255, 0.1)', 
-    'BB': 'rgba(255, 255, 255, 0.1)', 
+    'AA': 'rgba(255, 255, 255, 0.1)',
+    'BB': 'rgba(255, 255, 255, 0.1)',
     'CC': 'rgba(255, 255, 255, 0.1)',
-    'DD': 'rgba(255, 255, 255, 0.1)', 
-    'EE': 'rgba(255, 255, 255, 0.1)', 
+    'DD': 'rgba(255, 255, 255, 0.1)',
+    'EE': 'rgba(255, 255, 255, 0.1)',
     'FF': 'rgba(255, 255, 255, 0.1)',
-    'JJ': 'rgba(255, 255, 255, 0.1)', 
-    'KK': 'rgba(255, 255, 255, 0.1)', 
+    'JJ': 'rgba(255, 255, 255, 0.1)',
+    'KK': 'rgba(255, 255, 255, 0.1)',
     'LL': 'rgba(255, 255, 255, 0.1)'
 };
 
@@ -5372,16 +5470,16 @@ function renderQualitativeAdvancedWorkspace() {
             </div>
         </div>
     `;
-    
+
     window.updateProtocolDropdown();
     qaAdvLoop();
 }
 
-window.updateProtocolDropdown = function() {
+window.updateProtocolDropdown = function () {
     let salt = document.getElementById('qa-adv-salt').value;
     let testSelect = document.getElementById('qa-adv-test');
     testSelect.innerHTML = '';
-    
+
     if (salt === 'A') {
         testSelect.innerHTML += `<option value="A_i">Test (i): Dichromate & Thiosulphate</option>`;
         testSelect.innerHTML += `<option value="A_ii">Test (ii): Halide Test</option>`;
@@ -5545,10 +5643,10 @@ window.updateProtocolDropdown = function() {
         testSelect.innerHTML += `<option value="LL_iii">Test (iii): Decolorize with Na₂S₂O₃</option>`;
     }
     window.resetAdvQA();
-    
+
 };
 
-window.resetAdvQA = function() {
+window.resetAdvQA = function () {
     qaAdvState.salt = document.getElementById('qa-adv-salt').value;
     qaAdvState.testId = document.getElementById('qa-adv-test').value;
     qaAdvState.stepIndex = 0;
@@ -5567,7 +5665,7 @@ window.resetAdvQA = function() {
     btn.innerHTML = `<i class="fas fa-play"></i> Step 1: ${protocol.steps[0].text}`;
 };
 
-window.executeNextQAStep = function() {
+window.executeNextQAStep = function () {
     let protocol = testProtocols[qaAdvState.testId];
     let step = protocol.steps[qaAdvState.stepIndex];
 
@@ -5584,9 +5682,9 @@ window.executeNextQAStep = function() {
     qaAdvState.tubeLevel = Math.min(90, qaAdvState.tubeLevel + 15);
 
     qaAdvState.stepIndex++;
-    
+
     let btn = document.getElementById('btn-qa-step');
-    
+
     // Check if we just triggered a time-delayed animation
     if (qaAdvState.mode === 'watch_glass' || qaAdvState.mode === 'charring') {
         qaAdvState.lastTick = performance.now(); // Start evaporation timer
@@ -5595,11 +5693,11 @@ window.executeNextQAStep = function() {
         btn.disabled = true;
         btn.style.background = '#475569';
         btn.style.cursor = 'not-allowed';
-    } 
+    }
     // Standard step progression
     else if (qaAdvState.stepIndex < protocol.steps.length) {
         btn.innerHTML = `<i class="fas fa-play"></i> Next: ${protocol.steps[qaAdvState.stepIndex].text}`;
-    } 
+    }
     // End of protocol
     else {
         btn.disabled = true;
@@ -5613,7 +5711,7 @@ function qaAdvLoop() {
     const canvas = document.getElementById('canvas-qa-adv');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const cx = canvas.width / 2;
     const bottomY = 380;
@@ -5629,17 +5727,17 @@ function qaAdvLoop() {
         let burnerGrad = ctx.createLinearGradient(cx - 15, 0, cx + 15, 0);
         burnerGrad.addColorStop(0, '#7f8c8d'); burnerGrad.addColorStop(0.5, '#bdc3c7'); burnerGrad.addColorStop(1, '#7f8c8d');
         ctx.fillStyle = burnerGrad; ctx.fillRect(cx - 15, bottomY - 50, 30, 100);
-        
+
         ctx.fillStyle = 'rgba(41, 128, 185, 0.6)';
-        ctx.beginPath(); ctx.moveTo(cx-20, bottomY-50); ctx.quadraticCurveTo(cx, bottomY-200, cx+20, bottomY-50); ctx.fill();
-        
+        ctx.beginPath(); ctx.moveTo(cx - 20, bottomY - 50); ctx.quadraticCurveTo(cx, bottomY - 200, cx + 20, bottomY - 50); ctx.fill();
+
         ctx.fillStyle = qaAdvState.flameColor;
-        ctx.beginPath(); ctx.moveTo(cx-12, bottomY-50); ctx.quadraticCurveTo(cx, bottomY-150, cx+12, bottomY-50); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(cx - 12, bottomY - 50); ctx.quadraticCurveTo(cx, bottomY - 150, cx + 12, bottomY - 50); ctx.fill();
 
         ctx.strokeStyle = '#95a5a6'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(cx + 150, bottomY - 120); ctx.lineTo(cx + 10, bottomY - 120); ctx.stroke();
-        ctx.beginPath(); ctx.arc(cx, bottomY - 120, 10, 0, Math.PI*2); ctx.stroke();
-        
+        ctx.beginPath(); ctx.arc(cx, bottomY - 120, 10, 0, Math.PI * 2); ctx.stroke();
+
         qaAdvState.animId = requestAnimationFrame(qaAdvLoop);
         return;
     }
@@ -5649,53 +5747,53 @@ function qaAdvLoop() {
         let burnerGrad = ctx.createLinearGradient(cx - 15, 0, cx + 15, 0);
         burnerGrad.addColorStop(0, '#7f8c8d'); burnerGrad.addColorStop(0.5, '#bdc3c7'); burnerGrad.addColorStop(1, '#7f8c8d');
         ctx.fillStyle = burnerGrad; ctx.fillRect(cx - 15, bottomY - 50, 30, 100);
-        
+
         ctx.fillStyle = 'rgba(41, 128, 185, 0.6)';
-        ctx.beginPath(); ctx.moveTo(cx-20, bottomY-50); ctx.quadraticCurveTo(cx, bottomY-200, cx+20, bottomY-50); ctx.fill();
-        
+        ctx.beginPath(); ctx.moveTo(cx - 20, bottomY - 50); ctx.quadraticCurveTo(cx, bottomY - 200, cx + 20, bottomY - 50); ctx.fill();
+
         ctx.fillStyle = qaAdvState.flameColor;
-        ctx.beginPath(); ctx.moveTo(cx-12, bottomY-50); ctx.quadraticCurveTo(cx, bottomY-160 + (Math.random()*10), cx+12, bottomY-50); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(cx - 12, bottomY - 50); ctx.quadraticCurveTo(cx, bottomY - 160 + (Math.random() * 10), cx + 12, bottomY - 50); ctx.fill();
 
         if (step && step.sooty) {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-            for(let i=0; i<15; i++) {
-                let sx = cx - 10 + Math.random()*20;
-                let sy = bottomY - 140 - ((performance.now()/(15 + Math.random()*10)) % 80);
-                ctx.beginPath(); ctx.arc(sx, sy, Math.random()*3+1, 0, Math.PI*2); ctx.fill();
+            for (let i = 0; i < 15; i++) {
+                let sx = cx - 10 + Math.random() * 20;
+                let sy = bottomY - 140 - ((performance.now() / (15 + Math.random() * 10)) % 80);
+                ctx.beginPath(); ctx.arc(sx, sy, Math.random() * 3 + 1, 0, Math.PI * 2); ctx.fill();
             }
         }
 
         ctx.save();
         ctx.translate(cx + 80, bottomY - 140);
-        ctx.rotate(-Math.PI / 6); 
-        
+        ctx.rotate(-Math.PI / 6);
+
         ctx.fillStyle = '#f1c40f'; ctx.fillRect(0, -8, 150, 16);
         ctx.fillStyle = '#e67e22'; ctx.fillRect(0, -8, 150, 3); ctx.fillRect(0, 5, 150, 3);
         ctx.fillStyle = '#deb887';
         ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(-30, 0); ctx.lineTo(0, 8); ctx.fill();
-        
+
         ctx.fillStyle = '#2c3e50';
         ctx.beginPath(); ctx.moveTo(-20, -3); ctx.lineTo(-30, 0); ctx.lineTo(-20, 3); ctx.fill();
         ctx.restore();
-        
+
         qaAdvState.animId = requestAnimationFrame(qaAdvLoop);
         return;
     }
 
     // --- DRAW FUME CUPBOARD (PCl5 Test) ---
     if (qaAdvState.mode === 'fume_cupboard') {
-        ctx.fillStyle = '#2c3e50'; ctx.fillRect(cx - 100, bottomY - 250, 200, 280); 
-        ctx.strokeStyle = '#7f8c8d'; ctx.lineWidth = 10; ctx.strokeRect(cx - 100, bottomY - 250, 200, 280); 
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)'; ctx.fillRect(cx - 100, bottomY - 250, 200, 200); 
-        
+        ctx.fillStyle = '#2c3e50'; ctx.fillRect(cx - 100, bottomY - 250, 200, 280);
+        ctx.strokeStyle = '#7f8c8d'; ctx.lineWidth = 10; ctx.strokeRect(cx - 100, bottomY - 250, 200, 280);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)'; ctx.fillRect(cx - 100, bottomY - 250, 200, 200);
+
         ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
         ctx.beginPath(); ctx.moveTo(cx - 15, bottomY - 120); ctx.lineTo(cx - 15, bottomY - 20); ctx.arc(cx, bottomY - 20, 15, Math.PI, 0, true); ctx.lineTo(cx + 15, bottomY - 120); ctx.fill();
-        
+
         ctx.fillStyle = (step && step.gasColor) ? step.gasColor : 'rgba(255,255,255,0)';
-        for(let i=0; i<30; i++) {
-            let fx = cx - 40 + Math.random()*80;
-            let fy = bottomY - 120 - ((performance.now()/(20 + Math.random()*20)) % 130);
-            ctx.beginPath(); ctx.arc(fx, fy, Math.random()*15+5, 0, Math.PI*2); ctx.fill();
+        for (let i = 0; i < 30; i++) {
+            let fx = cx - 40 + Math.random() * 80;
+            let fy = bottomY - 120 - ((performance.now() / (20 + Math.random() * 20)) % 130);
+            ctx.beginPath(); ctx.arc(fx, fy, Math.random() * 15 + 5, 0, Math.PI * 2); ctx.fill();
         }
         qaAdvState.animId = requestAnimationFrame(qaAdvLoop);
         return;
@@ -5705,16 +5803,16 @@ function qaAdvLoop() {
     if (qaAdvState.mode === 'crucible_ignition') {
         ctx.fillStyle = '#ecf0f1';
         ctx.beginPath(); ctx.moveTo(cx - 40, bottomY - 20); ctx.quadraticCurveTo(cx, bottomY, cx + 40, bottomY - 20); ctx.lineTo(cx + 40, bottomY - 15); ctx.quadraticCurveTo(cx, bottomY + 5, cx - 40, bottomY - 15); ctx.fill();
-        
+
         ctx.fillStyle = (step && step.flame) ? step.flame : '#3498db';
-        ctx.beginPath(); ctx.moveTo(cx - 20, bottomY - 18); ctx.quadraticCurveTo(cx, bottomY - 120 + (Math.random()*20), cx + 20, bottomY - 18); ctx.fill();
-        
+        ctx.beginPath(); ctx.moveTo(cx - 20, bottomY - 18); ctx.quadraticCurveTo(cx, bottomY - 120 + (Math.random() * 20), cx + 20, bottomY - 18); ctx.fill();
+
         if (step && step.sooty) {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-            for(let i=0; i<20; i++) {
-                let sx = cx - 15 + Math.random()*30;
-                let sy = bottomY - 80 - ((performance.now()/(15 + Math.random()*10)) % 100);
-                ctx.beginPath(); ctx.arc(sx, sy, Math.random()*4+2, 0, Math.PI*2); ctx.fill();
+            for (let i = 0; i < 20; i++) {
+                let sx = cx - 15 + Math.random() * 30;
+                let sy = bottomY - 80 - ((performance.now() / (15 + Math.random() * 10)) % 100);
+                ctx.beginPath(); ctx.arc(sx, sy, Math.random() * 4 + 2, 0, Math.PI * 2); ctx.fill();
             }
         }
 
@@ -5726,10 +5824,10 @@ function qaAdvLoop() {
     if (qaAdvState.mode === 'esterification') {
         ctx.fillStyle = 'rgba(112, 161, 255, 0.2)'; ctx.fillRect(cx - 50, bottomY - 80, 100, 80);
         ctx.strokeStyle = '#bdc3c7'; ctx.lineWidth = 3; ctx.strokeRect(cx - 50, bottomY - 80, 100, 80);
-        
+
         if (step && step.smell) {
-            let floatY = bottomY - 120 - ((performance.now()/30) % 50);
-            ctx.fillStyle = `rgba(232, 67, 147, ${1 - ((bottomY - 120 - floatY)/50)})`;
+            let floatY = bottomY - 120 - ((performance.now() / 30) % 50);
+            ctx.fillStyle = `rgba(232, 67, 147, ${1 - ((bottomY - 120 - floatY) / 50)})`;
             ctx.font = 'bold 16px Poppins'; ctx.textAlign = 'center';
             ctx.fillText(step.smellText || "♨️ Sweet Fruity Odour Detected!", cx, floatY);
         }
@@ -5749,13 +5847,13 @@ function qaAdvLoop() {
 
         ctx.fillStyle = mirrorGrad;
         ctx.beginPath(); ctx.moveTo(cx - radius + 4, fluidTop); ctx.lineTo(cx - radius + 4, bottomY - radius); ctx.arc(cx, bottomY - radius, radius - 4, Math.PI, 0, false); ctx.lineTo(cx + radius - 4, fluidTop); ctx.closePath(); ctx.fill();
-        
-        ctx.beginPath(); ctx.ellipse(cx, fluidTop, radius - 4, 6, 0, 0, Math.PI*2);
+
+        ctx.beginPath(); ctx.ellipse(cx, fluidTop, radius - 4, 6, 0, 0, Math.PI * 2);
         ctx.fillStyle = '#ecf0f1'; ctx.fill(); ctx.strokeStyle = '#7f8c8d'; ctx.lineWidth = 1; ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; ctx.lineWidth = 2; 
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(cx - radius, topY); ctx.lineTo(cx - radius, bottomY - radius); ctx.arc(cx, bottomY - radius, radius, Math.PI, 0, false); ctx.lineTo(cx + radius, topY); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(cx, topY, radius+4, 8, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, topY, radius + 4, 8, 0, 0, Math.PI * 2); ctx.stroke();
 
         qaAdvState.animId = requestAnimationFrame(qaAdvLoop);
         return;
@@ -5765,36 +5863,36 @@ function qaAdvLoop() {
     if (qaAdvState.mode === 'watch_glass') {
         ctx.fillStyle = 'rgba(236, 240, 241, 0.3)'; ctx.strokeStyle = 'rgba(189, 195, 199, 0.8)'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(cx - 100, bottomY - 50); ctx.quadraticCurveTo(cx, bottomY, cx + 100, bottomY - 50); ctx.fill(); ctx.stroke();
-        
+
         let elapsed = (performance.now() - qaAdvState.lastTick) / 1000;
-        let progress = Math.min(1.0, elapsed / 8.0); 
-        
+        let progress = Math.min(1.0, elapsed / 8.0);
+
         let puddleW = 70 * (1 - progress);
         if (puddleW > 0) {
             ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
-            ctx.beginPath(); ctx.ellipse(cx, bottomY - 20, puddleW, puddleW*0.2, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(cx, bottomY - 20, puddleW, puddleW * 0.2, 0, 0, Math.PI * 2); ctx.fill();
         }
 
         ctx.fillStyle = '#ffffff';
         let numCrystals = Math.floor(progress * 50);
-        for(let i=0; i<numCrystals; i++) {
+        for (let i = 0; i < numCrystals; i++) {
             let seed = (i * 997) % 100; let cx_pos = cx - 50 + seed; let cy_pos = bottomY - 25 + ((i * 123) % 15);
-            ctx.beginPath(); ctx.moveTo(cx_pos, cy_pos); ctx.lineTo(cx_pos-4, cy_pos+6); ctx.lineTo(cx_pos+4, cy_pos+6); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(cx_pos, cy_pos); ctx.lineTo(cx_pos - 4, cy_pos + 6); ctx.lineTo(cx_pos + 4, cy_pos + 6); ctx.fill();
         }
 
         if (step && step.smell) {
-            let floatY = bottomY - 80 - ((performance.now()/30) % 50);
-            ctx.fillStyle = `rgba(155, 89, 182, ${1 - ((bottomY - 80 - floatY)/50)})`;
+            let floatY = bottomY - 80 - ((performance.now() / 30) % 50);
+            ctx.fillStyle = `rgba(155, 89, 182, ${1 - ((bottomY - 80 - floatY) / 50)})`;
             ctx.font = 'bold 16px Poppins'; ctx.textAlign = 'center';
             ctx.fillText(step.smellText || "♨️ Scent of Bitter Almonds!", cx, floatY);
         }
 
         if (progress === 1.0 && document.getElementById('btn-qa-step').innerHTML.includes('Wait')) {
-             let btn = document.getElementById('btn-qa-step');
-             btn.innerHTML = `<i class="fas fa-play"></i> Next Step`;
-             btn.disabled = false;
-             btn.style.background = '#2ecc71';
-             btn.style.cursor = 'pointer';
+            let btn = document.getElementById('btn-qa-step');
+            btn.innerHTML = `<i class="fas fa-play"></i> Next Step`;
+            btn.disabled = false;
+            btn.style.background = '#2ecc71';
+            btn.style.cursor = 'pointer';
         }
 
         qaAdvState.animId = requestAnimationFrame(qaAdvLoop);
@@ -5803,17 +5901,17 @@ function qaAdvLoop() {
 
     // --- DRAW FILTRATION SETUP ---
     if (qaAdvState.mode === 'filter') {
-        ctx.fillStyle = qaAdvState.solColor; 
+        ctx.fillStyle = qaAdvState.solColor;
         ctx.beginPath(); ctx.moveTo(cx - 40, bottomY); ctx.lineTo(cx - 20, bottomY - 60); ctx.lineTo(cx + 20, bottomY - 60); ctx.lineTo(cx + 40, bottomY); ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2; ctx.stroke();
-        
-        ctx.fillStyle = '#f8fafc'; 
+
+        ctx.fillStyle = '#f8fafc';
         ctx.beginPath(); ctx.moveTo(cx - 45, bottomY - 120); ctx.lineTo(cx, bottomY - 50); ctx.lineTo(cx + 45, bottomY - 120); ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 4; ctx.stroke();
-        
+
         ctx.fillStyle = qaAdvState.solColor;
         let dropY = bottomY - 50 + ((performance.now() * 0.1) % 50);
-        ctx.beginPath(); ctx.ellipse(cx, dropY, 3, 5, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx, dropY, 3, 5, 0, 0, Math.PI * 2); ctx.fill();
 
         qaAdvState.animId = requestAnimationFrame(qaAdvLoop);
         return;
@@ -5825,21 +5923,21 @@ function qaAdvLoop() {
         ctx.fillRect(cx - 70, bottomY - 60, 40, 60);
         ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(cx - 70, bottomY - 120); ctx.lineTo(cx - 70, bottomY); ctx.lineTo(cx - 30, bottomY); ctx.lineTo(cx - 30, bottomY - 120); ctx.stroke();
-        
-        let opacity = Math.min(1.0, (qaAdvState.stepIndex * 0.5)); 
-        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`; 
+
+        let opacity = Math.min(1.0, (qaAdvState.stepIndex * 0.5));
+        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
         ctx.fillRect(cx + 30, bottomY - 60, 40, 60);
         ctx.beginPath(); ctx.moveTo(cx + 30, bottomY - 100); ctx.lineTo(cx + 30, bottomY); ctx.lineTo(cx + 70, bottomY); ctx.lineTo(cx + 70, bottomY - 100); ctx.stroke();
 
         ctx.strokeStyle = 'rgba(200, 220, 255, 0.9)'; ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.moveTo(cx - 50, bottomY - 100); ctx.lineTo(cx - 50, bottomY - 150); ctx.lineTo(cx + 50, bottomY - 150); ctx.lineTo(cx + 50, bottomY - 20);  
+        ctx.moveTo(cx - 50, bottomY - 100); ctx.lineTo(cx - 50, bottomY - 150); ctx.lineTo(cx + 50, bottomY - 150); ctx.lineTo(cx + 50, bottomY - 20);
         ctx.stroke();
 
         ctx.fillStyle = 'rgba(255,255,255,0.9)';
-        let by = bottomY - 20 - ((performance.now()*0.05) % 40);
-        ctx.beginPath(); ctx.arc(cx + 50, by, 3, 0, Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(cx + 45, by + 10, 2, 0, Math.PI*2); ctx.fill();
+        let by = bottomY - 20 - ((performance.now() * 0.05) % 40);
+        ctx.beginPath(); ctx.arc(cx + 50, by, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 45, by + 10, 2, 0, Math.PI * 2); ctx.fill();
 
         qaAdvState.animId = requestAnimationFrame(qaAdvLoop);
         return;
@@ -5856,7 +5954,7 @@ function qaAdvLoop() {
         // 1. Draw Bunsen Burner (Background)
         let burnerX = cx - 50;
         let burnerY = bottomY;
-        
+
         let bGrad = ctx.createLinearGradient(burnerX - 15, 0, burnerX + 15, 0);
         bGrad.addColorStop(0, '#7f8c8d'); bGrad.addColorStop(0.5, '#bdc3c7'); bGrad.addColorStop(1, '#7f8c8d');
         ctx.fillStyle = bGrad;
@@ -5864,37 +5962,37 @@ function qaAdvLoop() {
 
         // Bunsen Flame
         ctx.fillStyle = 'rgba(41, 128, 185, 0.7)';
-        ctx.beginPath(); ctx.moveTo(burnerX - 25, burnerY - 100); ctx.quadraticCurveTo(burnerX, burnerY - 220 + (Math.random()*15), burnerX + 25, burnerY - 100); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(burnerX - 25, burnerY - 100); ctx.quadraticCurveTo(burnerX, burnerY - 220 + (Math.random() * 15), burnerX + 25, burnerY - 100); ctx.fill();
         ctx.fillStyle = 'rgba(52, 152, 219, 0.9)';
-        ctx.beginPath(); ctx.moveTo(burnerX - 12, burnerY - 100); ctx.quadraticCurveTo(burnerX, burnerY - 170 + (Math.random()*10), burnerX + 12, burnerY - 100); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(burnerX - 12, burnerY - 100); ctx.quadraticCurveTo(burnerX, burnerY - 170 + (Math.random() * 10), burnerX + 12, burnerY - 100); ctx.fill();
 
         ctx.save();
         // Position and tilt the tube
-        ctx.translate(cx + 30, bottomY - 160); 
+        ctx.translate(cx + 30, bottomY - 160);
         ctx.rotate(Math.PI / 4); // 45 degrees
 
         // 2. Define Tube Path for Clipping (Keeps gas/solids inside the glass)
         ctx.beginPath();
-        ctx.moveTo(-tubeR, -tubeLen/2);
-        ctx.lineTo(-tubeR, tubeLen/2 - tubeR);
-        ctx.arc(0, tubeLen/2 - tubeR, tubeR, Math.PI, 0, true);
-        ctx.lineTo(tubeR, -tubeLen/2);
+        ctx.moveTo(-tubeR, -tubeLen / 2);
+        ctx.lineTo(-tubeR, tubeLen / 2 - tubeR);
+        ctx.arc(0, tubeLen / 2 - tubeR, tubeR, Math.PI, 0, true);
+        ctx.lineTo(tubeR, -tubeLen / 2);
         ctx.closePath();
-        
+
         ctx.save();
         ctx.clip(); // <--- This fixes the bleeding!
 
         // Draw Gas
         if (step && step.gasColor) {
             ctx.fillStyle = step.gasColor;
-            ctx.fillRect(-tubeR, -tubeLen/2, tubeR*2, tubeLen);
-            
+            ctx.fillRect(-tubeR, -tubeLen / 2, tubeR * 2, tubeLen);
+
             // Animated gas clouds
             ctx.fillStyle = 'rgba(255,255,255,0.1)';
-            for(let i=0; i<20; i++) {
-                let gx = -tubeR + Math.random()*(tubeR*2);
-                let gy = tubeLen/2 - ((performance.now()/(15+Math.random()*10)) % tubeLen);
-                ctx.beginPath(); ctx.arc(gx, gy, Math.random()*15+5, 0, Math.PI*2); ctx.fill();
+            for (let i = 0; i < 20; i++) {
+                let gx = -tubeR + Math.random() * (tubeR * 2);
+                let gy = tubeLen / 2 - ((performance.now() / (15 + Math.random() * 10)) % tubeLen);
+                ctx.beginPath(); ctx.arc(gx, gy, Math.random() * 15 + 5, 0, Math.PI * 2); ctx.fill();
             }
         }
 
@@ -5902,21 +6000,21 @@ function qaAdvLoop() {
         let pptCol = (step && step.ppt) ? step.ppt : '#ffffff';
         let amt = (step && step.amt) ? step.amt + 10 : 25;
         ctx.fillStyle = pptCol;
-        
+
         ctx.beginPath();
-        ctx.moveTo(-tubeR, tubeLen/2 - amt);
+        ctx.moveTo(-tubeR, tubeLen / 2 - amt);
         // Jagged surface for realism
-        for(let px = -tubeR; px <= tubeR; px+=5) {
-            ctx.lineTo(px, tubeLen/2 - amt - Math.random()*6); 
+        for (let px = -tubeR; px <= tubeR; px += 5) {
+            ctx.lineTo(px, tubeLen / 2 - amt - Math.random() * 6);
         }
-        ctx.lineTo(tubeR, tubeLen/2);
-        ctx.lineTo(-tubeR, tubeLen/2);
+        ctx.lineTo(tubeR, tubeLen / 2);
+        ctx.lineTo(-tubeR, tubeLen / 2);
         ctx.fill();
 
         // Add a red glow if actively heating
         if (step && step.text && step.text.includes("Heat") && !step.text.includes("Cool")) {
-             ctx.fillStyle = 'rgba(231, 76, 60, 0.4)';
-             ctx.beginPath(); ctx.arc(0, tubeLen/2 - tubeR/2, tubeR, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = 'rgba(231, 76, 60, 0.4)';
+            ctx.beginPath(); ctx.arc(0, tubeLen / 2 - tubeR / 2, tubeR, 0, Math.PI * 2); ctx.fill();
         }
 
         ctx.restore(); // Remove clip for glass rendering
@@ -5932,40 +6030,40 @@ function qaAdvLoop() {
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
         ctx.lineWidth = 3;
         ctx.fillStyle = glassGrad;
-        
+
         ctx.beginPath();
-        ctx.moveTo(-tubeR, -tubeLen/2);
-        ctx.lineTo(-tubeR, tubeLen/2 - tubeR);
-        ctx.arc(0, tubeLen/2 - tubeR, tubeR, Math.PI, 0, true);
-        ctx.lineTo(tubeR, -tubeLen/2);
+        ctx.moveTo(-tubeR, -tubeLen / 2);
+        ctx.lineTo(-tubeR, tubeLen / 2 - tubeR);
+        ctx.arc(0, tubeLen / 2 - tubeR, tubeR, Math.PI, 0, true);
+        ctx.lineTo(tubeR, -tubeLen / 2);
         ctx.fill(); ctx.stroke();
 
         // Tube Lip
-        ctx.beginPath(); ctx.ellipse(0, -tubeLen/2, tubeR+4, 8, 0, 0, Math.PI*2); 
-        ctx.strokeStyle = 'rgba(203, 213, 225, 0.9)'; ctx.lineWidth=3; ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(0, -tubeLen/2, tubeR+2, 6, 0, 0, Math.PI*2); 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth=1; ctx.stroke();
-        
+        ctx.beginPath(); ctx.ellipse(0, -tubeLen / 2, tubeR + 4, 8, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.9)'; ctx.lineWidth = 3; ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(0, -tubeLen / 2, tubeR + 2, 6, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; ctx.lineWidth = 1; ctx.stroke();
+
         // Glass Glare
         ctx.fillStyle = 'rgba(255,255,255,0.4)';
         ctx.beginPath();
-        ctx.moveTo(-tubeR + 8, -tubeLen/2 + 12);
-        ctx.lineTo(-tubeR + 8, tubeLen/2 - tubeR);
-        ctx.arc(0, tubeLen/2 - tubeR, tubeR - 8, Math.PI, Math.PI*0.75, true);
-        ctx.lineTo(-tubeR + 14, -tubeLen/2 + 12);
+        ctx.moveTo(-tubeR + 8, -tubeLen / 2 + 12);
+        ctx.lineTo(-tubeR + 8, tubeLen / 2 - tubeR);
+        ctx.arc(0, tubeLen / 2 - tubeR, tubeR - 8, Math.PI, Math.PI * 0.75, true);
+        ctx.lineTo(-tubeR + 14, -tubeLen / 2 + 12);
         ctx.fill();
 
         // 4. GAS IGNITION AT MOUTH OF TUBE
         if (step && step.gasFlame) {
             ctx.fillStyle = step.gasFlame;
-            ctx.beginPath(); ctx.moveTo(-15, -tubeLen/2 - 10); ctx.quadraticCurveTo(0, -tubeLen/2 - 100 + (Math.random()*20), 15, -tubeLen/2 - 10); ctx.fill();
-            
+            ctx.beginPath(); ctx.moveTo(-15, -tubeLen / 2 - 10); ctx.quadraticCurveTo(0, -tubeLen / 2 - 100 + (Math.random() * 20), 15, -tubeLen / 2 - 10); ctx.fill();
+
             if (step.sooty) {
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
-                for(let i=0; i<15; i++) {
-                    let sx = -15 + Math.random()*30;
-                    let sy = -tubeLen/2 - 30 - ((performance.now()/(15 + Math.random()*10)) % 80);
-                    ctx.beginPath(); ctx.arc(sx, sy, Math.random()*4+1, 0, Math.PI*2); ctx.fill();
+                for (let i = 0; i < 15; i++) {
+                    let sx = -15 + Math.random() * 30;
+                    let sy = -tubeLen / 2 - 30 - ((performance.now() / (15 + Math.random() * 10)) % 80);
+                    ctx.beginPath(); ctx.arc(sx, sy, Math.random() * 4 + 1, 0, Math.PI * 2); ctx.fill();
                 }
             }
         }
@@ -5981,34 +6079,34 @@ function qaAdvLoop() {
         // Draw normal glass tube first
         ctx.strokeStyle = 'rgba(200, 210, 220, 0.9)'; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(cx - radius, topY); ctx.lineTo(cx - radius, bottomY - radius); ctx.arc(cx, bottomY - radius, radius, Math.PI, 0, false); ctx.lineTo(cx + radius, topY); ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(cx, topY, radius+4, 6, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, topY, radius + 4, 6, 0, 0, Math.PI * 2); ctx.stroke();
 
         // Calculate growth based on time since step started
         if (!qaAdvState.charStart) qaAdvState.charStart = performance.now();
         let elapsed = (performance.now() - qaAdvState.charStart) / 1000;
         let progress = Math.min(1.0, elapsed / 6.0); // Grows over 6 seconds
-        
+
         // The expanding black carbon mass
         let charH = progress * (tubeHeight + 80); // Grows OUT of the tube!
         let charTop = bottomY - charH;
 
         ctx.fillStyle = '#1a1a1a'; // Pitch black carbon
-        
+
         // Draw the main lumpy column
         ctx.beginPath();
         ctx.moveTo(cx - radius + 5, bottomY - radius);
-        
+
         // Wavy sides pushing out of tube
         let currentW = radius - 5;
         if (charTop < topY) currentW = radius + 15; // Expands outward when free of tube
 
         ctx.lineTo(cx - currentW, charTop);
-        
+
         // Bubbling, porous top surface
-        for(let px = cx - currentW; px <= cx + currentW; px += 8) {
-            ctx.lineTo(px, charTop - 15 + Math.sin(px + elapsed*10)*15 + Math.random()*10);
+        for (let px = cx - currentW; px <= cx + currentW; px += 8) {
+            ctx.lineTo(px, charTop - 15 + Math.sin(px + elapsed * 10) * 15 + Math.random() * 10);
         }
-        
+
         ctx.lineTo(cx + currentW, charTop);
         ctx.lineTo(cx + radius - 5, bottomY - radius);
         ctx.arc(cx, bottomY - radius, radius - 5, 0, Math.PI, false);
@@ -6017,26 +6115,26 @@ function qaAdvLoop() {
         // Add porous texture holes
         ctx.fillStyle = '#000000';
         let numHoles = Math.floor(progress * 150);
-        for(let i=0; i<numHoles; i++) {
-            let hx = cx - currentW + 5 + ((i * 37) % (currentW*2 - 10));
+        for (let i = 0; i < numHoles; i++) {
+            let hx = cx - currentW + 5 + ((i * 37) % (currentW * 2 - 10));
             let hy = bottomY - 10 - ((i * 91) % charH);
-            ctx.beginPath(); ctx.arc(hx, hy, 2 + ((i*13)%4), 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(hx, hy, 2 + ((i * 13) % 4), 0, Math.PI * 2); ctx.fill();
         }
 
         // Steamy H2O / SO2 fumes venting off the top
         ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
-        for(let i=0; i<20; i++) {
-            let fx = cx - 40 + Math.random()*80;
-            let fy = charTop - ((performance.now()/(15 + Math.random()*10)) % 100);
-            ctx.beginPath(); ctx.arc(fx, fy, Math.random()*8+4, 0, Math.PI*2); ctx.fill();
+        for (let i = 0; i < 20; i++) {
+            let fx = cx - 40 + Math.random() * 80;
+            let fy = charTop - ((performance.now() / (15 + Math.random() * 10)) % 100);
+            ctx.beginPath(); ctx.arc(fx, fy, Math.random() * 8 + 4, 0, Math.PI * 2); ctx.fill();
         }
 
         if (progress === 1.0 && document.getElementById('btn-qa-step').innerHTML.includes('Wait')) {
-             let btn = document.getElementById('btn-qa-step');
-             btn.innerHTML = `<i class="fas fa-play"></i> Next Step`;
-             btn.disabled = false;
-             btn.style.background = '#2ecc71';
-             btn.style.cursor = 'pointer';
+            let btn = document.getElementById('btn-qa-step');
+            btn.innerHTML = `<i class="fas fa-play"></i> Next Step`;
+            btn.disabled = false;
+            btn.style.background = '#2ecc71';
+            btn.style.cursor = 'pointer';
         }
 
         qaAdvState.animId = requestAnimationFrame(qaAdvLoop);
@@ -6046,22 +6144,22 @@ function qaAdvLoop() {
     // --- DRAW STANDARD TEST TUBE ---
     let fluidH = (qaAdvState.tubeLevel / 100) * tubeHeight;
     let fluidTop = bottomY - fluidH;
-    
+
     let solGrad = ctx.createLinearGradient(cx - radius, 0, cx + radius, 0);
-    let cRgb = qaAdvState.solColor.match(/\d+(\.\d+)?/g) || [255,255,255,0.1];
-    solGrad.addColorStop(0, `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3])+0.2)})`);
+    let cRgb = qaAdvState.solColor.match(/\d+(\.\d+)?/g) || [255, 255, 255, 0.1];
+    solGrad.addColorStop(0, `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3]) + 0.2)})`);
     solGrad.addColorStop(0.5, qaAdvState.solColor);
-    solGrad.addColorStop(1, `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3])+0.2)})`);
+    solGrad.addColorStop(1, `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3]) + 0.2)})`);
 
     ctx.fillStyle = solGrad;
     ctx.beginPath(); ctx.moveTo(cx - radius + 4, topY); ctx.lineTo(cx - radius + 4, bottomY - radius); ctx.arc(cx, bottomY - radius, radius - 4, Math.PI, 0, true); ctx.arc(cx, bottomY - radius, radius - 4, Math.PI, 0, false); ctx.lineTo(cx + radius - 4, topY);
-    
+
     ctx.save();
     ctx.beginPath(); ctx.moveTo(cx - radius + 4, fluidTop); ctx.lineTo(cx - radius + 4, bottomY - radius); ctx.arc(cx, bottomY - radius, radius - 4, Math.PI, 0, false); ctx.lineTo(cx + radius - 4, fluidTop); ctx.closePath(); ctx.clip();
-    ctx.fillRect(cx - radius, fluidTop, radius*2, fluidH);
-    
-    ctx.beginPath(); ctx.ellipse(cx, fluidTop, radius - 4, 6, 0, 0, Math.PI*2);
-    ctx.fillStyle = `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3])+0.5)})`; ctx.fill(); 
+    ctx.fillRect(cx - radius, fluidTop, radius * 2, fluidH);
+
+    ctx.beginPath(); ctx.ellipse(cx, fluidTop, radius - 4, 6, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${cRgb[0]}, ${cRgb[1]}, ${cRgb[2]}, ${Math.min(1, parseFloat(cRgb[3]) + 0.5)})`; ctx.fill();
 
     // --- DRAW DUAL LITMUS PAPERS ---
     if (qaAdvState.mode === 'dual_litmus') {
@@ -6074,23 +6172,23 @@ function qaAdvLoop() {
         } else if (qaAdvState.testId === 'Y_iv' || qaAdvState.testId === 'EE_i') {
             redColor = '#3498db'; // Turns red litmus blue
         }
-        
+
         // Red Paper
         ctx.fillStyle = redColor;
-        ctx.fillRect(cx - 15, fluidTop - 80, 12, 70); 
-        ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(cx - 15, fluidTop - 30, 12, 20); 
-        
+        ctx.fillRect(cx - 15, fluidTop - 80, 12, 70);
+        ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(cx - 15, fluidTop - 30, 12, 20);
+
         // Blue Paper
         ctx.fillStyle = blueColor;
-        ctx.fillRect(cx + 3, fluidTop - 80, 12, 70); 
-        ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(cx + 3, fluidTop - 30, 12, 20); 
+        ctx.fillRect(cx + 3, fluidTop - 80, 12, 70);
+        ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(cx + 3, fluidTop - 30, 12, 20);
     }
 
     // DRAW BROWN RING
     if (qaAdvState.mode === 'brown_ring') {
         ctx.fillStyle = '#5c3a21';
-        let ringY = fluidTop + (fluidH / 2); 
-        ctx.beginPath(); ctx.ellipse(cx, ringY, radius - 4, 6, 0, 0, Math.PI*2); ctx.fill();
+        let ringY = fluidTop + (fluidH / 2);
+        ctx.beginPath(); ctx.ellipse(cx, ringY, radius - 4, 6, 0, 0, Math.PI * 2); ctx.fill();
     }
 
     // Precipitate
@@ -6098,21 +6196,21 @@ function qaAdvLoop() {
         let pptH = (qaAdvState.pptAmount / 100) * tubeHeight;
         let pptTop = bottomY - pptH;
         ctx.fillStyle = qaAdvState.pptColor;
-        
+
         ctx.beginPath(); ctx.moveTo(cx - radius + 5, bottomY - radius);
-        for(let px = cx - radius + 5; px <= cx + radius - 5; px += 5) {
-            ctx.lineTo(px, pptTop + Math.sin(px/5)*5 + Math.random()*3);
+        for (let px = cx - radius + 5; px <= cx + radius - 5; px += 5) {
+            ctx.lineTo(px, pptTop + Math.sin(px / 5) * 5 + Math.random() * 3);
         }
         ctx.lineTo(cx + radius - 5, bottomY - radius); ctx.arc(cx, bottomY - radius, radius - 5, 0, Math.PI, false); ctx.fill();
 
-        for(let i=0; i<40; i++) {
-            let px = cx - radius + 10 + Math.random()*(radius*2 - 20);
-            let py = pptTop - Math.random()*(fluidH - pptH);
-            py += (performance.now()/50) % (fluidH - pptH); if (py > pptTop) py -= (fluidH - pptH);
-            ctx.beginPath(); ctx.arc(px, py, Math.random()*2.5+1, 0, Math.PI*2); ctx.fill();
+        for (let i = 0; i < 40; i++) {
+            let px = cx - radius + 10 + Math.random() * (radius * 2 - 20);
+            let py = pptTop - Math.random() * (fluidH - pptH);
+            py += (performance.now() / 50) % (fluidH - pptH); if (py > pptTop) py -= (fluidH - pptH);
+            ctx.beginPath(); ctx.arc(px, py, Math.random() * 2.5 + 1, 0, Math.PI * 2); ctx.fill();
         }
     }
-    ctx.restore(); 
+    ctx.restore();
 
     // Glass Tube
     let glassGrad = ctx.createLinearGradient(cx - radius, 0, cx + radius, 0);
@@ -6121,7 +6219,7 @@ function qaAdvLoop() {
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)'; ctx.lineWidth = 2; ctx.fillStyle = glassGrad;
     ctx.beginPath(); ctx.moveTo(cx - radius, topY); ctx.lineTo(cx - radius, bottomY - radius); ctx.arc(cx, bottomY - radius, radius, Math.PI, 0, false); ctx.lineTo(cx + radius, topY); ctx.fill(); ctx.stroke();
 
-    ctx.beginPath(); ctx.ellipse(cx, topY, radius+4, 8, 0, 0, Math.PI*2); ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)'; ctx.lineWidth=2; ctx.stroke();
-    
+    ctx.beginPath(); ctx.ellipse(cx, topY, radius + 4, 8, 0, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)'; ctx.lineWidth = 2; ctx.stroke();
+
     qaAdvState.animId = requestAnimationFrame(qaAdvLoop);
 }

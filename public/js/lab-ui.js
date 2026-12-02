@@ -9,21 +9,32 @@ function switchTab(tabId) {
     event.currentTarget.classList.add('active');
 }
 
-// AI Grading submission with PRO verification
-function submitLabForGrading() {
-    // 1. Enforce Premium Tier Access by checking the correct storage key
-    const storedUser = localStorage.getItem('student') || localStorage.getItem('mohacademy_user') || localStorage.getItem('user');
-    const currentUser = JSON.parse(storedUser || '{"isPremium": false}');
-    
-    if (!currentUser.isPremium) {
-        alert("AI Lab Grading is a PRO feature. Upgrade to unlock full A-Level derivations and AI evaluation.");
-        window.location.href = 'pricing.html';
-        return;
+// Shared renderer for expected grading access errors. The server remains
+// authoritative for PRO entitlement; this helper only presents its response.
+window.renderLabGradingError = function(content, message, requiresUpgrade = false) {
+    if (!content) return;
+
+    content.innerHTML = '';
+
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = 'text-align:center;color:#ef4444;padding:20px;';
+
+    const heading = document.createElement('p');
+    heading.style.fontWeight = '600';
+    heading.textContent = message || 'We could not complete the AI evaluation. Please try again.';
+
+    wrapper.appendChild(heading);
+
+    if (requiresUpgrade) {
+        const upgradeLink = document.createElement('a');
+        upgradeLink.href = 'pricing.html';
+        upgradeLink.textContent = 'Explore MohAcademy PRO';
+        upgradeLink.style.cssText = 'display:inline-block;margin-top:12px;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;';
+        wrapper.appendChild(upgradeLink);
     }
 
-    // 2. Proceed to Engine Integration
-    alert("Report finalized. Ready to transmit table data, graph coordinates, and derivations to the Gemini AI grading engine!");
-}
+    content.appendChild(wrapper);
+};
 
 // --- SECURE GATEKEEPER ---
 // Runs automatically when any lab page loads to prevent direct URL access
