@@ -208,42 +208,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function checkAndIncrementChatLimit() {
-        // 1. Get current user status
-        const storedUser = localStorage.getItem('mohacademy_user') || localStorage.getItem('user');
-        const currentUser = storedUser ? JSON.parse(storedUser) : { isPremium: false };
-        
-        // Unlimited access for PRO users
-        if (currentUser.isPremium) return true;
+        // Logged-in students are limited by their own MongoDB account record.
+        // Never share a browser counter between different student accounts.
+        const token = localStorage.getItem('token') || localStorage.getItem('mohacademy_token');
+        if (token) return true;
 
-        // 2. Establish today's date string
+        // Guests have a separate browser-only allowance.
         const today = new Date().toDateString();
-        
-        // 3. Fetch current chat stats from the browser
-        let chatStats = JSON.parse(localStorage.getItem('moh_chat_stats')) || { date: today, count: 0 };
-        
-        // 4. Reset the count if the date has rolled over to a new day
-        if (chatStats.date !== today) {
-            chatStats = { date: today, count: 0 };
+        let guestStats = JSON.parse(localStorage.getItem('moh_guest_chat_stats')) || {
+            date: today,
+            count: 0
+        };
+
+        if (guestStats.date !== today) {
+            guestStats = { date: today, count: 0 };
         }
-        
-        // 5. Enforce the limit
-        if (chatStats.count >= 5) {
+
+        if (guestStats.count >= 5) {
             triggerUpgradeLockdown();
-            return false; // Block the message from sending
+            return false;
         }
-        
-        // 6. Increment and save the new count
-        chatStats.count += 1;
-        localStorage.setItem('moh_chat_stats', JSON.stringify(chatStats));
-        
-        // Sales Tactic: Warn them when they have 1 message left to build urgency
-        if (chatStats.count === 4) {
+
+        guestStats.count += 1;
+        localStorage.setItem('moh_guest_chat_stats', JSON.stringify(guestStats));
+
+        if (guestStats.count === 4) {
             setTimeout(() => {
                 appendChatMessage("⚠️ *Notice: You have 1 free AI message remaining for today.*", 'bot');
             }, 1000);
         }
-        
-        return true; // Allow the message to send
+
+        return true;
     }
 
     // --- 5. The Backend AI Connection ---
@@ -251,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
         appendChatMessage('<i class="fas fa-spinner fa-spin"></i> Processing data arrays...', 'bot');
 
         try {
-            const token = localStorage.getItem('token');
+            const token = localStorage.getItem('token') || localStorage.getItem('mohacademy_token');
             const dataPayload = new FormData();
             
             if (userMsg) dataPayload.append('message', userMsg);
@@ -326,11 +321,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'Enter') handleChatSend();
         });
     }
-
-    window.triggerPreset = function(presetText) {
-        appendChatMessage(presetText, 'user');
-        triggerBotReply(presetText, null);
-    };
 
     // --- 6. Mobile Chatbot Drag Engine ---
     if(chatToggle) {

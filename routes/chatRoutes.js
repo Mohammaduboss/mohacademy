@@ -34,20 +34,34 @@ async function generateWithRetry(model, contentPayload, retries = 3, delay = 150
 }
 
 async function establishSessionIdentity(req, res, next) {
-    try {
-        const authHeader = req.headers.authorization;
-        if (authHeader && authHeader.startsWith('Bearer ')) {
-            const token = authHeader.split(' ')[1];
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
-            req.studentId = decoded.id;
-        } else {
-            req.studentId = null; // Guest user
-        }
-        next();
-    } catch (error) {
-        req.studentId = null; // Guest user on token failure
-        next();
+    // The login controller signs tokens as { student: { id: student._id } }.
+    // Accept both supported header styles and read that same payload shape.
+    const authHeader = req.headers.authorization || '';
+    const bearerToken = authHeader.startsWith('Bearer ')
+        ? authHeader.slice(7).trim()
+        : null;
+    const token = req.header('x-auth-token') || bearerToken;
+
+    req.studentId = null;
+
+    if (!token || !process.env.JWT_SECRET) {
+        return next(); // Guest request
     }
+
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const studentPayload = decoded.student || decoded.user || decoded;
+        const studentId = studentPayload.id || studentPayload._id || decoded.studentId;
+
+        if (studentId) {
+            req.studentId = studentId;
+        }
+    } catch (error) {
+        // Invalid/expired tokens are treated as guest requests.
+        req.studentId = null;
+    }
+
+    return next();
 }
 
 router.post('/', establishSessionIdentity, upload.single('image'), async (req, res) => {
