@@ -16,19 +16,47 @@ async function evaluateLab(studentData, labBlueprint) {
             throw new Error("Failed to fetch model list. Verify your API Key.");
         }
 
-        // 2. FIND THE FIRST GEMINI MODEL SUPPORTING CONTENT GENERATION
-        const activeModelInfo = modelData.models.find(m => 
-            m.name.includes("gemini") && 
-            m.supportedGenerationMethods && 
-            m.supportedGenerationMethods.includes("generateContent")
-        );
+        
+        // 2. SELECT A TEXT-CAPABLE GEMINI MODEL
+        // Exclude audio-only TTS and other incompatible model types.
+        const eligibleModels = modelData.models.filter(m => {
+            const name = (m.name || "").toLowerCase();
 
-        if (!activeModelInfo) {
-            throw new Error("No active Gemini text models found on this Google account.");
+            return (
+                name.includes("gemini") &&
+                m.supportedGenerationMethods &&
+                m.supportedGenerationMethods.includes("generateContent") &&
+                !name.includes("tts") &&
+                !name.includes("audio") &&
+                !name.includes("embedding") &&
+                !name.includes("image-generation")
+            );
+        });
+
+        if (!eligibleModels.length) {
+            throw new Error(
+                "No suitable text-generation Gemini models are available for AI grading."
+            );
         }
 
-        const activeModelName = activeModelInfo.name.replace('models/', '');
-        console.log(`[AI System] Auto-selected authorized model: ${activeModelName}`);
+        // Prefer stable Flash models when available.
+        const preferredModels = [
+            "models/gemini-2.5-flash",
+            "models/gemini-2.0-flash",
+            "models/gemini-1.5-flash"
+        ];
+
+        const activeModelInfo =
+            preferredModels
+                .map(name => eligibleModels.find(m => m.name === name))
+                .find(Boolean) || eligibleModels[0];
+
+        const activeModelName = activeModelInfo.name.replace("models/", "");
+
+        console.log(
+            `[AI System] Selected text-generation model: ${activeModelName}`
+        );
+
 
         // 3. INITIALIZE GEMINI (STRICT JSON MIME TYPE)
         const genAI = new GoogleGenerativeAI(apiKey);
