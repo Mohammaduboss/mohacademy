@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 
 const ExperimentSchema = new mongoose.Schema({
@@ -6,13 +7,49 @@ const ExperimentSchema = new mongoose.Schema({
     subject: { type: String, required: true },
     category: { type: String, required: true },
     description: { type: String },
+
     xpReward: { type: Number, default: 50 },
     instructions: [{ type: String }],
     isPremium: { type: Boolean, required: true, default: false },
-    
-    // NEW: Telling the database to accept our Virtual Canvas and Grading settings
-    simulationSettings: { type: Object, default: {} },
-    gradingRubric: { type: Object, default: {} }
+
+    // Virtual experiment configuration
+    simulationSettings: {
+        type: mongoose.Schema.Types.Mixed,
+        default: {}
+    },
+
+    // Experiment-specific practical layout and content
+    tableStructure: {
+        type: mongoose.Schema.Types.Mixed,
+        default: []
+    },
+    calculationsBlock: {
+        type: mongoose.Schema.Types.Mixed,
+        default: null
+    },
+    manualContent: {
+        type: String,
+        default: ""
+    },
+
+    // Grading configuration
+    gradingRubric: {
+        type: mongoose.Schema.Types.Mixed,
+        default: {}
+    },
+    aiGradingRubric: {
+        type: String,
+        default: ""
+    },
+    maxMarks: {
+        type: Number,
+        min: 1,
+        default: null
+    },
+    experimentType: {
+        type: String,
+        default: "mainstream"
+    }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Experiment', ExperimentSchema);

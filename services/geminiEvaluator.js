@@ -1,212 +1,425 @@
+
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+
+function promptValue(value, fallback = 'Not provided') {
+    if (value === undefined || value === null || value === '') {
+        return fallback;
+    }
+
+    if (typeof value === 'string') return value;
+
+    try {
+        return JSON.stringify(value, null, 2);
+    } catch (error) {
+        return String(value);
+    }
+}
+
+function getExperimentMaxMarks(labBlueprint, isStation) {
+    if (isStation) return 10;
+
+    // An explicitly configured mark allocation takes priority.
+    const configuredMarks = Number(labBlueprint.maxMarks);
+
+    if (Number.isFinite(configuredMarks) && configuredMarks > 0) {
+        return configuredMarks;
+    }
+
+    // Otherwise, look for a mark allocation in the experiment's rubric.
+    const rubricText = [
+        labBlueprint.aiGradingRubric,
+        typeof labBlueprint.gradingRubric === 'string'
+            ? labBlueprint.gradingRubric
+            : JSON.stringify(labBlueprint.gradingRubric || {})
+    ].filter(Boolean).join(' ');
+
+    const match = rubricText.match(
+        /(?:strictly\s+)?(?:out of|maximum of|total of)\s*(\d+(?:\.\d+)?)\s*marks?/i
+    );
+
+    if (match) {
+        const detectedMarks = Number(match[1]);
+        if (Number.isFinite(detectedMarks) && detectedMarks > 0) {
+            return detectedMarks;
+        }
+    }
+
+    // Preserve the existing default for experiments without an explicit total.
+    return 40;
+}
+
+function buildExperimentContext(labBlueprint, experimentRubric, maxMarks) {
+    return `
+EXPERIMENT BLUEPRINT:
+
+Experiment code: ${labBlueprint.experimentCode || 'Not provided'}
+Subject: ${labBlueprint.subject || 'Not provided'}
+Title: ${labBlueprint.title || 'Untitled experiment'}
+Category: ${labBlueprint.category || 'Not provided'}
+Maximum marks: ${maxMarks}
+
+EXPERIMENT INSTRUCTIONS:
+${promptValue(labBlueprint.instructions)}
+
+EXPECTED TABLE STRUCTURE:
+${promptValue(labBlueprint.tableStructure)}
+
+CALCULATIONS REQUIRED:
+${promptValue(labBlueprint.calculationsBlock)}
+
+EXPERIMENT MANUAL:
+${promptValue(labBlueprint.manualContent)}
+
+EXPERIMENT-SPECIFIC GRADING RUBRIC:
+${promptValue(experimentRubric)}
+`;
+}
+
+function buildStudentSubmission(studentData, isStation) {
+    if (isStation) {
+        return `
+STUDENT SUBMISSION:
+
+Procedure:
+${promptValue(studentData.procedure, 'Blank')}
+
+Observations and measurements:
+${promptValue(studentData.observations, 'Blank')}
+
+Calculations:
+${promptValue(studentData.calculations, 'Blank')}
+
+Precautions and conclusion:
+${promptValue(studentData.precautions, 'Blank')}
+
+Other submitted information:
+${promptValue(studentData)}
+`;
+    }
+
+    return `
+STUDENT SUBMISSION:
+
+Logged observations:
+${promptValue(studentData.studentObservations)}
+
+Virtual apparatus state:
+${promptValue(studentData.experimentState)}
+
+Data table:
+${promptValue(studentData.tableData)}
+
+Calculations:
+${promptValue(studentData.calculations)}
+
+Slope formula:
+${promptValue(studentData.slopeFormula)}
+
+Final slope:
+${promptValue(studentData.slope)}
+
+Precautions:
+${promptValue(studentData.precautions)}
+
+Inferences and deductions:
+${promptValue(studentData.inferences)}
+
+Complete submitted data:
+${promptValue(studentData)}
+`;
+}
 
 async function evaluateLab(studentData, labBlueprint) {
     try {
         const apiKey = process.env.GEMINI_API_KEY;
-        if (!apiKey) throw new Error("GEMINI_API_KEY is missing from .env file.");
 
-        console.log(`[AI System] Initiating grading sequence for ${labBlueprint.subject} (${labBlueprint.experimentCode})...`);
+        if (!apiKey) {
+            throw new Error('GEMINI_API_KEY is missing from .env file.');
+        }
 
-        // 1. DYNAMICALLY FETCH AVAILABLE MODELS TO PREVENT 404 ERRORS
-        const modelRequest = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+        if (!labBlueprint || !studentData) {
+            throw new Error('Experiment details or student submission are missing.');
+        }
+
+        console.log(
+            `[AI System] Initiating grading sequence for ${labBlueprint.subject} (${labBlueprint.experimentCode})...`
+        );
+
+        // 1. FETCH AVAILABLE GEMINI MODELS
+        const modelRequest = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`
+        );
+
+        if (!modelRequest.ok) {
+            throw new Error(
+                `Gemini model-list request failed with status ${modelRequest.status}.`
+            );
+        }
+
         const modelData = await modelRequest.json();
 
         if (!modelData.models) {
-            console.error("API Key rejection details:", modelData);
-            throw new Error("Failed to fetch model list. Verify your API Key.");
+            console.error('API Key rejection details:', modelData);
+            throw new Error('Failed to fetch model list. Verify your API key.');
         }
 
-        
         // 2. SELECT A TEXT-CAPABLE GEMINI MODEL
-        // Exclude audio-only TTS and other incompatible model types.
-        const eligibleModels = modelData.models.filter(m => {
-            const name = (m.name || "").toLowerCase();
+        // Keep audio-only TTS and incompatible models out of the selection.
+        const eligibleModels = modelData.models.filter(modelInfo => {
+            const name = (modelInfo.name || '').toLowerCase();
 
             return (
-                name.includes("gemini") &&
-                m.supportedGenerationMethods &&
-                m.supportedGenerationMethods.includes("generateContent") &&
-                !name.includes("tts") &&
-                !name.includes("audio") &&
-                !name.includes("embedding") &&
-                !name.includes("image-generation")
+                name.includes('gemini') &&
+                modelInfo.supportedGenerationMethods &&
+                modelInfo.supportedGenerationMethods.includes('generateContent') &&
+                !name.includes('tts') &&
+                !name.includes('audio') &&
+                !name.includes('embedding') &&
+                !name.includes('image-generation')
             );
         });
 
         if (!eligibleModels.length) {
             throw new Error(
-                "No suitable text-generation Gemini models are available for AI grading."
+                'No suitable text-generation Gemini models are available for AI grading.'
             );
         }
 
         // Prefer stable Flash models when available.
         const preferredModels = [
-            "models/gemini-2.5-flash",
-            "models/gemini-2.0-flash",
-            "models/gemini-1.5-flash"
+            'models/gemini-2.5-flash',
+            'models/gemini-2.0-flash',
+            'models/gemini-1.5-flash'
         ];
 
         const activeModelInfo =
             preferredModels
-                .map(name => eligibleModels.find(m => m.name === name))
+                .map(name => eligibleModels.find(modelInfo => modelInfo.name === name))
                 .find(Boolean) || eligibleModels[0];
 
-        const activeModelName = activeModelInfo.name.replace("models/", "");
+        const activeModelName = activeModelInfo.name.replace('models/', '');
 
         console.log(
             `[AI System] Selected text-generation model: ${activeModelName}`
         );
 
-
-        // 3. INITIALIZE GEMINI (STRICT JSON MIME TYPE)
+        // 3. INITIALIZE GEMINI
         const genAI = new GoogleGenerativeAI(apiKey);
-        const model = genAI.getGenerativeModel({ 
+
+        const model = genAI.getGenerativeModel({
             model: activeModelName,
             generationConfig: {
-                responseMimeType: "application/json",
+                responseMimeType: 'application/json'
             }
         });
 
-        // 4. THE MASTER PROMPT ROUTER
-        let prompt = "";
-        const isStation = labBlueprint.experimentType === "station" || studentData.isStation;
+        // 4. PREPARE THE EXPERIMENT AND MARK ALLOCATION
+        const isStation =
+            labBlueprint.experimentType === 'station' ||
+            studentData.isStation === true;
 
-        if (isStation) {
-            // ==========================================
-            // PHYSICS STATIONS (GRADED ON 10 MARKS)
-            // ==========================================
-            prompt = `
-                You are a strict but encouraging GCE A-Level Physics Chief Examiner.
-                You are grading a "Station" virtual practical experiment.
+        const maxMarks = getExperimentMaxMarks(labBlueprint, isStation);
 
-                EXPERIMENT DETAILS:
-                Title: ${labBlueprint.title}
-                Rubric & Expected Outcomes: ${JSON.stringify(labBlueprint.gradingRubric)}
+        const experimentRubric =
+            labBlueprint.aiGradingRubric ||
+            labBlueprint.gradingRubric ||
+            'Use the experiment instructions and appropriate GCE A-Level scientific marking criteria.';
 
-                STUDENT SUBMISSION (STATION):
-                Procedure: ${studentData.procedure || "Blank"}
-                Observations / Measurements: ${studentData.observations || "Blank"}
-                Calculations: ${studentData.calculations || "Blank"}
-                Precautions & Conclusion: ${studentData.precautions || "Blank"}
+        const experimentContext = buildExperimentContext(
+            labBlueprint,
+            experimentRubric,
+            maxMarks
+        );
 
-                YOUR TASK:
-                1. Evaluate the written procedure for correctness and logical flow based on the apparatus.
-                2. Check if their observations/measurements are physically sound and realistic.
-                3. Evaluate their calculations and final conclusions against the rubric logic.
-                4. Check for relevant stated precautions.
-                5. Grade them strictly out of 10 points. If fields are blank, score zero for those sections.
+        const studentSubmission = buildStudentSubmission(
+            studentData,
+            isStation
+        );
 
-                IMPORTANT: Return exactly this JSON structure:
-                {
-                    "score": <number between 0 and 10>,
-                    "feedback": "<string containing HTML formatted <p> and <ul> tags explaining the grade>"
-                }
-            `;
-        } else if (labBlueprint.subject === "Biology") {
-            // ==========================================
-            // BIOLOGY MAINSTREAM (GRADED ON 40 MARKS)
-            // ==========================================
-            prompt = `
-                You are a strict but encouraging GCE A-Level Biology Chief Examiner.
-                You are grading a Biology virtual practical experiment.
+        // 5. SUBJECT-SPECIFIC EXAMINER INSTRUCTIONS
+        let subjectInstructions = '';
 
-                EXPERIMENT DETAILS:
-                Title: ${labBlueprint.title}
-                Specific AI Grading Rubric: ${labBlueprint.aiGradingRubric || "Evaluate biological accuracy based on standard A-Level principles."}
+        if (labBlueprint.subject === 'Biology') {
+            subjectInstructions = `
+BIOLOGY MARKING REQUIREMENTS:
 
-                STUDENT SUBMISSION:
-                Student's Logged Observations & Deductions: ${JSON.stringify(studentData.studentObservations || studentData)}
-                Final State of Virtual Apparatus (If applicable): ${JSON.stringify(studentData.experimentState || "N/A")}
+1. Assess the student's actual observations against the expected biological
+   reactions and results in the experiment rubric.
+2. Check identification of colour changes, test results, structures,
+   physiological reactions and biological deductions where relevant.
+3. Distinguish between an observation and an explanation. Do not award
+   observation marks merely because the student gives a correct theory.
+4. Assess controls, variables, procedure and conclusions when required.
+5. For experiments involving reagents, check whether the student identified
+   the correct reagent and described the expected result.
+6. If observations are blank, do not invent results on the student's behalf.
+`;
+        } else if (labBlueprint.subject === 'Chemistry') {
+            subjectInstructions = `
+CHEMISTRY MARKING REQUIREMENTS:
 
-                YOUR TASK:
-                1. Scrutinize the student's typed observations and deductions against the specific AI Grading Rubric provided above.
-                2. Evaluate if they correctly identified color changes, physiological reactions, and biological inferences.
-                3. If they left observations blank or wrote vague descriptions (e.g., "it changed"), penalize them heavily.
-                4. Grade them strictly out of 40 points.
-
-                IMPORTANT: Return exactly this JSON structure:
-                {
-                    "score": <number between 0 and 40>,
-                    "feedback": "<string containing HTML formatted <p> and <ul> tags explaining the grade>"
-                }
-            `;
-        } else if (labBlueprint.subject === "Chemistry") {
-            // ==========================================
-            // CHEMISTRY MAINSTREAM (GRADED ON 40 MARKS)
-            // ==========================================
-            prompt = `
-                You are a strict but encouraging GCE A-Level Chemistry Chief Examiner.
-                You are grading a Chemistry virtual practical experiment.
-
-                EXPERIMENT DETAILS:
-                Title: ${labBlueprint.title}
-                Rubric & Expected Outcomes: ${JSON.stringify(labBlueprint.gradingRubric)}
-
-                STUDENT SUBMISSION:
-                Data Table Readings (Titrations, Thermochemistry, etc.): ${JSON.stringify(studentData.tableData || "Blank")}
-                Student's Calculations & Answers: ${JSON.stringify(studentData.calculations || "Blank")}
-
-                YOUR TASK:
-                1. Check their table data. (e.g., Rough titre should normally be slightly higher than accurate titres).
-                2. Check if their calculated values (titres, temperature changes, 1/t rates) are mathematically correct based on their raw data.
-                3. Evaluate their stoichiometric calculations and chemical equations for accuracy based on the rubric.
-                4. Grade them strictly out of 40 points. Penalize for missing units, blank fields, or unbalanced equations.
-
-                IMPORTANT: Return exactly this JSON structure:
-                {
-                    "score": <number between 0 and 40>,
-                    "feedback": "<string containing HTML formatted <p> and <ul> tags explaining the grade>"
-                }
-            `;
+1. Assess recorded readings against the experiment's expected table structure.
+2. Check calculations using the student's actual submitted readings.
+3. Where relevant, check titre values, averages, temperature changes,
+   reaction rates, mole calculations and stoichiometric relationships.
+4. Check chemical equations, formulae, units and significant figures.
+5. Do not assume a value that the student has not supplied.
+6. Explain the correct calculation method when sufficient data is available.
+`;
         } else {
-            // ==========================================
-            // PHYSICS MAINSTREAM (GRADED ON 40 MARKS)
-            // ==========================================
-            prompt = `
-                You are a strict but encouraging GCE A-Level Physics Chief Examiner.
-                You are grading a "Mainstream" virtual physics practical experiment.
+            subjectInstructions = `
+PHYSICS MARKING REQUIREMENTS:
 
-                EXPERIMENT DETAILS:
-                Title: ${labBlueprint.title}
-                Rubric & Expected Outcomes: ${JSON.stringify(labBlueprint.gradingRubric)}
-
-                STUDENT SUBMISSION:
-                Raw Data Table: ${JSON.stringify(studentData.tableData || "Blank")}
-                Slope Calculation Formula: ${studentData.slopeFormula || "Blank"}
-                Final Calculated Slope: ${studentData.slope || "Blank"}
-                Precaution Stated: ${studentData.precautions || "Blank"}
-                Inferences/Deductions: ${studentData.inferences || "Blank"}
-
-                YOUR TASK:
-                1. Check if their table data has enough rows and if the numbers make mathematical sense based on the rubric. If the table is empty, penalize heavily.
-                2. Check if their calculated slope matches the expected slope (allow a small margin of error for human drawing).
-                3. Evaluate their stated precaution and inferences for scientific accuracy.
-                4. Grade them strictly out of 40 points.
-
-                IMPORTANT: Return exactly this JSON structure:
-                {
-                    "score": <number between 0 and 40>,
-                    "feedback": "<string containing HTML formatted <p> and <ul> tags explaining the grade>"
-                }
-            `;
+1. Assess readings against the experiment's expected table structure.
+2. Check the relationship between measured quantities and expected trends.
+3. Verify calculations, formulae, substitutions, units and final answers.
+4. Where a graph or slope is required, assess the method and result against
+   the experiment's actual rubric.
+5. Assess precautions and deductions where required.
+6. Do not invent readings or assume that an unsubmitted graph is correct.
+`;
         }
 
+        if (isStation) {
+            subjectInstructions = `
+PHYSICS STATION MARKING REQUIREMENTS:
+
+1. Assess the procedure against the apparatus and station instructions.
+2. Check the submitted observations and measurements for scientific sense.
+3. Assess calculations and conclusions against the station rubric.
+4. Check relevant precautions.
+5. Award marks only for work actually submitted.
+`;
+        }
+
+        // 6. MASTER CHIEF EXAMINER INSTRUCTIONS
+        const prompt = `
+You are a strict, fair and constructive Cambridge GCE A-Level
+Chief Examiner assessing a virtual practical experiment.
+
+Your responsibility is to assess the student's actual work accurately
+and teach them how to improve.
+
+${experimentContext}
+
+${studentSubmission}
+
+${subjectInstructions}
+
+GENERAL MARKING RULES:
+
+1. Use the experiment-specific instructions, table structure, manual,
+   calculations block and grading rubric supplied above.
+
+2. Do not replace the experiment's own marking criteria with a generic
+   practical science rubric.
+
+3. Award marks only for scientifically correct work supported by the
+   student's actual submission.
+
+4. Do not invent observations, measurements, calculations or results.
+
+5. A completely blank submission must receive zero where no marks can
+   be justified by the marking criteria.
+
+6. Do not award marks for information the student did not provide.
+
+7. Accept scientifically equivalent wording where appropriate.
+
+8. Assess every section required by this particular experiment.
+
+9. Do not penalize a student for a section that the experiment does not
+   require or that was not made available to them.
+
+10. Use the experiment's actual mark allocation. The maximum is
+    ${maxMarks} marks.
+
+DETAILED FEEDBACK REQUIREMENTS:
+
+For each relevant section, explain:
+
+- What the student did correctly.
+- What was incorrect, incomplete or missing.
+- Why an answer is scientifically incorrect, where applicable.
+- What a correct answer should contain.
+- How the student can improve their next attempt.
+
+For calculations, show the correct formula, substitution, working,
+units and final answer whenever the student's data allows it.
+
+For practical observations, explain the expected result and why it occurs.
+Clearly distinguish the expected result from what the student actually
+recorded.
+
+If an observation or answer is blank, identify the missing requirement
+and explain what the student was expected to record.
+
+Be firm and demanding where necessary, but remain professional,
+constructive and educational. Never insult the student.
+
+SCORING:
+
+- Return a numeric score from 0 to ${maxMarks}.
+- Do not exceed ${maxMarks}.
+- Do not award marks based on effort or assumptions.
+- A score of zero is valid when the submission earns no marks.
+- The score must agree with the weaknesses and strengths explained
+  in the feedback.
+
+OUTPUT:
+
+Return valid JSON only, with exactly these two keys:
+
+{
+    "score": 0,
+    "feedback": "<h3>Chief Examiner's Assessment</h3><p>...</p><h3>Detailed Marking</h3><p>...</p><h3>Scientific Explanations</h3><p>...</p><h3>Areas for Improvement</h3><ul><li>...</li></ul><h3>Final Examiner's Verdict</h3><p>...</p>"
+}
+
+The feedback must be detailed, experiment-specific and based on the
+student's actual submission. Do not return a short generic paragraph.
+`;
+
+        // 7. GENERATE THE EVALUATION
         const result = await model.generateContent(prompt);
+
         let responseText = result.response.text();
-        
-        // 5. CRITICAL FIX: THE FLATTENER
-        // Clean up markdown block syntax if the AI mistakenly adds it
-        responseText = responseText.replace(/\`\`\`json/g, '').replace(/\`\`\`/g, '').trim();
-        
-        // This converts any rogue physical line breaks, carriage returns, or tabs into blank spaces.
-        // This guarantees JSON.parse will never crash due to a "bad control character".
-        responseText = responseText.replace(/[\n\r\t]/g, ' ');
-        
-        return JSON.parse(responseText);
+
+        // Remove accidental Markdown code fences.
+        responseText = responseText
+            .replace(/```json/gi, '')
+            .replace(/```/g, '')
+            .trim();
+
+        // Parse the JSON response.
+        const evaluation = JSON.parse(responseText);
+
+        // 8. VALIDATE THE SCORE AND RESPONSE
+        const numericScore = Number(evaluation.score);
+
+        if (!Number.isFinite(numericScore)) {
+            throw new Error('Gemini returned an invalid numeric score.');
+        }
+
+        const validatedScore = Math.min(
+            maxMarks,
+            Math.max(0, numericScore)
+        );
+
+        if (
+            typeof evaluation.feedback !== 'string' ||
+            !evaluation.feedback.trim()
+        ) {
+            throw new Error('Gemini returned empty examiner feedback.');
+        }
+
+        return {
+            score: validatedScore,
+            feedback: evaluation.feedback
+        };
 
     } catch (error) {
-        console.error("Gemini Evaluation Error:", error);
-        throw new Error("Failed to process AI Evaluation.");
+        console.error('Gemini Evaluation Error:', error);
+        throw new Error('Failed to process AI Evaluation.');
     }
 }
 
