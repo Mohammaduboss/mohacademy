@@ -116,8 +116,26 @@ router.post('/:code/submit', auth, async (req, res) => {
         res.status(200).json(evaluationResult);
 
     } catch (error) {
-        console.error("Submission Error:", error);
-        res.status(500).json({ message: "Failed to grade the laboratory parameters." });
+        const status = Number(error.status || error.response?.status);
+
+        console.error("[Lab Grading Submission Error]", {
+            experiment: req.params.code,
+            message: error.message,
+            status,
+            stack: error.stack
+        });
+
+        const temporaryFailure = [429, 500, 502, 503, 504].includes(status);
+
+        return res.status(temporaryFailure ? 503 : 500).json({
+            code: temporaryFailure
+                ? "AI_GRADING_TEMPORARILY_UNAVAILABLE"
+                : "AI_GRADING_FAILED",
+            message: temporaryFailure
+                ? "The AI examiner is temporarily unavailable. Your practical submission has not been graded. Please try again shortly."
+                : "The AI examiner could not process this submission. Please try again.",
+            retryable: temporaryFailure
+        });
     }
 });
 

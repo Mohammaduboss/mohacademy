@@ -240,7 +240,9 @@ router.post('/', establishSessionIdentity, upload.single('image'), async (req, r
             currentContent
         ];
 
-        const result = await generateWithRetry(model, conversationContents);
+        const result = await generateWithRetry(model, {
+            contents: conversationContents
+        });
         const response = await result.response;
         let aiText = response.text();
 

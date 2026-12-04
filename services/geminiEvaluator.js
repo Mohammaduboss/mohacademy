@@ -1,5 +1,59 @@
 
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+function parseGeminiEvaluation(responseText) {
+    let text = String(responseText || '')
+        .replace(/```json/gi, '')
+        .replace(/```/g, '')
+        .trim();
+
+    // Extract the JSON object if Gemini adds surrounding text.
+    const firstBrace = text.indexOf('{');
+    const lastBrace = text.lastIndexOf('}');
+
+    if (firstBrace === -1 || lastBrace === -1 || lastBrace < firstBrace) {
+        throw new Error('Gemini did not return a valid JSON object.');
+    }
+
+    text = text.slice(firstBrace, lastBrace + 1);
+
+    try {
+        return JSON.parse(text);
+    } catch (firstError) {
+        // Correct invalid backslashes, commonly produced by LaTeX
+        // inside JSON feedback strings.
+        const repairedText = text
+            .replace(/\\(?!["\\/bfnrtu])/g, '\\\\')
+            .replace(/\\u(?![0-9a-fA-F]{4})/g, '\\\\u');
+
+        try {
+            return JSON.parse(repairedText);
+        } catch (secondError) {
+            console.error('Gemini JSON parsing failed:', secondError.message);
+            throw new Error('The examiner returned an unreadable evaluation. Please retry.');
+        }
+    }
+}
+async function generateEvaluationWithRetry(model, prompt, retries = 3) {
+    for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+            return await model.generateContent(prompt);
+        } catch (error) {
+            const status = error.status || error.response?.status;
+
+            if (![429, 500, 502, 503, 504].includes(status) || attempt === retries) {
+                throw error;
+            }
+
+            const delay = 1500 * Math.pow(2, attempt);
+
+            console.warn(
+                `[AI Examiner] Gemini returned ${status}. Retrying in ${delay}ms.`
+            );
+
+            await new Promise(resolve => setTimeout(resolve, delay));
+        }
+    }
+}
 
 function promptValue(value, fallback = 'Not provided') {
     if (value === undefined || value === null || value === '') {
@@ -16,36 +70,9 @@ function promptValue(value, fallback = 'Not provided') {
 }
 
 function getExperimentMaxMarks(labBlueprint, isStation) {
-    if (isStation) return 10;
-
-    // An explicitly configured mark allocation takes priority.
-    const configuredMarks = Number(labBlueprint.maxMarks);
-
-    if (Number.isFinite(configuredMarks) && configuredMarks > 0) {
-        return configuredMarks;
-    }
-
-    // Otherwise, look for a mark allocation in the experiment's rubric.
-    const rubricText = [
-        labBlueprint.aiGradingRubric,
-        typeof labBlueprint.gradingRubric === 'string'
-            ? labBlueprint.gradingRubric
-            : JSON.stringify(labBlueprint.gradingRubric || {})
-    ].filter(Boolean).join(' ');
-
-    const match = rubricText.match(
-        /(?:strictly\s+)?(?:out of|maximum of|total of)\s*(\d+(?:\.\d+)?)\s*marks?/i
-    );
-
-    if (match) {
-        const detectedMarks = Number(match[1]);
-        if (Number.isFinite(detectedMarks) && detectedMarks > 0) {
-            return detectedMarks;
-        }
-    }
-
-    // Preserve the existing default for experiments without an explicit total.
-    return 40;
+    // Practical stations retain their existing 10-mark allocation.
+    // All standard virtual practical experiments are marked out of 40.
+    return isStation ? 10 : 40;
 }
 
 function buildExperimentContext(labBlueprint, experimentRubric, maxMarks) {
@@ -373,6 +400,13 @@ SCORING:
 OUTPUT:
 
 Return valid JSON only, with exactly these two keys:
+IMPORTANT JSON FORMATTING RULE:
+
+The feedback value is a JSON string.
+Every backslash used in mathematical expressions must be
+properly escaped according to JSON string rules.
+Never return malformed JSON or unescaped LaTeX commands.
+Do not place Markdown code fences around the JSON response.
 
 {
     "score": 0,
@@ -384,18 +418,11 @@ student's actual submission. Do not return a short generic paragraph.
 `;
 
         // 7. GENERATE THE EVALUATION
-        const result = await model.generateContent(prompt);
+        const result = await generateEvaluationWithRetry(model, prompt);
 
-        let responseText = result.response.text();
+        const responseText = result.response.text();
 
-        // Remove accidental Markdown code fences.
-        responseText = responseText
-            .replace(/```json/gi, '')
-            .replace(/```/g, '')
-            .trim();
-
-        // Parse the JSON response.
-        const evaluation = JSON.parse(responseText);
+        const evaluation = parseGeminiEvaluation(responseText);
 
         // 8. VALIDATE THE SCORE AND RESPONSE
         const numericScore = Number(evaluation.score);
@@ -423,8 +450,18 @@ student's actual submission. Do not return a short generic paragraph.
         };
 
     } catch (error) {
-        console.error('Gemini Evaluation Error:', error);
-        throw new Error('Failed to process AI Evaluation.');
+        console.error('[Gemini Evaluation Error]', {
+            message: error.message,
+            status: error.status || error.response?.status,
+            stack: error.stack
+        });
+
+        // Preserve the original error and HTTP status for the route.
+        if (!error.status && error.response?.status) {
+            error.status = error.response.status;
+        }
+
+        throw error;
     }
 }
 
