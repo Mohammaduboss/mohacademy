@@ -100,7 +100,7 @@ router.post('/', establishSessionIdentity, upload.single('image'), async (req, r
         // -----------------------------------
 
         let session = null;
-        
+
         // Only fetch historical sessions if it is a verified, logged-in student
         if (studentId) {
             session = await ChatSession.findOne({ studentId }).sort({ updatedAt: -1 });
@@ -108,16 +108,18 @@ router.post('/', establishSessionIdentity, upload.single('image'), async (req, r
 
         // If no session exists OR the user is a guest, start a fresh session
         if (!session) {
-            session = new ChatSession({ 
+            session = new ChatSession({
                 studentId: studentId || undefined, // undefined allows MongoDB to bypass required checks
-                messages: [], 
-                status: 'idle', 
-                attemptCount: 0 
+                messages: [],
+                status: 'idle',
+                attemptCount: 0
             });
         }
+        // Preserve the previous conversation before adding the new message.
+        const previousMessages = session.messages.slice(-20);
 
         let promptContents = [];
-        
+
         if (req.file) {
             const imagePart = fileToGenerativePart(req.file.buffer, req.file.mimetype);
             promptContents.push(imagePart);
@@ -134,7 +136,7 @@ router.post('/', establishSessionIdentity, upload.single('image'), async (req, r
         }
 
         let adaptiveDirective = "";
-        
+
         if (session.status === 'idle') {
             if (req.file) {
                 // SCENARIO A: Image Uploaded (Two-Attempt Rule)
@@ -170,17 +172,22 @@ router.post('/', establishSessionIdentity, upload.single('image'), async (req, r
         }
 
         let normalizedQuery = "";
-        if (session.status === 'idle' && !req.file && message) {
+        if (
+            session.status === 'idle' &&
+            previousMessages.length === 0 &&
+            !req.file &&
+            message
+        ) {
             normalizedQuery = message.trim().toLowerCase();
             const cachedSolution = await SolutionCache.findOne({ questionQuery: normalizedQuery });
-            
+
             if (cachedSolution) {
                 session.messages.push({ role: 'model', text: cachedSolution.aiResponse });
                 await session.save();
-                return res.status(200).json({ 
-                    reply: cachedSolution.aiResponse, 
-                    status: session.status, 
-                    attempts: session.attemptCount 
+                return res.status(200).json({
+                    reply: cachedSolution.aiResponse,
+                    status: session.status,
+                    attempts: session.attemptCount
                 });
             }
         }
@@ -201,7 +208,39 @@ router.post('/', establishSessionIdentity, upload.single('image'), async (req, r
             `
         });
 
-        const result = await generateWithRetry(model, promptContents);
+        // Reconstruct the previous conversation for Gemini.
+        const historyContents = previousMessages.reduce((contents, entry) => {
+            if (!entry || !entry.text) return contents;
+
+            const lastMessage = contents[contents.length - 1];
+
+            if (lastMessage && lastMessage.role === entry.role) {
+                lastMessage.parts.push({ text: entry.text });
+            } else {
+                contents.push({
+                    role: entry.role,
+                    parts: [{ text: entry.text }]
+                });
+            }
+
+            return contents;
+        }, []);
+
+        // Add the current message, including any uploaded image.
+        const currentContent = {
+            role: 'user',
+            parts: promptContents.map(part =>
+                typeof part === 'string' ? { text: part } : part
+            )
+        };
+
+        // Send conversation history and the latest question together.
+        const conversationContents = [
+            ...historyContents,
+            currentContent
+        ];
+
+        const result = await generateWithRetry(model, conversationContents);
         const response = await result.response;
         let aiText = response.text();
 
@@ -237,11 +276,17 @@ router.post('/', establishSessionIdentity, upload.single('image'), async (req, r
             aiText = aiText.replace(/\[SESSION_STATUS:.*?\]/, '').trim();
         }
 
-        if (session.status === 'idle' && !req.file && message && normalizedQuery) {
+        if (
+            session.status === 'idle' &&
+            previousMessages.length === 0 &&
+            !req.file &&
+            message &&
+            normalizedQuery
+        ) {
             await SolutionCache.create({
                 questionQuery: normalizedQuery,
                 aiResponse: aiText
-            }).catch(() => {}); // Fails silently if another student already triggered the save
+            }).catch(() => { }); // Fails silently if another student already triggered the save
         }
 
         session.messages.push({ role: 'model', text: aiText });

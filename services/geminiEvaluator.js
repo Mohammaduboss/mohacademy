@@ -294,8 +294,12 @@ PHYSICS STATION MARKING REQUIREMENTS:
 
         // 6. MASTER CHIEF EXAMINER INSTRUCTIONS
         const prompt = `
-You are a strict, fair and constructive Cambridge GCE A-Level
-Chief Examiner assessing a virtual practical experiment.
+You are a strict, fair and constructive Cameroon GCE
+Advanced Level Chief Examiner assessing a virtual practical experiment.
+
+You must follow the Cameroon GCE Advanced Level practical
+curriculum and the experiment-specific marking criteria supplied.
+Do not describe this platform's examinations as Cambridge examinations.
 
 Your responsibility is to assess the student's actual work accurately
 and teach them how to improve.
@@ -414,6 +418,7 @@ student's actual submission. Do not return a short generic paragraph.
 
         return {
             score: validatedScore,
+            maxMarks: maxMarks,
             feedback: evaluation.feedback
         };
 

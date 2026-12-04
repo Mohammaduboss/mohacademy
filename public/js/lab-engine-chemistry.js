@@ -2507,14 +2507,25 @@ window.submitLabForGrading = async function () {
             return;
         }
 
+        const maxMarks = Number(gradingReport.maxMarks) || 40;
+        const percentage = (Number(gradingReport.score) / maxMarks) * 100;
+
         content.innerHTML = `
-            <div style="font-size: 3rem; font-weight: 800; color: ${gradingReport.score >= 15 ? '#2ecc71' : '#e74c3c'}; margin-bottom: 10px;">
-                ${gradingReport.score} <span style="font-size: 1.5rem; color: #64748b;">/ 25</span>
-            </div>
-            <p style="text-align: left; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px;">
-                ${gradingReport.feedback}
-            </p>
-        `;
+    <div style="font-size: 3rem; font-weight: 800; color: ${percentage >= 50 ? '#2ecc71' : '#e74c3c'}; margin-bottom: 10px;">
+        ${gradingReport.score}
+        <span style="font-size: 1.5rem; color: #64748b;">
+            / ${maxMarks}
+        </span>
+    </div>
+
+    <p style="font-weight: 700; margin-bottom: 15px;">
+        Percentage: ${percentage.toFixed(1)}%
+    </p>
+
+    <div style="text-align: left; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+        ${gradingReport.feedback}
+    </div>
+`;
     } catch (error) {
         console.error(error);
 

@@ -247,16 +247,24 @@ async function submitLabForGrading() {
         }
 
         // 5. Display successful grading
+        const maxMarks = Number(data.maxMarks) || 40;
+        const score = Number(data.score) || 0;
+        const percentage = (score / maxMarks) * 100;
+
         feedbackBox.innerHTML = `
-            <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
-                <strong style="color: #10b981; font-size: 1.1rem;">
-                    Score: ${data.score || 'Graded'}
-                </strong>
-            </div>
-            <div style="white-space: pre-line; line-height: 1.6; color: #cbd5e1;">
-                ${data.feedback || data.message || 'Evaluation completed.'}
-            </div>
-        `;
+    <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+        <strong style="color: #10b981; font-size: 1.3rem;">
+            Score: ${score} / ${maxMarks}
+        </strong>
+        <p style="margin-top: 8px; color: #cbd5e1;">
+            Percentage: ${percentage.toFixed(1)}%
+        </p>
+    </div>
+
+    <div style="white-space: pre-line; line-height: 1.6; color: #cbd5e1;">
+        ${data.feedback || data.message || 'Evaluation completed.'}
+    </div>
+`;
 
     } catch (err) {
         console.error("AI Evaluation Failed:", err);
