@@ -241,8 +241,16 @@ async function evaluateLab(studentData, labBlueprint) {
         });
 
         // 4. PREPARE THE EXPERIMENT AND MARK ALLOCATION
+        const experimentType = String(labBlueprint.experimentType || '').trim().toLowerCase();
+        const category = String(labBlueprint.category || '').trim().toLowerCase();
+        const experimentCode = String(labBlueprint.experimentCode || '').trim();
+
+        // Support older station records that may not have experimentType populated.
         const isStation =
-            labBlueprint.experimentType === 'station' ||
+            experimentType === 'station' ||
+            category === 'station' ||
+            category === 'stations' ||
+            /^s\d*(?:v\d+)?:/i.test(experimentCode) ||
             studentData.isStation === true;
 
         const maxMarks = getExperimentMaxMarks(labBlueprint, isStation);
