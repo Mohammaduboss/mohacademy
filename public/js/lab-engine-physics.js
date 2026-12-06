@@ -1670,12 +1670,20 @@ async function submitLabForGrading() {
         if (hasData) tableData.push(rowData);
     });
 
-    const payload = {
+    const stationProcedure = document.getElementById('station-procedure');
+
+    const payload = stationProcedure ? {
+        isStation: true,
+        procedure: stationProcedure.value || "None provided",
+        observations: document.getElementById('station-observations')?.value || "None provided",
+        calculations: document.getElementById('station-calculations')?.value || "None provided",
+        precautions: document.getElementById('station-precautions')?.value || "None provided"
+    } : {
         tableData: tableData,
-        slopeFormula: document.getElementById('calc-slope-formula').value || "None provided",
-        slope: document.getElementById('calc-slope-value').value || "0",
-        precautions: document.getElementById('calc-precautions').value || "None provided",
-        inferences: document.getElementById('calc-inferences').value || "None provided"
+        slopeFormula: document.getElementById('calc-slope-formula')?.value || "None provided",
+        slope: document.getElementById('calc-slope-value')?.value || "0",
+        precautions: document.getElementById('calc-precautions')?.value || "None provided",
+        inferences: document.getElementById('calc-inferences')?.value || "None provided"
     };
 
     const modal = document.getElementById('ai-modal');
