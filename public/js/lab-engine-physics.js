@@ -1726,12 +1726,19 @@ async function submitLabForGrading() {
 
         const gradingReport = responseData;
 
-        const maxMarks = Number(gradingReport.maxMarks) || 40;
-        const percentage = (Number(gradingReport.score) / maxMarks) * 100;
+        const maxMarks = Number(gradingReport.maxMarks);
+        const score = Number(gradingReport.score);
+
+        if (!Number.isFinite(maxMarks) || maxMarks <= 0 || !Number.isFinite(score)) {
+            content.textContent = "The examiner returned an invalid score. Please try again.";
+            return;
+        }
+
+        const percentage = (score / maxMarks) * 100;
 
         content.innerHTML = `
     <div style="font-size: 3rem; font-weight: 800; color: ${percentage >= 50 ? '#2ecc71' : '#e74c3c'}; margin-bottom: 10px;">
-        ${gradingReport.score}
+        ${score}
         <span style="font-size: 1.5rem; color: #64748b;">
             / ${maxMarks}
         </span>
