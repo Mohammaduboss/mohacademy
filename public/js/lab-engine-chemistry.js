@@ -2526,6 +2526,11 @@ window.submitLabForGrading = async function () {
         ${gradingReport.feedback}
     </div>
 `;
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([content]).catch(error => {
+                console.error('Chemistry MathJax rendering failed:', error);
+            });
+        }
     } catch (error) {
         console.error(error);
 

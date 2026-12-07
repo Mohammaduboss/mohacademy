@@ -265,6 +265,11 @@ async function submitLabForGrading() {
         ${data.feedback || data.message || 'Evaluation completed.'}
     </div>
 `;
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([feedbackBox]).catch(error => {
+                console.error('Biology MathJax rendering failed:', error);
+            });
+        }
 
     } catch (err) {
         console.error("AI Evaluation Failed:", err);

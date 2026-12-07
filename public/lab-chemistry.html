@@ -1,27 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chemistry Virtual Lab Engine - MohAcademy</title>
     <meta property="og:title" content="MohAcademy - GCE A/L Revision Vault & AI Assistant">
-    <meta property="og:description" content="Access GCE Past Papers, detailed marking schemes, and 24/7 AI-guided solutions.">
+    <meta property="og:description"
+        content="Access GCE Past Papers, detailed marking schemes, and 24/7 AI-guided solutions.">
     <meta property="og:image" content="https://mohacademy.co/images/hero-image-1.webp">
     <meta property="og:url" content="https://mohacademy.co">
-    
+
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="manifest" href="/images/site.webmanifest">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/labs.css">
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Orbitron:wght@400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Orbitron:wght@400;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
+
     <style>
         body.simulator-active {
             overflow-y: auto !important;
-            overflow-x: hidden; 
+            overflow-x: hidden;
             height: auto !important;
             background: #010409;
         }
@@ -32,12 +36,12 @@
             gap: 20px;
             padding: 20px;
             min-height: calc(100vh - 70px);
-            align-items: start; 
+            align-items: start;
         }
 
         .manual-panel {
             position: sticky;
-            top: 90px; 
+            top: 90px;
             max-height: calc(100vh - 110px);
             overflow-y: auto;
             border-radius: 8px;
@@ -50,15 +54,16 @@
             flex-direction: column;
             gap: 20px;
             width: 100%;
-            min-width: 0; 
+            min-width: 0;
         }
 
-        .canvas-panel, .data-panel {
+        .canvas-panel,
+        .data-panel {
             width: 100%;
             height: auto !important;
             margin: 0 !important;
             border-radius: 8px;
-            overflow: hidden; 
+            overflow: hidden;
             border: 1px solid #14532d;
         }
 
@@ -70,8 +75,8 @@
             align-items: center;
             justify-content: flex-start;
             padding: 20px;
-            min-height: auto; 
-            height: auto; 
+            min-height: auto;
+            height: auto;
             border-radius: 0 0 8px 8px;
         }
 
@@ -90,16 +95,24 @@
             display: none;
             height: auto !important;
         }
-        
+
         .tab-content.active {
             display: block;
         }
 
-        .lcd-screen { 
-            background: #000; color: #2ecc71; font-family: 'Orbitron', sans-serif; 
-            font-size: clamp(2rem, 8vw, 3.5rem); 
-            padding: 1rem; text-align: center; border-radius: 8px; border: 2px solid #30363d; 
-            text-shadow: 0 0 20px rgba(46, 204, 113, 0.5); font-weight: bold; width: 100%; margin-bottom: 10px;
+        .lcd-screen {
+            background: #000;
+            color: #2ecc71;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            padding: 1rem;
+            text-align: center;
+            border-radius: 8px;
+            border: 2px solid #30363d;
+            text-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
+            font-weight: bold;
+            width: 100%;
+            margin-bottom: 10px;
         }
 
         /* --- RESPONSIVE LAYOUT CLASSES --- */
@@ -201,35 +214,71 @@
 
         /* MOBILE MEDIA QUERIES */
         @media (max-width: 992px) {
-            .workspace-grid { display: flex !important; flex-direction: column !important; padding: 10px; }
-            .manual-panel { position: static; max-height: none; order: 3; margin-bottom: 40px !important; }
-            .right-column { order: 1; }
+            .workspace-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                padding: 10px;
+            }
+
+            .manual-panel {
+                position: static;
+                max-height: none;
+                order: 3;
+                margin-bottom: 40px !important;
+            }
+
+            .right-column {
+                order: 1;
+            }
         }
 
         @media (max-width: 768px) {
-            .sim-controls-col, .sim-canvas-col { flex: 1 1 100%; min-width: 100%; }
-            .sim-container-row { padding: 1rem; }
+
+            .sim-controls-col,
+            .sim-canvas-col {
+                flex: 1 1 100%;
+                min-width: 100%;
+            }
+
+            .sim-container-row {
+                padding: 1rem;
+            }
         }
     </style>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            }
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
+
 <body class="simulator-active">
 
     <!-- SIMPLIFIED HEADER EXACTLY LIKE PHYSICS -->
     <header class="header sim-header" id="main-header" style="height: 70px;">
         <div class="container navbar-container">
             <a href="index" class="logo">
-                <i class="fas fa-atom logo-icon" style="color: #2ecc71;"></i> <span class="site-name" style="color: #ffffff;">MohAcademy</span>
+                <i class="fas fa-atom logo-icon" style="color: #2ecc71;"></i> <span class="site-name"
+                    style="color: #ffffff;">MohAcademy</span>
             </a>
             <nav class="nav-menu">
                 <ul class="nav-list">
-                    <li><a href="labs" class="nav-link" style="color: #2ecc71;"><i class="fas fa-arrow-left"></i> Save & Exit</a></li>
+                    <li><a href="labs" class="nav-link" style="color: #2ecc71;"><i class="fas fa-arrow-left"></i> Save &
+                            Exit</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main class="workspace-grid">
-        
+
         <aside class="sim-panel manual-panel">
             <div class="panel-header" style="color: #2ecc71;">
                 <span><i class="fas fa-book-open"></i> Standard Procedure Manual</span>
@@ -243,11 +292,12 @@
         </aside>
 
         <div class="right-column">
-            
+
             <section class="sim-panel canvas-panel">
                 <div class="panel-header" style="color: #2ecc71;">
                     <span><i class="fas fa-flask"></i> Interactive Chemical Reactor</span>
-                    <span style="color: var(--sim-muted); font-size: 0.8rem;"><i class="fas fa-eye"></i> Observe color transitions</span>
+                    <span style="color: var(--sim-muted); font-size: 0.8rem;"><i class="fas fa-eye"></i> Observe color
+                        transitions</span>
                 </div>
                 <div class="canvas-workspace" id="simulation-render-target">
                     <!-- Javascript Engine targets this -->
@@ -256,9 +306,11 @@
 
             <section class="sim-panel data-panel">
                 <div class="analytical-tabs">
-                    <button id="btn-tab-data" class="tab-btn chem-tab active" onclick="switchTab('data-tab')"><i class="fas fa-table"></i> Official Lab Report</button>
+                    <button id="btn-tab-data" class="tab-btn chem-tab active" onclick="switchTab('data-tab')"><i
+                            class="fas fa-table"></i> Official Lab Report</button>
                     <div style="margin-left: auto; padding: 6px 15px;">
-                        <button class="btn-submit-lab" onclick="submitLabForGrading()" style="background: #2ecc71; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+                        <button class="btn-submit-lab" onclick="submitLabForGrading()"
+                            style="background: #2ecc71; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;">
                             <i class="fas fa-brain"></i> Request AI Evaluation
                         </button>
                     </div>
@@ -275,11 +327,18 @@
     </main>
 
     <!-- AI Grading Report Modal -->
-    <div id="ai-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(6px);">
-        <div style="background: #0f172a; border: 2px solid #2ecc71; padding: 30px; border-radius: 12px; max-width: 600px; width: 90%; max-height: 90vh; display: flex; flex-direction: column; text-align: center; box-shadow: 0 10px 40px rgba(46, 204, 113, 0.2);">
-            <h3 style="color: #fff; margin-bottom: 20px; font-family: 'Poppins'; flex-shrink: 0;"><i class="fas fa-brain" style="color: #2ecc71;"></i> Chief Examiner AI Report</h3>
-            <div id="ai-feedback-content" style="margin-bottom: 25px; color: #cbd5e1; line-height: 1.6; font-size: 0.95rem; overflow-y: auto; text-align: left; padding-right: 10px;"></div>
-            <button onclick="document.getElementById('ai-modal').style.display = 'none'" style="background: #2ecc71; color: #fff; border: none; padding: 10px 30px; border-radius: 30px; cursor: pointer; font-weight: bold; font-family: 'Poppins'; flex-shrink: 0; width: fit-content; margin: 0 auto;">Acknowledge & Close</button>
+    <div id="ai-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(6px);">
+        <div
+            style="background: #0f172a; border: 2px solid #2ecc71; padding: 30px; border-radius: 12px; max-width: 600px; width: 90%; max-height: 90vh; display: flex; flex-direction: column; text-align: center; box-shadow: 0 10px 40px rgba(46, 204, 113, 0.2);">
+            <h3 style="color: #fff; margin-bottom: 20px; font-family: 'Poppins'; flex-shrink: 0;"><i
+                    class="fas fa-brain" style="color: #2ecc71;"></i> Chief Examiner AI Report</h3>
+            <div id="ai-feedback-content"
+                style="margin-bottom: 25px; color: #cbd5e1; line-height: 1.6; font-size: 0.95rem; overflow-y: auto; text-align: left; padding-right: 10px;">
+            </div>
+            <button onclick="document.getElementById('ai-modal').style.display = 'none'"
+                style="background: #2ecc71; color: #fff; border: none; padding: 10px 30px; border-radius: 30px; cursor: pointer; font-weight: bold; font-family: 'Poppins'; flex-shrink: 0; width: fit-content; margin: 0 auto;">Acknowledge
+                & Close</button>
         </div>
     </div>
 
@@ -287,4 +346,5 @@
     <script src="js/lab-ui.js"></script>
     <script src="js/lab-engine-chemistry.js"></script>
 </body>
+
 </html>
