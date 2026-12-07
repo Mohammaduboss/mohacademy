@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Control Center - MohAcademy</title>
     <meta property="og:title" content="MohAcademy - GCE A/L Revision Vault & AI Assistant">
-    <meta property="og:description" content="Access GCE Past Papers, detailed marking schemes, and 24/7 AI-guided solutions.">
+    <meta property="og:description"
+        content="Access GCE Past Papers, detailed marking schemes, and 24/7 AI-guided solutions.">
     <meta property="og:image" content="https://mohacademy.co/images/hero-image-1.webp">
     <meta property="og:url" content="https://mohacademy.co">
 
@@ -15,7 +16,9 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="manifest" href="/images/site.webmanifest">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <style>
@@ -114,7 +117,10 @@
             box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
             transition: transform 0.3s;
         }
-        .global-honor-rank-badge:hover { transform: translateY(-2px); }
+
+        .global-honor-rank-badge:hover {
+            transform: translateY(-2px);
+        }
 
         .sidebar-nav-tabs-stack {
             display: flex;
@@ -142,7 +148,11 @@
             transition: all 0.2s ease;
         }
 
-        .tab-trigger-button i { font-size: 1.1rem; width: 20px; text-align: center; }
+        .tab-trigger-button i {
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
 
         .tab-trigger-button:hover {
             background-color: #f8fafc;
@@ -223,7 +233,7 @@
             border-radius: 20px;
             padding: 28px;
             margin-bottom: 40px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
         }
 
         .achievement-badges-grid-cabinet {
@@ -239,12 +249,12 @@
             padding: 24px 20px;
             text-align: center;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
         }
 
         .badge-cabinet-node:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.06);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
         }
 
         .badge-icon-shield {
@@ -294,7 +304,9 @@
             border-radius: 20px;
         }
 
-        .form-full-width-node { grid-column: span 2; }
+        .form-full-width-node {
+            grid-column: span 2;
+        }
 
         .edit-profile-form-grid input,
         .edit-profile-form-grid select {
@@ -312,7 +324,7 @@
 
         .edit-profile-form-grid input:focus {
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
         }
 
         .save-settings-action-btn {
@@ -326,10 +338,13 @@
             font-size: 1rem;
             cursor: pointer;
             margin-top: 10px;
-            box-shadow: 0 8px 20px rgba(0,123,255,0.25);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.25);
             transition: transform 0.2s;
         }
-        .save-settings-action-btn:hover { transform: translateY(-2px); }
+
+        .save-settings-action-btn:hover {
+            transform: translateY(-2px);
+        }
 
         /* PRO Badges & Upgrade Banner Styles */
         .pro-badge {
@@ -459,7 +474,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .vip-content p {
@@ -483,19 +498,26 @@
             gap: 10px;
             transition: all 0.3s ease;
             z-index: 2;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             white-space: nowrap;
         }
 
         .btn-join-whatsapp:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
             background: #f8fafc;
         }
 
         @keyframes paneFadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @media (max-width: 992px) {
@@ -504,26 +526,54 @@
                 gap: 30px;
                 margin-top: 100px;
             }
-            .metrics-grid-row { grid-template-columns: repeat(2, 1fr); }
+
+            .metrics-grid-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 768px) {
-            .dashboard-main-container { padding: 0 15px; }
-            .metrics-grid-row { grid-template-columns: 1fr; }
-            .achievement-badges-grid-cabinet { grid-template-columns: 1fr; }
-            .premium-glass-panel { padding: 25px 20px; }
-            .edit-profile-form-grid { grid-template-columns: 1fr; padding: 25px 20px; }
-            .form-full-width-node { grid-column: span 1; }
+            .dashboard-main-container {
+                padding: 0 15px;
+            }
 
-            .upgrade-promo-banner, .vip-whatsapp-card {
+            .metrics-grid-row {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-badges-grid-cabinet {
+                grid-template-columns: 1fr;
+            }
+
+            .premium-glass-panel {
+                padding: 25px 20px;
+            }
+
+            .edit-profile-form-grid {
+                grid-template-columns: 1fr;
+                padding: 25px 20px;
+            }
+
+            .form-full-width-node {
+                grid-column: span 1;
+            }
+
+            .upgrade-promo-banner,
+            .vip-whatsapp-card {
                 flex-direction: column;
                 align-items: stretch;
                 text-align: center;
                 gap: 20px;
                 padding: 24px 20px;
             }
-            .promo-content h3, .vip-content h3 { justify-content: center; }
-            .btn-upgrade-now, .btn-join-whatsapp {
+
+            .promo-content h3,
+            .vip-content h3 {
+                justify-content: center;
+            }
+
+            .btn-upgrade-now,
+            .btn-join-whatsapp {
                 width: 100%;
                 justify-content: center;
             }
@@ -607,7 +657,7 @@
 
         <div class="premium-glass-panel">
             <section class="dashboard-content-window-view active-view-pane" id="overview_pane">
-                
+
                 <!-- Dynamic Promo / VIP Banner Placeholder -->
                 <div id="upgrade_banner_container"></div>
 
@@ -656,7 +706,8 @@
                     <p style="color: var(--text-muted); font-size: 0.9rem;">Fetching subject parameters...</p>
                 </div>
 
-                <h3 class="section-headline-title"><i class="fas fa-trophy" style="color: var(--xp-gold);"></i> Unlocked Honor Shields</h3>
+                <h3 class="section-headline-title"><i class="fas fa-trophy" style="color: var(--xp-gold);"></i> Unlocked
+                    Honor Shields</h3>
                 <div class="achievement-badges-grid-cabinet" id="badge_cabinet_container">
                     <!-- Badges populated by JS -->
                 </div>
@@ -704,9 +755,12 @@
                 <h3>MohAcademy</h3>
                 <p>Empowering GCE A/L Science students with premium study resources for academic success.</p>
                 <div class="social-links">
-                    <a href="https://www.facebook.com/profile.php?id=61595271715596" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                    <a href="YOUR_WHATSAPP_LINK" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://t.me/mohacademi" aria-label="Telegram" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61595271715596" aria-label="Facebook"
+                        target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="YOUR_WHATSAPP_LINK" aria-label="WhatsApp" target="_blank"><i
+                            class="fab fa-whatsapp"></i></a>
+                    <a href="https://t.me/mohacademi" aria-label="Telegram" target="_blank"><i
+                            class="fab fa-telegram-plane"></i></a>
                 </div>
             </div>
 
@@ -724,10 +778,14 @@
             <div class="footer-column footer-gallery">
                 <h3>Gallery</h3>
                 <div class="gallery-thumbs">
-                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=70&q=80" alt="Gallery">
-                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=70&q=80" alt="Gallery">
-                    <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=70&q=80" alt="Gallery">
-                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=70&q=80" alt="Gallery">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=70&q=80"
+                        alt="Gallery">
+                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=70&q=80"
+                        alt="Gallery">
+                    <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=70&q=80"
+                        alt="Gallery">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=70&q=80"
+                        alt="Gallery">
                 </div>
             </div>
 
@@ -739,7 +797,8 @@
 
         <div class="footer-bottom">
             <div class="container">
-                <p>&copy; 2026 MohAcademy. All rights reserved. Made with <i class="fas fa-heart" style="color: #e74c3c;"></i> for Science Students.</p>
+                <p>&copy; 2026 MohAcademy. All rights reserved. Made with <i class="fas fa-heart"
+                        style="color: #e74c3c;"></i> for Science Students.</p>
             </div>
         </div>
     </footer>
@@ -749,7 +808,7 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             // Check for the standardized token key
-            let token = localStorage.getItem('token'); 
+            let token = localStorage.getItem('token');
 
             if (!token || token === 'undefined' || token === 'null' || token.trim() === '') {
                 // Sledgehammer wipe just to be safe
@@ -776,24 +835,38 @@
 
                 if (response.ok) {
                     const student = await response.json();
+                    // Sync the latest account status from MongoDB
+                    const syncedStudent = {
+                        id: student._id || student.id,
+                        name: student.name,
+                        email: student.email,
+                        subjects: student.subjects,
+                        xpScore: student.xpScore,
+                        isPremium: student.isPremium,
+                        isVerified: student.isVerified,
+                        role: student.role
+                    };
+
+                    localStorage.setItem('student', JSON.stringify(syncedStudent));
+                    localStorage.setItem('mohacademy_user', JSON.stringify(syncedStudent));
 
                     let pricing = { yearlyPlan: 6500, originalYearlyPlan: 10000, currency: 'XAF' };
                     try {
                         const pRes = await fetch('/api/config/pricing');
-                        if(pRes.ok) pricing = await pRes.json();
-                    } catch(e) { console.warn("Using fallback pricing structure"); }
+                        if (pRes.ok) pricing = await pRes.json();
+                    } catch (e) { console.warn("Using fallback pricing structure"); }
 
                     document.getElementById('lbl_student_name').innerText = student.name;
                     document.getElementById('form_input_name').value = student.name;
                     document.getElementById('form_input_email').value = student.email;
-                    
+
                     const badgeElem = document.getElementById('user_tier_badge');
                     const bannerElem = document.getElementById('upgrade_banner_container');
 
                     if (student.isPremium) {
                         badgeElem.className = 'pro-badge';
                         badgeElem.innerHTML = '<i class="fas fa-crown"></i> PRO';
-                        
+
                         // VIP WhatsApp Invite for PRO Users
                         bannerElem.innerHTML = `
                             <div class="vip-whatsapp-card">
@@ -902,8 +975,8 @@
             localStorage.removeItem('mohacademy_token');
             localStorage.removeItem('mohacademy_user');
             localStorage.removeItem('token');
-            localStorage.removeItem('student'); 
-            localStorage.removeItem('user');    
+            localStorage.removeItem('student');
+            localStorage.removeItem('user');
 
             // 2. Redirect back to the home page
             window.location.href = 'index.html';
