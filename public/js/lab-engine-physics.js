@@ -1757,10 +1757,17 @@ async function submitLabForGrading() {
         Percentage: ${percentage.toFixed(1)}%
     </p>
 
-    <div style="text-align: left; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px;">
+    <div id="examiner-feedback" style="text-align: left; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 8px;">
         ${gradingReport.feedback}
     </div>
 `;
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([
+                document.getElementById('examiner-feedback')
+            ]).catch(error => {
+                console.error('MathJax rendering failed:', error);
+            });
+        }
     } catch (error) {
         console.error(error);
 
