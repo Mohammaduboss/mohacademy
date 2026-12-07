@@ -370,11 +370,22 @@
                 const data = await response.json();
 
                 if (response.status === 200) {
-                    localStorage.setItem('mohacademy_token', data.token);
-                    localStorage.setItem('mohacademy_user', JSON.stringify(data.student));
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('student', JSON.stringify(data.student));
+
+                    localStorage.removeItem('mohacademy_token');
+                    localStorage.removeItem('mohacademy_user');
 
                     alert("Identity Confirmed! Welcome to the Academy.");
-                    window.location.href = "profile";
+
+                    const returnUrl = localStorage.getItem('mohacademy_return_url');
+
+                    if (returnUrl) {
+                        localStorage.removeItem('mohacademy_return_url');
+                        window.location.href = returnUrl;
+                    } else {
+                        window.location.href = "index.html";
+                    }
                 } else {
                     alert(`Verification Error: ${data.message}`);
                 }

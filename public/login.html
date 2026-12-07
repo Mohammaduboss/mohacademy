@@ -4,8 +4,16 @@
 <head>
     <script>
         const token = localStorage.getItem('token');
+
         if (token && token !== 'undefined' && token !== 'null') {
-            window.location.replace('profile');
+            const returnUrl = localStorage.getItem('mohacademy_return_url');
+
+            if (returnUrl) {
+                localStorage.removeItem('mohacademy_return_url');
+                window.location.replace(returnUrl);
+            } else {
+                window.location.replace('index.html');
+            }
         }
     </script>
     <meta charset="UTF-8">
@@ -330,7 +338,7 @@
                         localStorage.removeItem('mohacademy_return_url'); // Clear the trap
                         window.location.href = returnUrl;
                     } else {
-                        window.location.href = "profile"; // Default fallback
+                        window.location.href = "index.html";
                     }
                 } else {
                     alert(`Authentication Denied: ${data.message}`);
