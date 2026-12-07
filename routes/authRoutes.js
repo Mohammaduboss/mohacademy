@@ -1,11 +1,12 @@
 const express = require('express');
 const router = express.Router();
-const { 
-    registerStudent, 
-    loginStudent, 
-    verifyOTP, 
-    forgotPassword, 
-    resetPassword 
+const {
+    registerStudent,
+    loginStudent,
+    verifyOTP,
+    resendOTP,
+    forgotPassword,
+    resetPassword
 } = require('../controllers/authController');
 
 // Route: POST /api/auth/signup
@@ -16,6 +17,9 @@ router.post('/login', loginStudent);
 
 // Route: POST /api/auth/verify-otp
 router.post('/verify-otp', verifyOTP);
+
+// Route: POST /api/auth/resend-otp
+router.post('/resend-otp', resendOTP);
 
 // Route: POST /api/auth/forgot-password
 router.post('/forgot-password', forgotPassword);

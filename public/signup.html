@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Your Account - MohAcademy</title>
     <meta property="og:title" content="MohAcademy - GCE A/L Revision Vault & AI Assistant">
-    <meta property="og:description" content="Access GCE Past Papers, detailed marking schemes, and 24/7 AI-guided solutions.">
+    <meta property="og:description"
+        content="Access GCE Past Papers, detailed marking schemes, and 24/7 AI-guided solutions.">
     <meta property="og:image" content="https://mohacademy.co/images/hero-image-1.webp">
     <meta property="og:url" content="https://mohacademy.co">
-    
+
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
     <link rel="manifest" href="/images/site.webmanifest">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <style>
@@ -134,7 +138,10 @@
             color: var(--text-muted);
             transition: color 0.2s;
         }
-        .toggle-password-visibility:hover { color: var(--primary-color); }
+
+        .toggle-password-visibility:hover {
+            color: var(--primary-color);
+        }
 
         .subject-pills-grid {
             display: grid;
@@ -171,7 +178,7 @@
             user-select: none;
         }
 
-        .subject-pill-checkbox input:checked + .subject-pill-label {
+        .subject-pill-checkbox input:checked+.subject-pill-label {
             background-color: #e0f2fe;
             border-color: var(--primary-color);
             color: var(--primary-dark);
@@ -209,24 +216,44 @@
             text-decoration: none;
             font-weight: 600;
         }
-        .auth-redirect-footer-lbl a:hover { text-decoration: underline; }
+
+        .auth-redirect-footer-lbl a:hover {
+            text-decoration: underline;
+        }
 
         @keyframes formFadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @media (max-width: 576px) {
-            .auth-glass-card { padding: 25px 20px; }
-            .subject-pills-grid { grid-template-columns: 1fr; }
-            .auth-header-node h1 { font-size: 1.6rem; }
+            .auth-glass-card {
+                padding: 25px 20px;
+            }
+
+            .subject-pills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-header-node h1 {
+                font-size: 1.6rem;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <header style="background-color: #0f172a; padding: 18px 30px; width: 100%; box-sizing: border-box;">
-        <a href="index" style="text-decoration: none; display: inline-flex; align-items: center; color: #ffffff; font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 700;">
+        <a href="index"
+            style="text-decoration: none; display: inline-flex; align-items: center; color: #ffffff; font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 700;">
             <i class="fas fa-atom" style="color: #2ecc71; margin-right: 10px;"></i> MohAcademy
         </a>
     </header>
@@ -282,7 +309,8 @@
                     <div class="input-field-icon-wrapper">
                         <i class="fas fa-lock field-icon"></i>
                         <input type="password" placeholder="••••••••" required id="reg_password">
-                        <i class="fas fa-eye toggle-password-visibility" onclick="toggleFieldMask('reg_password', this)"></i>
+                        <i class="fas fa-eye toggle-password-visibility"
+                            onclick="toggleFieldMask('reg_password', this)"></i>
                     </div>
                 </div>
 
@@ -299,7 +327,7 @@
     <script>
         function toggleFieldMask(targetId, iconRef) {
             const field = document.getElementById(targetId);
-            if(field.type === "password") {
+            if (field.type === "password") {
                 field.type = "text";
                 iconRef.className = "fas fa-eye-slash toggle-password-visibility";
             } else {
@@ -335,9 +363,9 @@
 
                 const data = await response.json();
 
-                if (response.status === 201) {
+                if (response.ok && data.success) {
                     localStorage.setItem('verification_email', email);
-                    alert('Registration initialized! A 6-digit OTP has been sent to your email.');
+                    alert(data.message || 'A verification code has been sent to your email.');
                     window.location.href = "otp";
                 } else {
                     alert(`Registration Error: ${data.message}`);
@@ -352,4 +380,5 @@
         }
     </script>
 </body>
+
 </html>

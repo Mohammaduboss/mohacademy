@@ -9,9 +9,43 @@ exports.registerStudent = async (req, res) => {
     try {
         const { name, email, password, subjects } = req.body;
 
-        let student = await Student.findOne({ email });
+        let student = await Student.findOne({ email: email.trim() });
+
         if (student) {
-            return res.status(400).json({ message: 'A student with this email already exists' });
+            if (student.isVerified) {
+                return res.status(400).json({
+                    message: 'A student with this email already exists. Please log in.'
+                });
+            }
+
+            const generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+
+            student.otp = generatedOTP;
+            student.otpExpire = new Date(Date.now() + 15 * 60 * 1000);
+            await student.save();
+
+            try {
+                await sendEmail({
+                    email: student.email,
+                    subject: 'MohAcademy Account Verification Code',
+                    message: `Hello ${student.name}!\n\nYour MohAcademy account is awaiting verification.\n\nYour new verification code is:\n\n${generatedOTP}\n\nThis code expires in 15 minutes.`
+                });
+
+                return res.status(200).json({
+                    success: true,
+                    message: 'Your existing account is awaiting verification. A new code has been sent to your email.'
+                });
+            } catch (emailErr) {
+                console.error('Registration OTP resend failed:', emailErr);
+
+                student.otp = null;
+                student.otpExpire = null;
+                await student.save();
+
+                return res.status(500).json({
+                    message: 'Your account exists, but we could not send the verification code. Please try again later.'
+                });
+            }
         }
 
         const salt = await bcrypt.genSalt(10);
@@ -152,6 +186,59 @@ exports.verifyOTP = async (req, res) => {
         res.status(500).send('Server Error during OTP verification');
     }
 };
+// @desc    Resend OTP for an unverified student
+// @route   POST /api/auth/resend-otp
+exports.resendOTP = async (req, res) => {
+    try {
+        const { email } = req.body;
+
+        if (!email) {
+            return res.status(400).json({ message: 'Email address is required.' });
+        }
+
+        const student = await Student.findOne({ email: email.trim() });
+
+        if (!student) {
+            return res.status(404).json({ message: 'No account found with this email address.' });
+        }
+
+        if (student.isVerified) {
+            return res.status(400).json({ message: 'This account is already verified. Please log in.' });
+        }
+
+        const generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+
+        student.otp = generatedOTP;
+        student.otpExpire = new Date(Date.now() + 15 * 60 * 1000);
+        await student.save();
+
+        try {
+            await sendEmail({
+                email: student.email,
+                subject: 'MohAcademy Account Verification Code',
+                message: `Hello ${student.name},\n\nYour new MohAcademy verification code is:\n\n${generatedOTP}\n\nThis code expires in 15 minutes.`
+            });
+
+            return res.status(200).json({
+                success: true,
+                message: 'A new verification code has been sent to your email.'
+            });
+        } catch (emailErr) {
+            console.error('OTP resend email failed:', emailErr);
+
+            student.otp = null;
+            student.otpExpire = null;
+            await student.save();
+
+            return res.status(500).json({
+                message: 'We could not send your verification code. Please try again later.'
+            });
+        }
+    } catch (err) {
+        console.error('OTP resend error:', err);
+        return res.status(500).json({ message: 'Server error while resending verification code.' });
+    }
+};
 
 // @desc    Forgot Password - Request reset code
 // @route   POST /api/auth/forgot-password
@@ -222,7 +309,7 @@ exports.resetPassword = async (req, res) => {
         // Clear password reset tokens out of the database
         student.resetPasswordOtp = null;
         student.resetPasswordOtpExpire = null;
-        
+
         await student.save();
 
         res.status(200).json({ success: true, message: 'Password updated successfully! You can now log in with your new credentials.' });
