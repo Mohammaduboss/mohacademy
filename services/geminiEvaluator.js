@@ -289,18 +289,46 @@ BIOLOGY MARKING REQUIREMENTS:
    the correct reagent and described the expected result.
 6. If observations are blank, do not invent results on the student's behalf.
 `;
+
         } else if (labBlueprint.subject === 'Chemistry') {
             subjectInstructions = `
 CHEMISTRY MARKING REQUIREMENTS:
 
-1. Assess recorded readings against the experiment's expected table structure.
-2. Check calculations using the student's actual submitted readings.
-3. Where relevant, check titre values, averages, temperature changes,
-   reaction rates, mole calculations and stoichiometric relationships.
-4. Check chemical equations, formulae, units and significant figures.
-5. Do not assume a value that the student has not supplied.
-6. Explain the correct calculation method when sufficient data is available.
+1. Assess every component required by this specific experiment using its
+   instructions, table structure, calculations block and grading rubric.
+
+2. Where a data table is provided, assess its entries as part of the
+   experiment. Check readings, observations, units, consistency and
+   required precision.
+
+3. Award appropriate credit for correct table entries independently
+   of whether the student completes the later calculations. Do not let
+   missing calculations erase marks earned in other sections.
+
+4. Do not award excessive marks simply because a table contains entries.
+   Award only the credit justified by the experiment's existing criteria.
+
+5. Assess calculations separately using the student's submitted data.
+   Check formulae, substitutions, mole ratios, equations, units and
+   final answers where relevant.
+
+6. For experiments with multiple tables, stages or reaction steps,
+   assess each required component. Do not overlook any of them.
+
+7. For qualitative analysis, assess the required tests, observations,
+   inferences and deductions. Do not apply titration-table criteria
+   to experiments where they are irrelevant.
+
+8. Do not invent mark allocations, increase section weightings or
+   change the experiment's maximum marks. Follow its existing rubric.
+
+9. In the feedback, explain the student's performance in each relevant
+   section, including the table where one is provided.
+
+10. Do not assume values the student has not supplied. Explain the
+    correct calculation method when sufficient data is available.
 `;
+
         } else {
             subjectInstructions = `
 PHYSICS MARKING REQUIREMENTS:
