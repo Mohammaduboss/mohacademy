@@ -207,7 +207,10 @@ function getFallbackBlueprint(code) {
     // LOWER SIXTH MECHANICS & THERMAL
     // ==========================================
     if (code === 'M1:01') engine = "relative_density";
-    else if (code === 'M2:02') engine = "rubber_elasticity";
+    else if (code === 'M2:01') engine = "geometry_board";
+    else if (code === 'M2:02') engine = "circular_constant";
+    else if (code === 'M2:02_Elasticity') engine = "rubber_elasticity";
+    else if (code === 'M2:03') engine = "liquid_density";
     else if (code === 'E2:03') engine = "solid_density";
     else if (code === 'M2:05') engine = "average_mass_nails";
     else if (code === 'M2:06A') engine = "simple_pendulum";
@@ -288,6 +291,12 @@ function getFallbackBlueprint(code) {
     else if (code === 'S5:01') engine = "station_internal_res";
     else if (code === 'S5:02') engine = "station_torus_density";
     else if (code === 'S5:03') engine = "station_component_id";
+    else if (code === 'S4V1:01') engine = "station_pipe_diameter";
+    else if (code === 'S4V2:02') engine = "station_capacitor_energy";
+    else if (code === 'S4V3:03') engine = "station_earth_magnetic";
+    else if (code === 'S5V1:01') engine = "station_internal_res";
+    else if (code === 'S5V2:02') engine = "station_torus_density";
+    else if (code === 'S5V3:03') engine = "station_component_id";
 
     return {
         title: title,
