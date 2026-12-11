@@ -1,42 +1,31 @@
 const express = require('express');
 const router = express.Router();
-const Experiment = require('../models/Experiment'); // Your database model
-const { evaluateLab } = require('../services/geminiEvaluator'); // Import the AI Service
+const Experiment = require('../models/Experiment');
+const { evaluateLab } = require('../services/geminiEvaluator');
 const Student = require('../models/student');
 const auth = require('../middleware/auth');
-const jwt = require('jsonwebtoken');
+const optionalAuth = require('../middleware/optionalAuth');
 
-// Helper middleware to check for user tokens on GET requests without blocking guests
-const optionalAuth = async (req, res, next) => {
-    const authorizationToken = req.header('Authorization')?.replace(/^Bearer\s+/i, '');
-    const token = req.header('x-auth-token') || authorizationToken;
 
-    if (token) {
-        try {
-            const decoded = jwt.verify(token, process.env.JWT_SECRET);
-            const studentId = decoded.student?.id || decoded.id || decoded.studentId;
 
-            req.student = studentId
-                ? await Student.findById(studentId)
-                : null;
-        } catch (err) {
-            req.student = null;
-        }
-    }
-
-    next();
-};
-// GET Route to fetch all experiments for the labs.html dashboard
+// GET Route to fetch laboratory cards for the dashboard
 router.get('/catalog', async (req, res) => {
     try {
-        // Fetch all experiments from the database
-        const labs = await Experiment.find({});
+        // Only return information needed for displaying lab cards.
+        const labs = await Experiment.find({})
+            .select('experimentCode title subject category xpReward isPremium');
+
         res.status(200).json(labs);
+
     } catch (error) {
         console.error("Database Error:", error);
-        res.status(500).json({ message: "Failed to load laboratory catalog" });
+
+        res.status(500).json({
+            message: "Failed to load laboratory catalog"
+        });
     }
 });
+
 
 // GET Route to fetch a single experiment by its experimentCode (e.g., M2:01)
 router.get('/:code', optionalAuth, async (req, res) => {

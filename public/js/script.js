@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
 
     // ==========================================================================
     // GLOBAL AUTHENTICATION SYNC ENGINE (Fixes the "Amnesia" bug & Cleans UI)
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 2. Inject "Profile" Dropdown (containing Dashboard & Logout) into the navbar
         if (navMenuUl && !document.getElementById('global-nav-dashboard')) {
             const profileDropdownLi = document.createElement('li');
-            profileDropdownLi.className = 'dropdown'; 
+            profileDropdownLi.className = 'dropdown';
             profileDropdownLi.id = 'global-nav-dashboard';
 
             profileDropdownLi.innerHTML = `
@@ -41,10 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 localStorage.removeItem('mohacademy_user');
                 localStorage.removeItem('token');
                 localStorage.removeItem('student');
-                localStorage.removeItem('user');    
+                localStorage.removeItem('user');
 
                 // 2. Redirect back to the home page, not the login page
-                window.location.href = 'index.html'; 
+                window.location.href = 'index.html';
             });
         }
 
@@ -69,16 +69,86 @@ document.addEventListener('DOMContentLoaded', () => {
             if (title) {
                 title.innerText = "Continue Building Your Success Trajectory!";
             }
-            
+
             if (desc) {
                 desc.innerText = "Head over to your profile to access your premium resources, virtual labs, and past papers.";
             }
         });
     }
     // 4. THE PRO SWEEPER: If the user is Premium, destroy all upgrade prompts!
-    const rawData = localStorage.getItem('mohacademy_user') || localStorage.getItem('student') || localStorage.getItem('user');
-    const userData = JSON.parse(rawData || '{}');
-    const actualUser = userData.student || userData.user || userData;
+
+    // Get the latest student information from MongoDB.
+    let actualUser = null;
+
+    if (token) {
+        try {
+            const response = await fetch('/api/student/profile', {
+                headers: {
+                    'x-auth-token': token
+                }
+            });
+
+            if (response.ok) {
+                actualUser = await response.json();
+
+                const syncedStudent = {
+                    id: actualUser._id || actualUser.id,
+                    name: actualUser.name,
+                    email: actualUser.email,
+                    subjects: actualUser.subjects,
+                    xpScore: actualUser.xpScore,
+                    isPremium: actualUser.isPremium,
+                    isVerified: actualUser.isVerified,
+                    role: actualUser.role
+                };
+
+                localStorage.setItem(
+                    'student',
+                    JSON.stringify(syncedStudent)
+                );
+
+                localStorage.removeItem('mohacademy_user');
+                localStorage.removeItem('user');
+
+            } else if (
+                response.status === 401 ||
+                response.status === 404
+            ) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('student');
+                localStorage.removeItem('mohacademy_user');
+                localStorage.removeItem('user');
+            }
+
+        } catch (error) {
+            console.warn(
+                'Could not refresh account information:',
+                error
+            );
+        }
+    }
+
+    // Use cached information only if the database request
+    // could not provide the current account.
+    if (!actualUser) {
+        try {
+            const rawData =
+                localStorage.getItem('student') ||
+                localStorage.getItem('mohacademy_user') ||
+                localStorage.getItem('user');
+
+            const userData = JSON.parse(rawData || '{}');
+
+            actualUser =
+                userData.student ||
+                userData.user ||
+                userData;
+
+        } catch (error) {
+            actualUser = null;
+        }
+    }
+
 
     // Handle both true boolean and 'true' string safely
     if (actualUser && (actualUser.isPremium === true || actualUser.isPremium === 'true')) {
@@ -112,11 +182,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const popupOverlay = document.createElement('div');
                 popupOverlay.id = 'pro-upgrade-popup';
                 popupOverlay.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; display:flex; justify-content:center; align-items:center; backdrop-filter:blur(5px); opacity:0; transition:opacity 0.4s ease;';
-                
+
                 // Create the popup content box
                 const popupContent = document.createElement('div');
                 popupContent.style.cssText = 'background:#0f172a; border:2px solid var(--sim-accent); padding:30px; border-radius:12px; max-width:450px; width:90%; text-align:center; box-shadow:0 10px 40px rgba(56,189,248,0.2); transform:translateY(20px); transition:transform 0.4s ease; position:relative;';
-                
+
                 // Close button
                 const closeBtn = document.createElement('button');
                 closeBtn.innerHTML = '<i class="fas fa-times"></i>';
@@ -436,7 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     // --- FAQ Accordion Functionality ---
     const accordionHeaders = document.querySelectorAll('.subjects-faq-section .accordion-header');
 
@@ -514,7 +584,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Instantly remove focus when any button or link is clicked
     document.querySelectorAll('.btn, button, .nav-link, a').forEach(element => {
-        element.addEventListener('click', function() {
+        element.addEventListener('click', function () {
             this.blur(); // Forces the element to drop its active/hover color state
         });
     });

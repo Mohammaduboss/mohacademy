@@ -15,9 +15,9 @@ exports.uploadPaper = async (req, res) => {
             const newPaper = new PastPaper({
                 subject: subjects[index],
                 year: years[index],
-                paperType: paperTypes[index], 
+                paperType: paperTypes[index],
                 isPremium: isPremium[index] === 'true', // Converts the string from FormData to a true Boolean
-                pdfUrl: file.path 
+                pdfUrl: file.path
             });
             return newPaper.save();
         });
@@ -25,7 +25,7 @@ exports.uploadPaper = async (req, res) => {
         await Promise.all(savePromises);
 
         res.status(201).json({ message: `Successfully uploaded ${req.files.length} papers to the vault!` });
-        
+
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: "Failed to upload the papers to the database." });
@@ -38,27 +38,50 @@ exports.uploadPaper = async (req, res) => {
 // ==========================================
 // Fetch all papers for the frontend with paywall logic
 // ==========================================
+
 exports.getAllPapers = async (req, res) => {
     try {
-        const papers = await PastPaper.find().sort({ uploadedAt: -1 });
-        
-        // Check if user token passed premium validation
-        const isUserPremium = req.user && req.user.isPremium;
+        const papers = await PastPaper.find().sort({
+            uploadedAt: -1
+        });
+
+        // Get the student's actual subscription from MongoDB.
+        const isUserPremium = Boolean(
+            req.student && req.student.isPremium === true
+        );
 
         const processedPapers = papers.map(paper => {
             const paperData = paper.toObject();
-            
-            // Hide solution download URLs for non-premium users on marking schemes
-            if (paperData.paperType === 'marking_scheme' && !isUserPremium) {
-                paperData.pdfUrl = null; 
+
+            // Preserve both existing premium marking schemes
+            // and any other papers explicitly marked premium.
+            const isPremiumPaper =
+                paperData.isPremium === true ||
+                paperData.paperType === 'marking_scheme';
+
+            paperData.isPremium = isPremiumPaper;
+
+            if (isPremiumPaper && !isUserPremium) {
+                paperData.pdfUrl = null;
                 paperData.requiresUpgrade = true;
+            } else {
+                paperData.requiresUpgrade = false;
             }
+
             return paperData;
         });
 
-        res.status(200).json({ success: true, papers: processedPapers });
+        res.status(200).json({
+            success: true,
+            papers: processedPapers
+        });
+
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ success: false, error: "Failed to fetch papers from the database." });
+        console.error('Past Paper Fetch Error:', error);
+
+        res.status(500).json({
+            success: false,
+            error: "Failed to fetch papers from the database."
+        });
     }
 };

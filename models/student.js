@@ -34,7 +34,7 @@ const StudentSchema = new mongoose.Schema({
     },
     unlockedBadges: {
         type: [String],
-        default: [] 
+        default: []
     },
     tasksResolved: {
         type: Number,
@@ -84,6 +84,10 @@ const StudentSchema = new mongoose.Schema({
     isPremium: {
         type: Boolean,
         default: false
+    },
+    subscriptionExpiry: {
+        type: Date,
+        default: null
     },
     dailyChatbotUsage: {
         type: Number,

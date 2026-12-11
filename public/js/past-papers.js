@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // We will store the database papers here once fetched
     let pastPapersData = [];
 
@@ -15,11 +15,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- High-Fidelity Subject UI Maps ---
     const subjectDetails = {
         'Physics': { icon: 'fas fa-atom', color: '#007bff' },
-        'Chemistry': { icon: 'fas fa-vial', color: '#20c997' }, 
-        'Biology': { icon: 'fas fa-dna', color: '#2ecc71' },    
-        'Pure Mathematics': { icon: 'fas fa-calculator', color: '#ff9f00' }, 
-        'Further Mathematics': { icon: 'fas fa-infinity', color: '#8a2be2' }, 
-        'Computer Science': { icon: 'fas fa-laptop-code', color: '#3b82f6' } 
+        'Chemistry': { icon: 'fas fa-vial', color: '#20c997' },
+        'Biology': { icon: 'fas fa-dna', color: '#2ecc71' },
+        'Pure Mathematics': { icon: 'fas fa-calculator', color: '#ff9f00' },
+        'Further Mathematics': { icon: 'fas fa-infinity', color: '#8a2be2' },
+        'Computer Science': { icon: 'fas fa-laptop-code', color: '#3b82f6' }
     };
 
     // --- Auto-Populate Year Dropdown ---
@@ -35,29 +35,50 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Fetch Dynamic Data from MongoDB ---
+
     async function fetchDatabasePapers() {
-        pastPapersGrid.innerHTML = '<p style="text-align:center; width:100%;"><i class="fas fa-spinner fa-spin"></i> Initializing Secure Database Connection...</p>';
-        
+        pastPapersGrid.innerHTML =
+            '<p style="text-align:center;width:100%;">' +
+            '<i class="fas fa-spinner fa-spin"></i> ' +
+            'Initializing Secure Database Connection...</p>';
+
         try {
-            const response = await fetch('/api/papers');
+            const token = localStorage.getItem('token');
+
+            const headers = token
+                ? { 'x-auth-token': token }
+                : {};
+
+            const response = await fetch('/api/papers', {
+                headers
+            });
+
             const data = await response.json();
-            
+
             if (data.success) {
-                pastPapersData = data.papers; // Load DB data into our array
-                renderPastPapers(pastPapersData); // Render the fetched data
+                pastPapersData = data.papers;
+                renderPastPapers(pastPapersData);
             } else {
-                pastPapersGrid.innerHTML = '<p style="color: red; text-align: center; width: 100%;">Failed to load papers from the database.</p>';
+                pastPapersGrid.innerHTML =
+                    '<p style="color:red;text-align:center;width:100%;">' +
+                    'Failed to load papers from the database.</p>';
             }
+
         } catch (error) {
             console.error("Error fetching papers:", error);
-            pastPapersGrid.innerHTML = '<p style="color: red; text-align: center; width: 100%;">Network Error: Cannot connect to the server.</p>';
+
+            pastPapersGrid.innerHTML =
+                '<p style="color:red;text-align:center;width:100%;">' +
+                'Network Error: Cannot connect to the server.</p>';
         }
     }
 
     // --- Core Card Render Engine ---
     // --- Core Card Render Engine ---
+
     function renderPastPapers(papersToDisplay) {
-        pastPapersGrid.innerHTML = ''; 
+        pastPapersGrid.innerHTML = '';
+
         if (papersToDisplay.length === 0) {
             pastPapersGrid.appendChild(noResultsMessage);
             noResultsMessage.style.display = 'block';
@@ -66,80 +87,118 @@ document.addEventListener('DOMContentLoaded', () => {
             noResultsMessage.style.display = 'none';
         }
 
-        // ROCK-SOLID USER PARSING: Look for the 'student' key
-        const storedUser = localStorage.getItem('student') || localStorage.getItem('mohacademy_user') || localStorage.getItem('user');
-        const currentUser = JSON.parse(storedUser || '{"isPremium": false}');
-        const isUserPremium = (currentUser.isPremium === true || currentUser.isPremium === 'true');
+        // Login status comes from the authentication token.
+        // Premium access is decided by the backend.
+        const isLoggedIn = Boolean(localStorage.getItem('token'));
 
         papersToDisplay.forEach((paper, index) => {
             const card = document.createElement('div');
             card.className = 'paper-card fade-in-card';
-            card.style.animationDelay = `${index * 0.05}s`; 
+            card.style.animationDelay = `${index * 0.05}s`;
 
-            const subjectInfo = subjectDetails[paper.subject] || { icon: 'fas fa-file', color: '#64748b' };
+            const subjectInfo = subjectDetails[paper.subject] ||
+                { icon: 'fas fa-file', color: '#64748b' };
+
             card.style.borderTopColor = subjectInfo.color;
 
-            const generatedTitle = `GCE A/L ${paper.subject} ${paper.year} - ${paper.paperType}`;
-            const proBadge = paper.isPremium ? `<span style="background: #ffb703; color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; margin-left: 8px; vertical-align: middle; display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-crown"></i> PRO</span>` : '';
-            const documentDescription = paper.isPremium ? 'Official Marking Scheme & Solution' : 'Official Examination Question Paper';
-            const downloadUrl = paper.pdfUrl.replace('/upload/', '/upload/fl_attachment/');
+            const generatedTitle =
+                `GCE A/L ${paper.subject} ${paper.year} - ${paper.paperType}`;
 
-            // GATING LOGIC: Decide what the button does based on Premium status
+            const proBadge = paper.isPremium
+                ? `<span style="background:#ffb703;color:#fff;padding:3px 8px;border-radius:6px;font-size:0.75rem;font-weight:800;margin-left:8px;vertical-align:middle;display:inline-flex;align-items:center;gap:4px;"><i class="fas fa-crown"></i> PRO</span>`
+                : '';
+
+            const documentDescription = paper.isPremium
+                ? 'Official Marking Scheme & Solution'
+                : 'Official Examination Question Paper';
+
             let actionButtonHtml = '';
-            
-            if (paper.isPremium && !isUserPremium) {
-                // Locked State: User is free, paper is PRO. Show popup button.
+
+            // The backend has already checked the student's subscription.
+            if (paper.requiresUpgrade) {
+
                 actionButtonHtml = `
-                    <button onclick="window.location.href='pricing.html'" class="btn btn-primary" style="background-color: #ffb703; border-color: #ffb703; color: #000; width: 100%; cursor: pointer;">
-                        <i class="fas fa-crown"></i> Upgrade to Unlock
-                    </button>
-                `;
+                <button onclick="window.location.href='pricing.html'"
+                    class="btn btn-primary"
+                    style="background-color:#ffb703;
+                    border-color:#ffb703;color:#000;width:100%;">
+                    <i class="fas fa-crown"></i> Upgrade to Unlock
+                </button>
+            `;
+
+            } else if (!paper.pdfUrl) {
+
+                actionButtonHtml = `
+                <button class="btn btn-primary" disabled>
+                    Document unavailable
+                </button>
+            `;
+
+            } else if (!isLoggedIn) {
+
+                const viewerLink =
+                    `viewer.html?file=${encodeURIComponent(paper.pdfUrl)}`;
+
+                actionButtonHtml = `
+                <button onclick="localStorage.setItem(
+                    'mohacademy_return_url',
+                    '${viewerLink}'
+                ); window.location.href='login.html';"
+                class="btn btn-primary">
+                    <i class="fas fa-lock"></i> Login to View
+                </button>
+            `;
+
             } else {
-                // SECURE VAULT ROUTING & GUEST TRAP
-                const viewerLink = `viewer.html?file=${encodeURIComponent(paper.pdfUrl)}`;
-                
-                if (!currentUser || !currentUser.email) {
-                    // Guest user trap: Save the link and send to login
-                    actionButtonHtml = `
-                        <button onclick="localStorage.setItem('mohacademy_return_url', '${viewerLink}'); window.location.href='login.html';" class="btn btn-primary">
-                            <i class="fas fa-lock"></i> Login to View
-                        </button>
-                    `;
-                } else {
-                    // Logged-in user: Let them view the file
-                    actionButtonHtml = `
-                        <a href="${viewerLink}" class="btn btn-primary" style="${paper.isPremium ? 'background-color: #2ecc71; border-color: #2ecc71; color: #fff;' : ''}">
-                            <i class="fas fa-eye"></i> ${paper.isPremium ? 'View Solution' : 'View Paper'}
-                        </a>
-                    `;
-                }
+
+                const viewerLink =
+                    `viewer.html?file=${encodeURIComponent(paper.pdfUrl)}`;
+
+                actionButtonHtml = `
+                <a href="${viewerLink}" class="btn btn-primary"
+                    style="${paper.isPremium
+                        ? 'background-color:#2ecc71;border-color:#2ecc71;color:#fff;'
+                        : ''}">
+                    <i class="fas fa-eye"></i>
+                    ${paper.isPremium ? 'View Solution' : 'View Paper'}
+                </a>
+            `;
             }
 
             card.innerHTML = `
-                <div class="paper-card-header">
-                    <div class="subject-icon" style="color: ${subjectInfo.color}; background: ${subjectInfo.color}15;">
-                        <i class="${subjectInfo.icon}"></i>
-                    </div>
-                    <div class="paper-info">
-                        <h3>${generatedTitle} ${proBadge}</h3>
-                        <p>${documentDescription}</p>
-                        <span class="meta-info"><i class="fas fa-calendar-alt"></i> ${paper.year} | ${paper.paperType}</span>
-                    </div>
+            <div class="paper-card-header">
+                <div class="subject-icon"
+                    style="color:${subjectInfo.color};
+                    background:${subjectInfo.color}15;">
+                    <i class="${subjectInfo.icon}"></i>
                 </div>
-                <div class="paper-card-actions">
-                    ${actionButtonHtml}
+
+                <div class="paper-info">
+                    <h3>${generatedTitle} ${proBadge}</h3>
+                    <p>${documentDescription}</p>
+                    <span class="meta-info">
+                        <i class="fas fa-calendar-alt"></i>
+                        ${paper.year} | ${paper.paperType}
+                    </span>
                 </div>
-            `;
+            </div>
+
+            <div class="paper-card-actions">
+                ${actionButtonHtml}
+            </div>
+        `;
+
             pastPapersGrid.appendChild(card);
         });
     }
 
+
     // --- Modal Control Functions (Add this outside your DOMContentLoaded if needed globally, or attach to window) ---
-    window.openPremiumModal = function() {
+    window.openPremiumModal = function () {
         document.getElementById('premium-modal').style.display = 'flex';
     };
-    
-    window.closePremiumModal = function() {
+
+    window.closePremiumModal = function () {
         document.getElementById('premium-modal').style.display = 'none';
     };
 
@@ -158,8 +217,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const matchesYear = selectedYear === 'all' || paper.year.toString() === selectedYear;
 
             const matchesSearch = paper.subject.toLowerCase().includes(searchTerm) ||
-                                  paper.year.toString().includes(searchTerm) ||
-                                  paper.paperType.toLowerCase().includes(searchTerm);
+                paper.year.toString().includes(searchTerm) ||
+                paper.paperType.toLowerCase().includes(searchTerm);
 
             return matchesSubject && matchesPaperType && matchesYear && matchesSearch;
         });
@@ -172,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
         paperTypeFilter.value = 'all';
         yearFilter.value = 'all';
         searchBar.value = '';
-        filterPapers(); 
+        filterPapers();
     }
 
     // Bind Event Listeners

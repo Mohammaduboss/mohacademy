@@ -1881,35 +1881,95 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+
 async function loadLabBlueprint(code) {
     try {
-        const res = await fetch(`/api/labs/${code}`);
+        const token = localStorage.getItem('token');
 
-        if (!res.ok) throw new Error("Experiment not found in database.");
+        const headers = token
+            ? { 'x-auth-token': token }
+            : {};
+
+        const res = await fetch(
+            `/api/labs/${encodeURIComponent(code)}`,
+            { headers }
+        );
+
+        if (!res.ok) {
+            const errorData = await res.json().catch(() => ({}));
+
+            const error = new Error(
+                errorData.message || 'Experiment could not be loaded.'
+            );
+
+            error.status = res.status;
+            throw error;
+        }
 
         let data = await res.json();
         const fallback = getFallbackBlueprint(code);
 
-        // Check if database data is incomplete. If it is, patch it with the local router.
-        if (!data.tableStructure || Object.keys(data.tableStructure).length === 0) {
+        // Preserve existing Chemistry fallback arrangements.
+        if (!data.tableStructure ||
+            Object.keys(data.tableStructure).length === 0) {
             data.tableStructure = fallback.tableStructure;
         }
-        if (!data.calculationsBlock || data.calculationsBlock.length === 0) {
+
+        if (!data.calculationsBlock ||
+            data.calculationsBlock.length === 0) {
             data.calculationsBlock = fallback.calculationsBlock;
         }
-        if (!data.simulationSettings || !data.simulationSettings.flaskColorStart) {
-            data.simulationSettings = { ...fallback.simulationSettings, ...data.simulationSettings };
+
+        if (!data.simulationSettings ||
+            !data.simulationSettings.flaskColorStart) {
+            data.simulationSettings = {
+                ...fallback.simulationSettings,
+                ...data.simulationSettings
+            };
         }
 
         globalExperimentBlueprint = data;
         setupLabWorkspace();
 
     } catch (err) {
-        console.error("Database fetch failed, overriding with Local Router:", err.message);
+
+        if (err.status === 401 || err.status === 403) {
+            const manualBox = document.getElementById(
+                'dynamic-instructions-container'
+            );
+
+            if (manualBox) {
+                manualBox.innerHTML = '';
+
+                const message = document.createElement('p');
+                message.textContent = err.message;
+                manualBox.appendChild(message);
+
+                const link = document.createElement('a');
+                link.href = err.status === 403
+                    ? 'pricing.html'
+                    : 'login.html';
+
+                link.textContent = err.status === 403
+                    ? 'Upgrade to MohAcademy PRO'
+                    : 'Log in again';
+
+                manualBox.appendChild(link);
+            }
+
+            return;
+        }
+
+        console.error(
+            "Database fetch failed, overriding with Local Router:",
+            err.message
+        );
+
         globalExperimentBlueprint = getFallbackBlueprint(code);
         setupLabWorkspace();
     }
 }
+
 
 function setupLabWorkspace() {
     const manualBox = document.getElementById('dynamic-instructions-container');

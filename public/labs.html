@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Virtual Laboratories - MohAcademy</title>
     <meta property="og:title" content="MohAcademy - GCE A/L Revision Vault & AI Assistant">
-    <meta property="og:description" content="Access GCE Past Papers, detailed marking schemes, and 24/7 AI-guided solutions.">
+    <meta property="og:description"
+        content="Access GCE Past Papers, detailed marking schemes, and 24/7 AI-guided solutions.">
     <meta property="og:image" content="https://mohacademy.co/images/hero-image-1.webp">
     <meta property="og:url" content="https://mohacademy.co">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -396,8 +397,8 @@
                         <a href="resources" class="nav-link dropdown-toggle">Resources <i
                                 class="fas fa-chevron-down dropdown-arrow"></i></a>
                         <ul class="dropdown-menu">
-                            <li><a href="resources"
-                                    style="font-weight: 700; color: var(--primary-color);">Resources Overview</a></li>
+                            <li><a href="resources" style="font-weight: 700; color: var(--primary-color);">Resources
+                                    Overview</a></li>
                             <li><a href="past-papers">Past Papers</a></li>
                             <li><a href="study-notes">Study Notes</a></li>
                             <li><a href="syllabuses">Syllabuses</a></li>
@@ -500,9 +501,12 @@
                 <h3>MohAcademy</h3>
                 <p>Empowering GCE A/L Science students with premium study resources for academic success.</p>
                 <div class="social-links">
-                    <a href="https://www.facebook.com/profile.php?id=61595271715596" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                    <a href="YOUR_WHATSAPP_LINK" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://t.me/mohacademi" aria-label="Telegram" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61595271715596" aria-label="Facebook"
+                        target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="YOUR_WHATSAPP_LINK" aria-label="WhatsApp" target="_blank"><i
+                            class="fab fa-whatsapp"></i></a>
+                    <a href="https://t.me/mohacademi" aria-label="Telegram" target="_blank"><i
+                            class="fab fa-telegram-plane"></i></a>
                 </div>
             </div>
 
@@ -574,27 +578,89 @@
 
     <script>
         let allRealLabs = [];
-
-        // ROCK-SOLID USER PARSING: Look for the 'student' key
-        const storedUser = localStorage.getItem('student') || localStorage.getItem('mohacademy_user') || localStorage.getItem('user');
-        const currentUser = storedUser ? JSON.parse(storedUser) : { isPremium: false };
+        let currentUser = null;
 
         // 1. Fetch Real Data from your Backend
+
         async function fetchRealLabs() {
             const container = document.getElementById('lab-catalog-container');
-            container.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 60px; color: var(--text-muted);"><i class="fas fa-circle-notch fa-spin fa-2x"></i><p>Synchronizing with MohAcademy Database...</p></div>';
+
+            container.innerHTML =
+                '<div style="grid-column:1/-1;text-align:center;padding:60px;">' +
+                '<i class="fas fa-circle-notch fa-spin fa-2x"></i>' +
+                '<p>Synchronizing with MohAcademy Database...</p></div>';
 
             try {
+                const token = localStorage.getItem('token');
+
+                currentUser = null;
+
+                // Retrieve the latest subscription status from MongoDB.
+                if (token) {
+                    const profileResponse = await fetch(
+                        '/api/student/profile',
+                        {
+                            headers: {
+                                'x-auth-token': token
+                            }
+                        }
+                    );
+
+                    if (profileResponse.ok) {
+                        const student = await profileResponse.json();
+
+                        currentUser = {
+                            id: student._id || student.id,
+                            name: student.name,
+                            email: student.email,
+                            subjects: student.subjects,
+                            xpScore: student.xpScore,
+                            isPremium: student.isPremium,
+                            isVerified: student.isVerified,
+                            role: student.role
+                        };
+
+                        localStorage.setItem(
+                            'student',
+                            JSON.stringify(currentUser)
+                        );
+
+                        localStorage.removeItem('mohacademy_user');
+                        localStorage.removeItem('user');
+
+                    } else if (
+                        profileResponse.status === 401 ||
+                        profileResponse.status === 404
+                    ) {
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('student');
+                        localStorage.removeItem('mohacademy_user');
+                        localStorage.removeItem('user');
+                    }
+                }
+
+                // Retrieve the laboratory cards.
                 const response = await fetch('/api/labs/catalog');
-                if (!response.ok) throw new Error('Network response was not ok');
+
+                if (!response.ok) {
+                    throw new Error('Could not load laboratory catalogue.');
+                }
 
                 allRealLabs = await response.json();
+
                 renderLabs(allRealLabs);
+
             } catch (error) {
                 console.error("Error fetching labs:", error);
-                container.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: #ef4444; padding: 40px;"><i class="fas fa-exclamation-triangle fa-2x"></i><p>Database connection failed. Ensure server is running.</p></div>';
+
+                container.innerHTML =
+                    '<div style="grid-column:1/-1;text-align:center;' +
+                    'color:#ef4444;padding:40px;">' +
+                    '<i class="fas fa-exclamation-triangle fa-2x"></i>' +
+                    '<p>Database connection failed. Please try again.</p></div>';
             }
         }
+
 
         // 2. Render the Cards Dynamically with Freemium Logic
         function renderLabs(labsArray) {
@@ -610,7 +676,9 @@
                 const engineLink = `lab-${lab.subject.toLowerCase()}.html?id=${lab.experimentCode}`;
 
                 // CRUCIAL LOGIC: Lock the lab ONLY if the database says it's premium AND the student is not PRO
-                const isLocked = lab.isPremium && !currentUser.isPremium;
+                const isLocked =
+                    lab.isPremium &&
+                    !(currentUser && currentUser.isPremium === true);
 
                 // Create the badges (FREE vs PRO)
                 const badgeHTML = lab.isPremium
@@ -621,7 +689,7 @@
                 let actionButtonHTML = '';
                 if (isLocked) {
                     actionButtonHTML = `<button onclick="openSubscriptionModal('${lab.title.replace(/'/g, "\\'")}')" class="launch-btn locked-btn"><i class="fas fa-lock"></i> Unlock Practical</button>`;
-                } else if (!currentUser || !currentUser.email) {
+                } else if (!localStorage.getItem('token')) {
                     // Guest trap for free labs
                     actionButtonHTML = `<button onclick="localStorage.setItem('mohacademy_return_url', '${engineLink}'); window.location.href='login.html';" class="launch-btn locked-btn" style="background: var(--primary-color); color: white;"><i class="fas fa-user-lock"></i> Login to Play</button>`;
                 } else {

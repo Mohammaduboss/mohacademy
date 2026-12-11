@@ -25,19 +25,53 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    // 2. Fetch Lab Data from Backend API
+
+    // 2. Fetch the individual experiment from the backend
     try {
-        const response = await fetch(`/api/labs/catalog`);
-        if (!response.ok) throw new Error('Failed to fetch catalog');
+        const token = localStorage.getItem('token');
 
-        const catalog = await response.json();
-        currentExperiment = catalog.find(lab => lab.experimentCode === labId);
+        const headers = token
+            ? { 'x-auth-token': token }
+            : {};
 
-        if (!currentExperiment) {
-            document.getElementById('dynamic-instructions-container').innerHTML =
-                `<p style="color:#ef4444; padding:20px;">Error: Experiment "${labId}" not found in database.</p>`;
+        const response = await fetch(
+            `/api/labs/${encodeURIComponent(labId)}`,
+            { headers }
+        );
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+
+            const container = document.getElementById(
+                'dynamic-instructions-container'
+            );
+
+            container.innerHTML = '';
+
+            const message = document.createElement('p');
+            message.textContent =
+                errorData.message || 'Unable to access this experiment.';
+
+            container.appendChild(message);
+
+            if (response.status === 401 || response.status === 403) {
+                const link = document.createElement('a');
+
+                link.href = response.status === 403
+                    ? 'pricing.html'
+                    : 'login.html';
+
+                link.textContent = response.status === 403
+                    ? 'Upgrade to MohAcademy PRO'
+                    : 'Log in again';
+
+                container.appendChild(link);
+            }
+
             return;
         }
+
+        currentExperiment = await response.json();
 
         // 3. Render Manual Instructions & Info
         renderProcedureManual(currentExperiment);
@@ -47,9 +81,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     } catch (error) {
         console.error("Engine Initialization Error:", error);
-        document.getElementById('dynamic-instructions-container').innerHTML =
-            `<p style="color:#ef4444; padding:20px;">Server Error: Ensure backend node is running on port 5000.</p>`;
+
+        document.getElementById(
+            'dynamic-instructions-container'
+        ).textContent =
+            'Server connection failed. Please try again.';
     }
+
 });
 
 /**

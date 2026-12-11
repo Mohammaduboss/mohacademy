@@ -312,18 +312,74 @@ function getFallbackBlueprint(code) {
     };
 }
 
+
 async function loadLabBlueprint(code) {
     try {
-        const res = await fetch(`/api/labs/${code}`);
-        if (!res.ok) throw new Error("Experiment not found in database.");
+        const token = localStorage.getItem('token');
+
+        const headers = token
+            ? { 'x-auth-token': token }
+            : {};
+
+        const res = await fetch(
+            `/api/labs/${encodeURIComponent(code)}`,
+            { headers }
+        );
+
+        if (!res.ok) {
+            const errorData = await res.json().catch(() => ({}));
+
+            const error = new Error(
+                errorData.message || 'Experiment could not be loaded.'
+            );
+
+            error.status = res.status;
+            throw error;
+        }
+
         globalExperimentBlueprint = await res.json();
         setupLabWorkspace();
+
     } catch (err) {
-        console.warn("Database fetch failed, overriding with Local Router:", err.message);
+
+        // Do not bypass a subscription denial with a local fallback.
+        if (err.status === 401 || err.status === 403) {
+            const manualBox = document.getElementById(
+                'dynamic-instructions-container'
+            );
+
+            if (manualBox) {
+                manualBox.innerHTML = '';
+
+                const message = document.createElement('p');
+                message.textContent = err.message;
+                manualBox.appendChild(message);
+
+                const link = document.createElement('a');
+                link.href = err.status === 403
+                    ? 'pricing.html'
+                    : 'login.html';
+
+                link.textContent = err.status === 403
+                    ? 'Upgrade to MohAcademy PRO'
+                    : 'Log in again';
+
+                manualBox.appendChild(link);
+            }
+
+            return;
+        }
+
+        console.warn(
+            "Database fetch failed, overriding with Local Router:",
+            err.message
+        );
+
         globalExperimentBlueprint = getFallbackBlueprint(code);
         setupLabWorkspace();
     }
 }
+
 
 function setupLabWorkspace() {
     const manualBox = document.getElementById('dynamic-instructions-container');

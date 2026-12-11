@@ -847,8 +847,13 @@
                         role: student.role
                     };
 
-                    localStorage.setItem('student', JSON.stringify(syncedStudent));
-                    localStorage.setItem('mohacademy_user', JSON.stringify(syncedStudent));
+                    localStorage.setItem(
+                        'student',
+                        JSON.stringify(syncedStudent)
+                    );
+
+                    localStorage.removeItem('mohacademy_user');
+                    localStorage.removeItem('user');
 
                     let pricing = { yearlyPlan: 6500, originalYearlyPlan: 10000, currency: 'XAF' };
                     try {
